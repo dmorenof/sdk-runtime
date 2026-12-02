@@ -40,7 +40,7 @@ What this says, and does not:
 
 - **Time and memory per call favour this runtime in all three**, most where the answer is big: building a large nested answer is where a client that goes through setters pays most. Two runs of PokeAPI agree (0.46× and 0.47×).
 - **Size is measured in bytes of PHP, never with `du`.** `du` counts the blocks the file system reserves, which depends on the disk and punishes many small files; what a user installs or downloads is the bytes. The generated code is 6× to 7× smaller everywhere. The runtime and its dependencies are 3.2 MB of PHP against Guzzle's 2.1 MB, **but the runtime is paid once**: for one API, ours is smaller from about 30 operations up (PokeAPI −42 %, Casafari −37 %, Wikimedia −10 %) and larger on a very small one (met.no alone: +32 %); with the three public APIs in one project it is 4.4 MB against 9.1 MB (**−52 %**), and each further API adds only its own code. Compressed (what Composer downloads), the three together are level: 687 KB against 705 KB, because the dependencies dominate.
-- **Starting is slower on the smallest APIs** (Wikimedia 1.24–1.29×) and the first call in a fresh process about 1.25× (1.19× with OPcache), because more files are loaded (55–100 against 29–57).
+- **Starting is slower on the smallest APIs** (Wikimedia 1.24–1.29×) and the first call in a fresh process about 1.25×, with or without OPcache, because more files are loaded (36 against 26 on the first call of the same API).
 
 ## What you write
 
@@ -78,7 +78,7 @@ We would rather you choose well than choose us:
 - **You are on PHP older than 8.4.** This runtime needs 8.4 (property hooks); OpenAPI Generator's client runs on PHP 8.1.
 - **Your contract uses something we refuse.** This generator is a deliberate subset of OpenAPI and rejects, with a message, what it does not support (remote `$ref`, structured XML models and some exotic compositions; see [Supported scope](https://github.com/dmorenof/sdk-generator/blob/main/docs/SUPPORTED_SCOPE.md)). OpenAPI Generator covers more of the standard.
 - **You need another language.** This is PHP only.
-- **The first call matters more than the next thousand.** A first call in a fresh process takes about 1.25× as long (4.5 ms against 3.6 ms, runtime 1.14.2, PHP 8.4, median of 41 processes), because more PHP has to be compiled; with OPcache's file cache it is 1.40 ms against 1.17 ms (1.19×). With `opcache.preload` of the runtime and Guzzle it drops to about 0.75 ms. Measure it yourself with Actions → Audit speed → `cold`.
+- **The first call matters more than the next thousand.** A first call in a fresh process takes about 1.25× as long (3.83 ms against 3.07 ms; runtime 1.14.2 and generator 1.16.0 against OpenAPI Generator 7.26, PHP 8.4 on a GitHub runner, median of 41 processes), because more PHP has to be compiled (36 files against 26). With OPcache's file cache both are faster and the ratio stays: 1.23 ms against 0.99 ms (1.24×). The whole process is 1.13× (1.17× with OPcache). With `opcache.preload` of the runtime and Guzzle it drops to about 0.75 ms. Measure it yourself with Actions → Audit speed → `cold`.
 - **You want answers checked.** An answer is read as the API sent it (decision D25): PHP's own type errors still refuse a value that does not fit, but a rule such as a length or a range is not checked on a response, and a field the API left out is simply not set. If your API is not trustworthy, validate in your own code.
 
 ## Why it is cheaper

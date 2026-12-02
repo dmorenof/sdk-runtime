@@ -27,9 +27,10 @@ final class Psr18Transport implements TransportInterface
     /** @var \Closure(int): void Receives the delay in milliseconds. */
     private \Closure $sleeper;
 
-    private readonly RetryPolicy $retries;
+    /** Built on the first call that is not plain, so a plain client never loads the policy classes. */
+    private ?RetryPolicy $retries = null;
 
-    private readonly RedirectPolicy $redirects;
+    private ?RedirectPolicy $redirects = null;
 
     /** Nothing wraps the send: no middleware, default headers, retries or redirects. A call is then one dispatch. */
     private readonly bool $plain;
@@ -41,10 +42,9 @@ final class Psr18Transport implements TransportInterface
         $this->sleeper = $options->sleeper ?? static function (int $ms): void {
             usleep($ms * 1000);
         };
-        $this->retries = $options->retryPolicy ?? new RetryPolicy(maxAttempts: 1);
-        $this->redirects = $options->redirectPolicy ?? RedirectPolicy::none();
         $this->plain = $options->middleware === [] && $options->defaultHeaders === []
-            && $this->retries->maxAttempts === 1 && $this->redirects->maxRedirects === 0;
+            && ($options->retryPolicy === null || $options->retryPolicy->maxAttempts === 1)
+            && ($options->redirectPolicy === null || $options->redirectPolicy->maxRedirects === 0);
     }
 
     /** @param array<string, string> $headers */
@@ -83,7 +83,7 @@ final class Psr18Transport implements TransportInterface
             $own = array_map(static fn (array $values): string => implode(', ', $values), $request->getHeaders());
             $request = new Request($request->getMethod(), $request->getUri(), \Dmorenof\SdkRuntime\CookieHeader::merge($this->options->defaultHeaders, $own), $request->getBody());
         }
-        $policy = $this->redirects;
+        $policy = $this->redirects ??= $this->options->redirectPolicy ?? RedirectPolicy::none();
         $origin = $request->getUri();
         $options = new SendOptions($stream, $certificate);
 
@@ -133,7 +133,7 @@ final class Psr18Transport implements TransportInterface
     /** Sends once, or again after a transient failure when the policy allows the method and the body can be resent. */
     private function sendWithRetries(RequestInterface $request, SendOptions $options): ResponseInterface
     {
-        $policy = $this->retries;
+        $policy = $this->retries ??= $this->options->retryPolicy ?? new RetryPolicy(maxAttempts: 1);
         $maxAttempts = $policy->allows($request->getMethod()) && self::replayable($request) ? $policy->maxAttempts : 1;
 
         for ($attempt = 1;; $attempt++) {

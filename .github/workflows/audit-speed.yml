@@ -22,6 +22,10 @@ on:
         description: 'Profile our SDK with Xdebug instead of timing it'
         type: boolean
         default: false
+      cold:
+        description: 'Also time the first call in a fresh process (median of 41 processes per tool, without and with OPcache)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -91,6 +95,30 @@ jobs:
               grep "^$t:" /tmp/speed.txt | sed -E 's/^[a-z]+: ([0-9.]+) us.*/\1/' | sort -n | head -1 | sed "s/^/$t: /"
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: First call in a fresh process
+        if: ${{ inputs.cold && !inputs.profile }}
+        env:
+          AUDIT_OUT: /tmp/audit-out
+          AUDIT_SPEC: ${{ inputs.spec }}
+        run: |
+          # One process is one sample: the tools take turns, so a slow moment of the runner hits all of them.
+          # "OPcache" keeps compiled files on disk between processes (opcache.file_cache), the closest a CLI gets to a warm server.
+          OPCACHE='-d opcache.enable_cli=1 -d opcache.file_cache=/tmp/opcache -d opcache.file_cache_only=1'
+          mkdir -p /tmp/opcache
+          for mode in plain opcache; do
+            flags=''; [ "$mode" = opcache ] && flags="$OPCACHE"
+            for i in $(seq 1 41); do
+              AUDIT_AUTOLOAD=/tmp/gen/vendor/autoload.php php $flags audit/bench-cold.php oag
+              AUDIT_AUTOLOAD=/tmp/gen/vendor/autoload.php php $flags audit/bench-cold.php ours
+              if [ "${{ inputs.checkout }}" = "true" ]; then
+                AUDIT_AUTOLOAD=/tmp/gen2/vendor/autoload.php AUDIT_OUT=/tmp/audit-out2 php $flags audit/bench-cold.php ours | sed 's/"tool":"ours"/"tool":"checkout"/'
+              fi
+            done > "/tmp/cold-$mode.jsonl"
+            # The first OPcache round fills the cache: it is a compile, not a warm start, so it is left out.
+            tools=2; [ "${{ inputs.checkout }}" = "true" ] && tools=3
+            [ "$mode" = opcache ] && sed -i "1,${tools}d" /tmp/cold-opcache.jsonl
+            { echo "### First call in a fresh process ($mode, medians)"; echo; python3 audit/bench-cold-summary.py < "/tmp/cold-$mode.jsonl"; echo; } | tee -a "$GITHUB_STEP_SUMMARY"
+          done
       - name: Profile our SDK (self time per function)
         if: ${{ inputs.profile }}
         env:

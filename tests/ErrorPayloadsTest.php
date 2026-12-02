@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Dmorenof\SdkRuntime\Tests;
 use Dmorenof\SdkRuntime\ApiClient;
 use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Execution\ResponseDecoder;
+use Dmorenof\SdkRuntime\Execution\ResponseFailure;
 use Dmorenof\SdkRuntime\Operation;
 use Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalUser;
 use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
@@ -19,7 +19,7 @@ final class ErrorPayloadsTest extends TestCase {
         $spec = Operation::fromArray(['method' => 'GET', 'path' => '/', 'label' => $label]
             + ($errorType === null ? [] : ['errors' => [$response->status => $errorType]])
             + ($errorResponse === null ? [] : ['errorResponses' => [$response->status => $errorResponse]]));
-        return ResponseDecoder::failure($spec, $response, $response->header('Content-Type'));
+        return ResponseFailure::of($spec, $response, $response->header('Content-Type'));
     }
 
     public function testNativeErrorPayloadsKeepHttpResponseAndLegacyDtoProperty(): void {

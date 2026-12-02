@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Dmorenof\SdkRuntime\Execution;
 
 use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\DTO;
 use Dmorenof\SdkRuntime\Hydrator;
 use Dmorenof\SdkRuntime\InvalidResponseException;
 use Dmorenof\SdkRuntime\JsonHydrator;
@@ -14,7 +13,7 @@ use Dmorenof\SdkRuntime\Transport\HttpResponse;
 
 /**
  * Everything the client knows about answers: which media types it asks for, how a buffered response becomes
- * a value, and how a failed one becomes an ApiException.
+ * a value. How a failed one becomes an ApiException is ResponseFailure.
  *
  * @internal Implementation detail: not covered by the backward-compatibility promise (see docs/PUBLIC_API.md).
  *
@@ -79,7 +78,7 @@ final class ResponseDecoder
         }
         $contentType = $response->header('Content-Type');
         if (!$succeeded) {
-            throw self::failure($spec, $response, $contentType);
+            throw ResponseFailure::of($spec, $response, $contentType);
         }
         [$declared, $entry] = $plan->entries[$response->status . '|' . $contentType]
             ??= [$spec->responseTypeFor($response->status, $contentType), self::entry($spec, $response->status, $contentType)];
@@ -96,60 +95,5 @@ final class ResponseDecoder
             throw new InvalidResponseException($response, $spec->label, $cause);
         }
         return $result;
-    }
-
-    /** An ApiException for a non-success response, carrying the decoded error payload when the API documents one. */
-    public static function failure(Operation $spec, HttpResponse $response, ?string $contentType = null): ApiException
-    {
-        $declared = $spec->errorResponseFor($response->status, $contentType);
-        if ($declared !== null) {
-            return self::declaredFailure($spec->label, $response, $declared);
-        }
-        $errorType = $spec->errorTypeFor($response->status);
-        return $errorType === null ? new ApiException($response, $spec->label) : self::modelFailure($spec->label, $response, $errorType);
-    }
-
-    /**
-     * @param Representation $declared
-     */
-    private static function declaredFailure(string $label, HttpResponse $response, array $declared): ApiException
-    {
-        $payload = null;
-        $previous = null;
-        if ($declared['type'] !== null) {
-            try {
-                $media = $declared['mediaType'] ?? 'application/json';
-                $encoding = $declared['encoding'] ?? (in_array($media, ['text/plain', 'application/octet-stream'], true) ? 'text' : 'json');
-                $payload = match ($encoding) {
-                    'text', 'binary' => Hydrator::hydrate($response->body, $declared['type'], false, $label . ' error'),
-                    'json' => JsonHydrator::decode($response->body, $declared['type'], $declared['schemaNullable']),
-                };
-            } catch (\Throwable $exception) {
-                $previous = $exception;
-                $payload = null;
-            }
-        }
-        return new ApiException($response, $label, $payload, $previous);
-    }
-
-    /** The error model of a status, decoded from a JSON object; a body that does not fit still yields the exception. */
-    private static function modelFailure(string $label, HttpResponse $response, string $errorType): ApiException
-    {
-        $error = null;
-        $previous = null;
-        try {
-            if (!is_a($errorType, DTO::class, true)) {
-                throw new \LogicException("Error type $errorType must extend Core\\DTO.");
-            }
-            $json = json_decode($response->body, false, 512, JSON_THROW_ON_ERROR);
-            if (!is_object($json)) {
-                throw new \UnexpectedValueException("Expected JSON object for error type $errorType.");
-            }
-            $error = new $errorType($json);
-        } catch (\Throwable $exception) {
-            // Always expose HTTP response information to the caller.
-            $previous = $exception;
-        }
-        return new ApiException($response, $label, $error, $previous);
     }
 }

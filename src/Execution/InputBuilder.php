@@ -6,7 +6,6 @@ namespace Dmorenof\SdkRuntime\Execution;
 use Dmorenof\SdkRuntime\DTO;
 use Dmorenof\SdkRuntime\Map;
 use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\ParameterValues;
 use Dmorenof\SdkRuntime\RequestInput;
 use Dmorenof\SdkRuntime\TypedArray;
 
@@ -24,7 +23,7 @@ final class InputBuilder
     public static function build(Operation $spec, array|DTO $path, ?DTO $parameters, mixed $body, bool $bodyPresent): RequestInput
     {
         /** @var array<string, scalar|list<scalar>|DTO|Map|TypedArray|\stdClass|null> $pathValues */
-        $pathValues = $path instanceof DTO ? self::operationFields($path)['path'] : array_map(ParameterValues::plain(...), $path);
+        $pathValues = $path instanceof DTO ? self::operationFields($path)['path'] : array_map(self::plain(...), $path);
         $query = [];
         $headers = [];
         if ($parameters !== null) {
@@ -69,7 +68,7 @@ final class InputBuilder
             }
             foreach ($properties as $wireName => $property) {
                 if (!array_key_exists($property, $values)) { continue; }
-                $value = ParameterValues::plain($values[$property]);
+                $value = self::plain($values[$property]);
                 if ($value instanceof DTO || $value instanceof Map || $value instanceof TypedArray) {
                     if ($location === 'cookie') { throw new \UnexpectedValueException('Structured cookie parameters are unsupported.'); }
                 } elseif (is_array($value)) {
@@ -89,5 +88,20 @@ final class InputBuilder
             }
         }
         return $fields + ['body' => $body, 'bodyPresent' => $bodyPresent];
+    }
+
+    /**
+     * A parameter value as it travels: an enum case is its backing value, and so is each one in a list.
+     * Anything else is returned as it is, for the serializers to accept or refuse.
+     */
+    private static function plain(mixed $value): mixed
+    {
+        if ($value instanceof \BackedEnum) {
+            return $value->value;
+        }
+        if (is_array($value) && array_is_list($value)) {
+            return array_map(static fn (mixed $item): mixed => $item instanceof \BackedEnum ? $item->value : $item, $value);
+        }
+        return $value;
     }
 }

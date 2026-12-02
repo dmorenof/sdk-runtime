@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.14.2] — 2026-12-02
+
+- **A first call in a fresh process loads less.** About 90 % of a first call without OPcache is compiling the PHP files it loads, so a plain call no longer loads what it does not use: a call without a body does not load `RequestBody` (nor `MediaType`), an operation without security does not load `SecurityApplier`, no credentials and no Cookie header do not load `CookieHeader`, a transport without retries or redirects builds no `RetryPolicy` or `RedirectPolicy`, and turning a failed answer into an `ApiException` moves to `Execution\ResponseFailure`, which a successful call never loads. Six files fewer in the process (74 → 67). Measured with `audit/bench-cold.php` (PHP 8.4, median of 41 fresh processes, against OpenAPI Generator 7.26): first call 5.1 → 4.5 ms without OPcache (1.41× → 1.25×) and 1.57 → 1.40 ms with OPcache's file cache (1.34× → 1.19×). No behavior change. `ColdPathTest` guards the list.
+- Internal only (`@internal`, not covered by the compatibility promise): `ResponseDecoder::failure()` is now `ResponseFailure::of()`, and `ParameterValues::plain()` moved to `InputBuilder`.
+- The manual workflow `Audit speed` has a `cold` option that runs the first-call measurement on the runner.
+
 ## [1.14.1] — 2026-11-25
 
 - **Type only: `TypedArray` and `Map` are generic.** `Dmorenof\SdkRuntime\TypedArray` was declared `@extends \TypedArray\TypedArray<mixed>` and `Map` returned `mixed`, so every item of a collection was `mixed` for static analysis (`$holiday->name` was an error at PHPStan max). Both now have `@template TValue = mixed` (the default keeps `TypedArray` and `Map` valid without arguments): a class that extends them with `@extends TypedArray<Item>` gives typed items. Nothing changes at run time. The generator 1.15.4 writes that line in every collection and map it generates.

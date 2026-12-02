@@ -24,7 +24,7 @@ Measured against OpenAPI Generator 7.26 on PHP 8.4, with the SDK each generator 
 
 And less to write: OAuth2 tokens are fetched and renewed for you, models are plain typed properties (no getters and setters), and retries, redirects, timeouts and proxies are one `Configuration`.
 
-Where it is **not** better, said plainly: the runtime is paid once, so a single very small API installs more (met.no alone: 3.3 MB against 2.5 MB) and every further API on the same runtime only adds its own, smaller code (the three above together are half of OpenAPI Generator's), the first call in a fresh process is about 1.4× slower, and it needs PHP 8.4. The method, every table and how to repeat the measurements are in [Why this runtime](docs/why.md).
+Where it is **not** better, said plainly: the runtime is paid once, so a single very small API installs more (met.no alone: 3.3 MB against 2.5 MB) and every further API on the same runtime only adds its own, smaller code (the three above together are half of OpenAPI Generator's), the first call in a fresh process is about 1.25× slower (1.19× with OPcache), and it needs PHP 8.4. The method, every table and how to repeat the measurements are in [Why this runtime](docs/why.md).
 
 ## In thirty seconds
 

@@ -235,7 +235,8 @@ abstract class ApiClient
         $replayable = !($request->body instanceof StreamInterface) || $request->body->isSeekable();
         $baseUrl = null;
         for ($attempt = 0;; $attempt++) {
-            $security = SecurityApplier::apply($this->securityCredentials, $spec->security, static::SECURITY_SCHEMES);
+            // An operation with no security requirement sends no credentials: what SecurityApplier answers for it, without loading it.
+            $security = $spec->security === [] ? new AppliedSecurity() : SecurityApplier::apply($this->securityCredentials, $spec->security, static::SECURITY_SCHEMES);
             $url = $this->requestUrl($spec, $request, $security->query, $baseUrl);
             $response = $this->exchange($spec, $url, $request, $security);
             if ($attempt === 0 && $security->providers !== [] && $replayable && $response->getStatusCode() === 401 && !$spec->succeeded(401)) {
@@ -254,7 +255,10 @@ abstract class ApiClient
      */
     private function exchange(Operation $spec, string $url, PreparedRequest $request, AppliedSecurity $security): ResponseInterface
     {
-        $headers = CookieHeader::merge($request->headers, $security->headers);
+        // Merging only matters when there are credentials to add or a Cookie header to check.
+        $headers = $security->headers === [] && !self::hasCookieHeader($request->headers)
+            ? $request->headers
+            : CookieHeader::merge($request->headers, $security->headers);
         $body = $request->body;
         if ($this->transport instanceof Psr18Transport) {
             return $this->transport->sendResponse(new PsrRequest($spec->method, $url, $headers, $body ?? ''), $spec->streamsResponse(), $security->certificate);
@@ -264,6 +268,17 @@ abstract class ApiClient
         }
         $buffered = $this->transport->send($spec->method, $url, $headers, $body instanceof StreamInterface ? (string) $body : $body);
         return new PsrResponse($buffered->status, $buffered->headers, $buffered->body);
+    }
+
+    /** @param array<array-key, string> $headers */
+    private static function hasCookieHeader(array $headers): bool
+    {
+        foreach ($headers as $name => $value) {
+            if (strcasecmp((string) $name, 'Cookie') === 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

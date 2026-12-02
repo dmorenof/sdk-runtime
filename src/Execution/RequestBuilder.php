@@ -19,7 +19,12 @@ final class RequestBuilder
             throw new \InvalidArgumentException('HTTP TRACE must not contain a request body.');
         }
         $parameters = RequestParameters::prepare($spec, $input);
-        [$bytes, $contentType] = RequestBody::prepare($spec, $input->body, $input->bodyPresent);
+        // No body to send and no body metadata to check (the case of most GET and DELETE calls): RequestBody, and the
+        // media type and serializer classes it loads, are not needed at all.
+        [$bytes, $contentType] = !$input->bodyPresent && $spec->requestBody === null && $spec->requestMediaType === 'application/json'
+            && $spec->bodySerialization === [] && $spec->bodyParts === []
+            ? [null, null]
+            : RequestBody::prepare($spec, $input->body, $input->bodyPresent);
 
         $headers = ['Accept' => ResponseDecoder::accept($spec)] + $parameters['headers'];
         if ($contentType !== null) {

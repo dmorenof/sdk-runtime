@@ -124,7 +124,7 @@ Generated models extend `DTO` and declare:
 | `MODEL_VALIDATION` | Rules for the model as a whole. |
 | `OPERATION_FIELDS` | (Parameter objects only) `['path' => [...], 'query' => [...], 'header' => [...]]`, property → wire name. |
 
-Collections extend `TypedArray` (`ITEM_VALIDATION`, `COLLECTION_VALIDATION`), maps extend `Map` (`VALUE_TYPE`, `VALUE_NULLABLE`, `VALUE_VALIDATION`, `MAP_VALIDATION`), and `oneOf`/`anyOf` wrappers extend `OneOf`/`AnyOf` (`TYPES`, `DISCRIMINATOR_PROPERTY`, `DISCRIMINATOR_MAPPING`, `BRANCH_SCHEMAS`, `SCHEMA_DEFINITIONS`).
+Collections extend `TypedArray` (`ITEM_VALIDATION`, `COLLECTION_VALIDATION`), maps extend `Map` (`VALUE_TYPE`, `VALUE_NULLABLE`, `VALUE_VALIDATION`, `MAP_VALIDATION`), and `oneOf`/`anyOf` wrappers extend `OneOf`/`AnyOf` (`TYPES`, `SELECTOR`, `FALLBACK`, `DISCRIMINATOR_PROPERTY`, `DISCRIMINATOR_MAPPING`, and with whole-schema checks `BRANCH_SCHEMAS`, `SCHEMA_DEFINITIONS`).
 
 ## Stability
 

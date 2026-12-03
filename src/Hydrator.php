@@ -96,11 +96,15 @@ final class Hydrator
     private static function convert(mixed $value, string $kind, bool $nullable, string $where): mixed
     {
         $builtin = isset(self::BUILTIN_KINDS[$kind]);
+        // A nullable union property (`nullable: true` beside the anyOf, as Stripe writes it) takes null as null: no branch has to.
+        if ($value === null && $nullable) {
+            return null;
+        }
         if (!$builtin && self::classKind($kind) === 'anyOf') {
             return $value instanceof $kind ? $value : $kind::fromValue($value);
         }
         if ($value === null) {
-            if (!$nullable && $kind !== 'mixed' && $kind !== 'null') {
+            if ($kind !== 'mixed' && $kind !== 'null') {
                 throw new \UnexpectedValueException("Unexpected null at $where.");
             }
             return null;

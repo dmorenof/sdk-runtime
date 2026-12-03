@@ -2,7 +2,9 @@ class Dmorenof\SdkRuntime\AnyOf implements JsonSerializable
     const protected BRANCH_SCHEMAS
     const protected DISCRIMINATOR_MAPPING
     const protected DISCRIMINATOR_PROPERTY
+    const protected FALLBACK
     const protected SCHEMA_DEFINITIONS
+    const protected SELECTOR
     const protected TYPES
     method protected final __construct(mixed $original, array $matches)
     method public jsonSerialize(): mixed

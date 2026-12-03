@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [1.16.0] — 2026-12-03
+
+- **Unions are resolved by marks, not by walking schemas.** A generated `AnyOf`/`OneOf` can declare `SELECTOR`: for each branch, the JSON types it accepts (`json`), the members an object must carry (`required`), the members limited to a few values (`enum`, such as `object: customer` or `deleted: true`) and the rules of a scalar (`rules`). A value is offered only to the branches whose marks it carries, and each of those is built; the branch's own type checks the rest as it is built. Order of decision: a declared discriminator with a known tag picks the branch directly; otherwise the marks; where those do not tell branches apart, the marks of members' values (`deep`, `items`) and the members each declares (`members`): the strictly narrowest branch that declares every member the value carries, then `FALLBACK`, the model they all extend (a Cat or Dog that says neither is a Pet); a value that shows nothing that decides is refused, naming the branches, instead of guessing. No schema, and none of the schemas it reaches, is kept in the class. Measured on Stripe (generator from the same branch, PHP 8.4, median of 9 fresh processes): first call of `GET /v1/customers/{id}` 14.5 → 5.0 ms without OPcache and 4.1 → 1.6 ms with its file cache, memory 6.3 → 1.3 MB; a list of 100 charges 40.5 → 8.0 ms first call, 2.7 → 1.8 ms warm, 18.1 → 2.0 MB. Both versions pick the same branches.
+- **Fix: a nullable union property takes null.** A property whose union is nullable beside its `anyOf` (`nullable: true`, as Stripe writes `charge.application`) refused `null` with «Expected at least one anyOf match», so a list of Stripe charges failed to read. `Hydrator` now returns null for a nullable property before asking the union.
+- `BRANCH_SCHEMAS`/`SCHEMA_DEFINITIONS` still work as before (whole-schema check, for SDKs generated earlier or with the generator's `--union-schemas`). Additive: constants `SELECTOR` and `FALLBACK` of `AnyOf`.
+
 ## [1.15.0] — 2026-12-03
 
 - **New package name: `sdk-generator/sdk-runtime`.** The repository moved to the [sdk-generator](https://github.com/sdk-generator) organization. Install it with `composer require sdk-generator/sdk-runtime`; the package declares `replace: dmorenof/sdk-runtime`, so SDKs that still require the old name resolve to it. `dmorenof/sdk-runtime` is abandoned in favour of the new name. The namespace (`Dmorenof\\SdkRuntime\\`) and the code are unchanged.

@@ -12,7 +12,7 @@ on:
         description: 'Runs per tool and scenario (the median is reported)'
         default: '7'
       casafari_ref:
-        description: 'Ref of dmorenof/casafari-sdk to build ours from'
+        description: 'Ref of sdk-generator/casafari-sdk to build ours from'
         default: 'master'
       runtime_ref:
         description: 'Branch of sdk-runtime to run ours on (default: the published runtime)'
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: dmorenof/casafari-sdk
+          repository: sdk-generator/casafari-sdk
           ref: ${{ inputs.casafari_ref || 'master' }}
           path: casafari
       - uses: shivammathur/setup-php@v2
@@ -54,7 +54,7 @@ jobs:
         if: env.SDK_GENERATOR_REF != ''
         uses: actions/checkout@v7
         with:
-          repository: dmorenof/sdk-generator
+          repository: sdk-generator/sdk-generator
           ref: ${{ env.SDK_GENERATOR_REF }}
           path: generator
       - name: Ours, installed the way a user installs it (production dependencies only)
@@ -65,16 +65,16 @@ jobs:
           if [[ -n "$SDK_GENERATOR_REF" ]]; then
             composer install --working-dir=generator --no-interaction --prefer-dist --no-progress --quiet
             rm -rf /tmp/ours/src /tmp/gen
-            php generator/bin/generate-sdk.php casafari/contract/openapi.json /tmp/gen CasafariSDK dmorenof/casafari-sdk
+            php generator/bin/generate-sdk.php casafari/contract/openapi.json /tmp/gen CasafariSDK sdk-generator/casafari-sdk
             cp -r /tmp/gen/src /tmp/ours/src
           fi
           if [[ -n "$SDK_RUNTIME_REF" ]]; then
-            composer config --working-dir=/tmp/ours repositories.runtime vcs https://github.com/dmorenof/sdk-runtime
+            composer config --working-dir=/tmp/ours repositories.runtime vcs https://github.com/sdk-generator/sdk-runtime
             composer config --working-dir=/tmp/ours minimum-stability dev
-            composer require --working-dir=/tmp/ours "dmorenof/sdk-runtime:dev-$SDK_RUNTIME_REF as 1.99.0" --no-update --no-interaction --quiet
+            composer require --working-dir=/tmp/ours "sdk-generator/sdk-runtime:dev-$SDK_RUNTIME_REF as 1.99.0" --no-update --no-interaction --quiet
           fi
           composer install --working-dir=/tmp/ours --no-dev --no-interaction --prefer-dist --no-progress --quiet
-          composer show dmorenof/sdk-runtime --working-dir=/tmp/ours | grep -E '^(name|versions|source)' | cut -c1-120
+          composer show sdk-generator/sdk-runtime --working-dir=/tmp/ours | grep -E '^(name|versions|source)' | cut -c1-120
       - name: OpenAPI Generator 7.26.0 from the same contract
         run: |
           curl -fLsS --retry 3 -o /tmp/og.jar https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar
@@ -124,7 +124,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: dmorenof/casafari-sdk
+          repository: sdk-generator/casafari-sdk
           ref: ${{ inputs.casafari_ref || 'master' }}
           path: casafari
       - uses: shivammathur/setup-php@v2
@@ -136,7 +136,7 @@ jobs:
         if: env.SDK_GENERATOR_REF != ''
         uses: actions/checkout@v7
         with:
-          repository: dmorenof/sdk-generator
+          repository: sdk-generator/sdk-generator
           ref: ${{ env.SDK_GENERATOR_REF }}
           path: generator
       - name: Ours, installed the way a user installs it
@@ -147,16 +147,16 @@ jobs:
           if [[ -n "$SDK_GENERATOR_REF" ]]; then
             composer install --working-dir=generator --no-interaction --prefer-dist --no-progress --quiet
             rm -rf /tmp/ours/src /tmp/gen
-            php generator/bin/generate-sdk.php casafari/contract/openapi.json /tmp/gen CasafariSDK dmorenof/casafari-sdk
+            php generator/bin/generate-sdk.php casafari/contract/openapi.json /tmp/gen CasafariSDK sdk-generator/casafari-sdk
             cp -r /tmp/gen/src /tmp/ours/src
           fi
           if [[ -n "$SDK_RUNTIME_REF" ]]; then
-            composer config --working-dir=/tmp/ours repositories.runtime vcs https://github.com/dmorenof/sdk-runtime
+            composer config --working-dir=/tmp/ours repositories.runtime vcs https://github.com/sdk-generator/sdk-runtime
             composer config --working-dir=/tmp/ours minimum-stability dev
-            composer require --working-dir=/tmp/ours "dmorenof/sdk-runtime:dev-$SDK_RUNTIME_REF as 1.99.0" --no-update --no-interaction --quiet
+            composer require --working-dir=/tmp/ours "sdk-generator/sdk-runtime:dev-$SDK_RUNTIME_REF as 1.99.0" --no-update --no-interaction --quiet
           fi
           composer install --working-dir=/tmp/ours --no-dev --no-interaction --prefer-dist --no-progress --quiet
-          composer show dmorenof/sdk-runtime --working-dir=/tmp/ours | grep -E '^(name|versions|source)' | cut -c1-120
+          composer show sdk-generator/sdk-runtime --working-dir=/tmp/ours | grep -E '^(name|versions|source)' | cut -c1-120
       - name: Profile
         run: |
           php -m | grep -i xdebug || { echo 'Xdebug is not loaded'; exit 1; }

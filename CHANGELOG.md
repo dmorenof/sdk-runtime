@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.15.0] — 2026-12-03
+
+- **New package name: `sdk-generator/sdk-runtime`.** The repository moved to the [sdk-generator](https://github.com/sdk-generator) organization. Install it with `composer require sdk-generator/sdk-runtime`; the package declares `replace: dmorenof/sdk-runtime`, so SDKs that still require the old name resolve to it. `dmorenof/sdk-runtime` is abandoned in favour of the new name. The namespace (`Dmorenof\\SdkRuntime\\`) and the code are unchanged.
+- Requires `sdk-generator/typed-array` `^1.4.0` (the new name of `typedarray/typedarray`).
+
 ## [1.14.2] — 2026-12-02
 
 - **A first call in a fresh process loads less.** About 90 % of a first call without OPcache is compiling the PHP files it loads, so a plain call no longer loads what it does not use: a call without a body does not load `RequestBody` (nor `MediaType`), an operation without security does not load `SecurityApplier`, no credentials and no Cookie header do not load `CookieHeader`, a transport without retries or redirects builds no `RetryPolicy` or `RedirectPolicy`, and turning a failed answer into an `ApiException` moves to `Execution\ResponseFailure`, which a successful call never loads. Six files fewer in the process (74 → 67). Measured with `audit/bench-cold.php` (PHP 8.4, median of 41 fresh processes, against OpenAPI Generator 7.26): first call 5.1 → 4.5 ms without OPcache (1.41× → 1.25×) and 1.57 → 1.40 ms with OPcache's file cache (1.34× → 1.19×). No behavior change. `ColdPathTest` guards the list.

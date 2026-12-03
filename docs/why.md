@@ -1,6 +1,6 @@
 # Why this runtime, and not a generic generator
 
-A generic generator (OpenAPI Generator is the usual choice) gives you every feature of the standard and every language. This runtime and its [generator](https://github.com/dmorenof/sdk-generator) do one thing, PHP 8.4, and spend the savings on what you notice: **less code on disk, less memory, a call that is as fast or faster, and less to write**.
+A generic generator (OpenAPI Generator is the usual choice) gives you every feature of the standard and every language. This runtime and its [generator](https://github.com/sdk-generator/sdk-generator) do one thing, PHP 8.4, and spend the savings on what you notice: **less code on disk, less memory, a call that is as fast or faster, and less to write**.
 
 Everything below was measured on a real contract, not a toy: Casafari's published OpenAPI 3.1 (46 operations), against **OpenAPI Generator 7.26** (PHP, Guzzle, `modern` mode) generating from the same file. Each measurement is a clean PHP 8.4 process on a GitHub Actions runner, with the same mocked answer on both sides; speed is the median of 7 runs, and only ratios taken **inside one run** are compared, because a shared runner's absolute times drift. You can repeat it: the `audit-casafari` workflow of this repository (Actions → Audit Casafari) does exactly this.
 
@@ -76,7 +76,7 @@ In OpenAPI Generator's model the same read is `$location->getName()`, and `$mode
 We would rather you choose well than choose us:
 
 - **You are on PHP older than 8.4.** This runtime needs 8.4 (property hooks); OpenAPI Generator's client runs on PHP 8.1.
-- **Your contract uses something we refuse.** This generator is a deliberate subset of OpenAPI and rejects, with a message, what it does not support (remote `$ref`, structured XML models and some exotic compositions; see [Supported scope](https://github.com/dmorenof/sdk-generator/blob/main/docs/SUPPORTED_SCOPE.md)). OpenAPI Generator covers more of the standard.
+- **Your contract uses something we refuse.** This generator is a deliberate subset of OpenAPI and rejects, with a message, what it does not support (remote `$ref`, structured XML models and some exotic compositions; see [Supported scope](https://github.com/sdk-generator/sdk-generator/blob/main/docs/SUPPORTED_SCOPE.md)). OpenAPI Generator covers more of the standard.
 - **You need another language.** This is PHP only.
 - **The first call matters more than the next thousand.** A first call in a fresh process takes about 1.25× as long (3.83 ms against 3.07 ms; runtime 1.14.2 and generator 1.16.0 against OpenAPI Generator 7.26, PHP 8.4 on a GitHub runner, median of 41 processes), because more PHP has to be compiled (36 files against 26). With OPcache's file cache both are faster and the ratio stays: 1.23 ms against 0.99 ms (1.24×). The whole process is 1.13× (1.17× with OPcache). With `opcache.preload` of the runtime and Guzzle it drops to about 0.75 ms. Measure it yourself with Actions → Audit speed → `cold`.
 - **You want answers checked.** An answer is read as the API sent it (decision D25): PHP's own type errors still refuse a value that does not fit, but a rule such as a length or a range is not checked on a response, and a field the API left out is simply not set. If your API is not trustworthy, validate in your own code.
@@ -86,5 +86,5 @@ We would rather you choose well than choose us:
 - **One engine.** Hydration, serialization, authentication and errors are in the runtime; a fix reaches every SDK with a `composer update`.
 - **Nothing is checked twice.** A value is checked where it enters a model (a PHP 8.4 `set` hook). A call only serializes, and an answer is read without a second pass.
 - **Inline hydration.** The generator writes, per model, a `match` that converts the common members directly, and leaves only the unusual ones to the general path.
-- **Typed collections and maps** reuse one small library, [TypedArray](https://github.com/dmorenof/TypedArray), instead of generating a class of array plumbing per list.
+- **Typed collections and maps** reuse one small library, [TypedArray](https://github.com/sdk-generator/typed-array), instead of generating a class of array plumbing per list.
 - **Only what you use is loaded.** Classes load on demand, and the installed package leaves out its tests and development files.

@@ -1,6 +1,6 @@
 # sdk-runtime documentation
 
-The runtime is the shared engine behind every SDK made by [sdk-generator](https://github.com/dmorenof/sdk-generator). A generated SDK only contains what is specific to its API (models, operations, names). Everything else lives here: sending requests, authentication, validation, errors, retries, streaming.
+The runtime is the shared engine behind every SDK made by [sdk-generator](https://github.com/sdk-generator/sdk-generator). A generated SDK only contains what is specific to its API (models, operations, names). Everything else lives here: sending requests, authentication, validation, errors, retries, streaming.
 
 Pick your starting point.
 

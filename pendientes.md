@@ -56,7 +56,7 @@ Una versión se publica cuando el trabajo está **terminado y probado**, y solo 
 ## Publicado en la 1.13.0
 
 - Serialización anidada `nested` (consulta, formularios urlencoded y multipart), `pathAllowReserved` (resto de ruta con barras) y el tipo del argumento `$path` (acepta un caso de enum).
-- `typedarray/typedarray` pasa de `^1.1` a `^1.3.1` y las colecciones sin reglas por elemento ya no recorren los elementos con `Constraints::validate` (antes en el PR #39, ya integrado). Nota: `docs/PUBLIC_API.md` dice que estrechar un rango de dependencia es un cambio mayor; el precedente (`^1.0` → `^1.1`) lo trató como menor.
+- `sdk-generator/typed-array` pasa de `^1.1` a `^1.3.1` y las colecciones sin reglas por elemento ya no recorren los elementos con `Constraints::validate` (antes en el PR #39, ya integrado). Nota: `docs/PUBLIC_API.md` dice que estrechar un rango de dependencia es un cambio mayor; el precedente (`^1.0` → `^1.1`) lo trató como menor.
 
 ## Pendiente en el resto del proyecto
 

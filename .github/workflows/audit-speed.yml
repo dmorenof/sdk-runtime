@@ -49,9 +49,9 @@ jobs:
       - name: Install the published generator and runtime
         run: |
           mkdir -p /tmp/gen && cd /tmp/gen
-          composer require dmorenof/sdk-generator --no-interaction --no-progress
-          composer show dmorenof/sdk-generator | grep -E '^(name|versions)'
-          composer show dmorenof/sdk-runtime | grep -E '^(name|versions)'
+          composer require sdk-generator/sdk-generator --no-interaction --no-progress
+          composer show sdk-generator/sdk-generator | grep -E '^(name|versions)'
+          composer show sdk-generator/sdk-runtime | grep -E '^(name|versions)'
       - name: Generate both SDKs from the same specification
         run: |
           OUT=/tmp/audit-out; mkdir -p "$OUT"
@@ -64,12 +64,12 @@ jobs:
         run: |
           mkdir -p /tmp/gen2 && cd /tmp/gen2 && echo "{}" > composer.json
           composer config repositories.runtime path "$GITHUB_WORKSPACE"
-          composer config repositories.generator vcs https://github.com/dmorenof/sdk-generator
+          composer config repositories.generator vcs https://github.com/sdk-generator/sdk-generator
           composer config minimum-stability dev
           composer config prefer-stable false
-          composer require "dmorenof/sdk-runtime:dev-${GITHUB_REF_NAME} as 1.9.9" "dmorenof/sdk-generator:dev-${{ inputs.generator_ref }}" --no-interaction --no-progress
-          composer show dmorenof/sdk-runtime | grep -E '^(name|versions)'
-          composer show dmorenof/sdk-generator | grep -E '^(name|versions)'
+          composer require "sdk-generator/sdk-runtime:dev-${GITHUB_REF_NAME} as 1.9.9" "sdk-generator/sdk-generator:dev-${{ inputs.generator_ref }}" --no-interaction --no-progress
+          composer show sdk-generator/sdk-runtime | grep -E '^(name|versions)'
+          composer show sdk-generator/sdk-generator | grep -E '^(name|versions)'
           mkdir -p /tmp/audit-out2
           php /tmp/gen2/vendor/bin/generate-sdk.php "$GITHUB_WORKSPACE/audit/specs/${{ inputs.spec }}.json" /tmp/audit-out2/ours-${{ inputs.spec }} 'Ours' ours/accounts
           ln -s /tmp/audit-out/oag-${{ inputs.spec }} /tmp/audit-out2/oag-${{ inputs.spec }}

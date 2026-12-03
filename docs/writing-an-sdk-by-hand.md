@@ -3,7 +3,7 @@
 You do not need an OpenAPI file to use this runtime. A generated SDK is a client class, some operation arrays and some
 models; you can write the same three things yourself for an API that has no specification (a payment gateway, an internal
 service) and get the transport, retries, authentication, typed models and errors for free.
-[redsys-sdk](https://github.com/dmorenof/redsys-sdk) is a real one, written this way.
+[redsys-sdk](https://github.com/sdk-generator/redsys-sdk) is a real one, written this way.
 
 ## 1. The client: servers and operations
 
@@ -83,4 +83,4 @@ with a signed envelope; `Gateway` in redsys-sdk does exactly that around two ope
 ## What a generated SDK adds
 
 The generator writes these three things for you from a specification, and the models for every schema in it. If you have a
-specification, use [sdk-generator](https://github.com/dmorenof/sdk-generator); if you do not, this page is the whole recipe.
+specification, use [sdk-generator](https://github.com/sdk-generator/sdk-generator); if you do not, this page is the whole recipe.

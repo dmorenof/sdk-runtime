@@ -19,13 +19,15 @@ class AnyOf implements \JsonSerializable
     /**
      * How each branch is recognized, computed when the SDK is generated: the JSON types it accepts (`json`), the members
      * an object must carry (`required`), the members limited to a few values (`enum`) and the rules of a scalar (`rules`);
-     * for oneOf branches those marks cannot tell apart, the members each declares (`members`).
+     * where those do not tell branches apart, the marks of members' values (`deep`, and `items` for a list's items) and,
+     * for oneOf branches still alike, the members each declares (`members`), which the value's own
+     * members then decide between (see explainingBranch()).
      * A value is offered only to the branches whose marks it carries, so no schema is walked while reading.
      *
-     * @var list<array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>, members?: list<string>}>
+     * @var list<array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>, deep?: array<string, array<string, mixed>>, items?: array<string, mixed>, members?: list<string>}>
      */
     protected const array SELECTOR = [];
-    /** The model every branch extends, built when a value fits several oneOf branches that declare as many of its members. */
+    /** The model every branch extends, built when a value's members do not decide between oneOf branches. */
     protected const string FALLBACK = '';
     protected const string DISCRIMINATOR_PROPERTY = '';
     /** @var array<string, class-string> */
@@ -102,13 +104,9 @@ class AnyOf implements \JsonSerializable
                 $failures[] = static::TYPES[$index] . ': ' . $exception->getMessage();
             }
         }
-        if (count($matches) > 1 && $fits !== [] && is_a(static::class, OneOf::class, true) && !in_array(null, $fits, true)) {
-            // Branches the generator found no mark for: the one that declares most of the value's members, else the model
-            // they extend, else the first of them. A value of a defined shape is always built as a model of the contract.
-            $best = array_keys($fits, max($fits), true);
-            $matches = count($best) === 1 || static::FALLBACK === ''
-                ? [$matches[$best[0]]]
-                : [Hydrator::hydrate($original, static::FALLBACK, false, static::class)];
+        if (count($matches) > 1 && $fits !== [] && is_a(static::class, OneOf::class, true) && !in_array(null, $fits, true)
+            && $original instanceof \stdClass) {
+            $matches = self::explainingBranch($original, $matches);
         }
         $matches = array_values($matches);
         if ($matches === [] && $failures !== []) {
@@ -125,7 +123,7 @@ class AnyOf implements \JsonSerializable
     /**
      * Whether a JSON value carries the marks of one branch.
      *
-     * @param array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>} $signature
+     * @param array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>, deep?: array<string, array<string, mixed>>, items?: array<string, mixed>} $signature
      */
     private static function carries(mixed $value, array $signature, string $mode): bool
     {
@@ -144,6 +142,21 @@ class AnyOf implements \JsonSerializable
                     return false;
                 }
             }
+            foreach ($signature['deep'] ?? [] as $name => $marks) {
+                /** @var array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>, deep?: array<string, array<string, mixed>>, items?: array<string, mixed>} $marks */
+                if (property_exists($value, $name) && $value->{$name} !== null && !self::carries($value->{$name}, $marks, $mode)) {
+                    return false;
+                }
+            }
+        }
+        if (isset($signature['items']) && is_array($value)) {
+            /** @var array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>, deep?: array<string, array<string, mixed>>, items?: array<string, mixed>} $items */
+            $items = $signature['items'];
+            foreach ($value as $item) {
+                if (!self::carries($item, $items, $mode)) {
+                    return false;
+                }
+            }
         }
         if (isset($signature['rules']) && $value !== null) {
             try {
@@ -156,19 +169,54 @@ class AnyOf implements \JsonSerializable
     }
 
     /**
-     * How many of an object's members a branch declares, or null when the branch keeps no list (its marks tell it apart).
+     * Whether a branch keeps the list of the members it declares (only branches whose marks cannot tell them apart do).
      *
      * @param array<string, mixed> $signature
      */
-    private static function declaredMembers(mixed $value, array $signature): ?int
+    private static function declaredMembers(mixed $value, array $signature): ?bool
     {
-        if (!isset($signature['members']) || !is_array($signature['members']) || !$value instanceof \stdClass) {
-            return null;
-        }
-        return count(array_intersect(array_keys(get_object_vars($value)), $signature['members']));
+        return isset($signature['members']) && is_array($signature['members']) && $value instanceof \stdClass ? true : null;
     }
 
-        /** @param list<string> $types */
+    /**
+     * Among oneOf branches that no mark tells apart, the one the value's members show it is: of the branches that declare every
+     * member the value has (of those any branch declares), the one whose members all the others also declare, the narrowest
+     * reading that explains the value. When the value says nothing that decides (it fits branches none of which contains the other), the model they extend is built;
+     * with none, the value is refused: neither the contract nor the value say which object it is.
+     *
+     * @param array<int, mixed> $matches Built branches, by index.
+     * @return list<mixed>
+     */
+    private static function explainingBranch(\stdClass $value, array $matches): array
+    {
+        $members = [];
+        foreach (array_keys($matches) as $index) {
+            /** @var list<string> $declared */
+            $declared = static::SELECTOR[$index]['members'] ?? [];
+            $members[$index] = $declared;
+        }
+        $known = array_intersect(array_keys(get_object_vars($value)), array_merge(...array_values($members)));
+        $covering = array_filter($members, static fn (array $declared): bool => array_diff($known, $declared) === []);
+        foreach ($covering as $index => $declared) {
+            $narrowest = true;
+            foreach ($covering as $otherIndex => $other) {
+                // Strictly narrower than every other: two branches that declare the same members are not told apart by them.
+                $narrowest = $narrowest && ($otherIndex === $index
+                    || (array_diff($declared, $other) === [] && array_diff($other, $declared) !== []));
+            }
+            if ($narrowest) {
+                return [$matches[$index]];
+            }
+        }
+        if (static::FALLBACK !== '') {
+            return [Hydrator::hydrate($value, static::FALLBACK, false, static::class)];
+        }
+        $names = array_map(static fn (int $index): string => static::TYPES[$index], array_keys($covering === [] ? $members : $covering));
+        throw new \UnexpectedValueException('The value of ' . static::class . ' does not show which of ' . implode(', ', $names)
+            . ' it is: it carries none of the members that tell them apart, and the contract declares no discriminator.');
+    }
+
+    /** @param list<string> $types */
     private static function hasJsonType(mixed $value, array $types): bool
     {
         $type = match (true) {

@@ -83,6 +83,16 @@ class SelectorUnrelatedChoice extends OneOf
     ];
 }
 
+/** Pet and Cat: one declares all the other does and more. */
+class SelectorNestedChoice extends OneOf
+{
+    protected const array TYPES = [SelectorCat::class, SelectorPet::class];
+    protected const array SELECTOR = [
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['hunts', 'name']],
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['name']],
+    ];
+}
+
 class SelectorNumberOrNull extends OneOf
 {
     protected const array TYPES = ['float', 'null'];
@@ -153,10 +163,19 @@ final class UnionSelectorTest extends TestCase
         self::assertSame(SelectorDog::class, $dog->matchedVariants()[0]::class);
     }
 
-    public function testWithNoSharedModelATieBuildsTheFirstBranch(): void
+    public function testAValueThatShowsNothingThatDecidesIsRefusedWithoutASharedModel(): void
     {
-        $first = DTO::readingResponse(static fn () => SelectorUnrelatedChoice::fromValue((object) ['name' => 'Rex']));
-        self::assertSame(SelectorCat::class, $first->matchedVariants()[0]::class);
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('does not show which of');
+        DTO::readingResponse(static fn () => SelectorUnrelatedChoice::fromValue((object) ['name' => 'Rex']));
+    }
+
+    public function testTheNarrowestBranchThatExplainsTheValueIsBuilt(): void
+    {
+        $plain = DTO::readingResponse(static fn () => SelectorNestedChoice::fromValue((object) ['name' => 'Tom']));
+        self::assertSame(SelectorPet::class, $plain->matchedVariants()[0]::class);
+        $cat = DTO::readingResponse(static fn () => SelectorNestedChoice::fromValue((object) ['name' => 'Tom', 'hunts' => true, 'unknown' => 1]));
+        self::assertSame(SelectorCat::class, $cat->matchedVariants()[0]::class);
     }
 
     public function testDeclaredTagWinsAndAnUntaggedValueFallsBack(): void

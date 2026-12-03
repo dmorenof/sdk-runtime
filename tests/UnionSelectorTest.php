@@ -56,8 +56,8 @@ class SelectorPetChoice extends OneOf
 {
     protected const array TYPES = [SelectorCat::class, SelectorDog::class];
     protected const array SELECTOR = [
-        ['json' => ['object'], 'required' => ['name']],
-        ['json' => ['object'], 'required' => ['name']],
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['hunts', 'name']],
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['name', 'packSize']],
     ];
     protected const string FALLBACK = SelectorPet::class;
 }
@@ -66,12 +66,21 @@ class SelectorTaggedPetChoice extends OneOf
 {
     protected const array TYPES = [SelectorCat::class, SelectorDog::class];
     protected const array SELECTOR = [
-        ['json' => ['object'], 'required' => ['name']],
-        ['json' => ['object'], 'required' => ['name']],
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['hunts', 'name']],
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['name', 'packSize']],
     ];
     protected const string FALLBACK = SelectorPet::class;
     protected const string DISCRIMINATOR_PROPERTY = 'kind';
     protected const array DISCRIMINATOR_MAPPING = ['cat' => SelectorCat::class, 'dog' => SelectorDog::class];
+}
+
+class SelectorUnrelatedChoice extends OneOf
+{
+    protected const array TYPES = [SelectorCat::class, SelectorDog::class];
+    protected const array SELECTOR = [
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['hunts', 'name']],
+        ['json' => ['object'], 'required' => ['name'], 'members' => ['name', 'packSize']],
+    ];
 }
 
 class SelectorNumberOrNull extends OneOf
@@ -134,6 +143,20 @@ final class UnionSelectorTest extends TestCase
         self::assertCount(1, $pet->matchedVariants());
         self::assertSame(SelectorPet::class, $pet->matchedVariants()[0]::class);
         self::assertSame('{"name":"Tom"}', json_encode($pet, JSON_THROW_ON_ERROR));
+    }
+
+    public function testTheBranchThatDeclaresMostOfTheValueIsBuilt(): void
+    {
+        $cat = DTO::readingResponse(static fn () => SelectorPetChoice::fromValue((object) ['name' => 'Tom', 'hunts' => true]));
+        self::assertSame(SelectorCat::class, $cat->matchedVariants()[0]::class);
+        $dog = DTO::readingResponse(static fn () => SelectorUnrelatedChoice::fromValue((object) ['name' => 'Rex', 'packSize' => 3]));
+        self::assertSame(SelectorDog::class, $dog->matchedVariants()[0]::class);
+    }
+
+    public function testWithNoSharedModelATieBuildsTheFirstBranch(): void
+    {
+        $first = DTO::readingResponse(static fn () => SelectorUnrelatedChoice::fromValue((object) ['name' => 'Rex']));
+        self::assertSame(SelectorCat::class, $first->matchedVariants()[0]::class);
     }
 
     public function testDeclaredTagWinsAndAnUntaggedValueFallsBack(): void

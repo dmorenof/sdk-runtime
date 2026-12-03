@@ -18,13 +18,14 @@ class AnyOf implements \JsonSerializable
     protected const array SCHEMA_DEFINITIONS = [];
     /**
      * How each branch is recognized, computed when the SDK is generated: the JSON types it accepts (`json`), the members
-     * an object must carry (`required`), the members limited to a few values (`enum`) and the rules of a scalar (`rules`).
+     * an object must carry (`required`), the members limited to a few values (`enum`) and the rules of a scalar (`rules`);
+     * for oneOf branches those marks cannot tell apart, the members each declares (`members`).
      * A value is offered only to the branches whose marks it carries, so no schema is walked while reading.
      *
-     * @var list<array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>}>
+     * @var list<array{json?: list<string>, required?: list<string>, enum?: array<string, list<scalar>>, rules?: array<string, mixed>, members?: list<string>}>
      */
     protected const array SELECTOR = [];
-    /** The type every branch shares (a parent model), built when a value carries the marks of several oneOf branches. */
+    /** The model every branch extends, built when a value fits several oneOf branches that declare as many of its members. */
     protected const string FALLBACK = '';
     protected const string DISCRIMINATOR_PROPERTY = '';
     /** @var array<string, class-string> */
@@ -89,19 +90,27 @@ class AnyOf implements \JsonSerializable
         }
         $matches = [];
         $failures = [];
+        $fits = [];
         foreach (static::SELECTOR as $index => $signature) {
             if (!self::carries($original, $signature, 'neutral')) {
                 continue;
             }
             try {
-                $matches[] = Hydrator::hydrate($original, static::TYPES[$index], false, static::class);
+                $matches[$index] = Hydrator::hydrate($original, static::TYPES[$index], false, static::class);
+                $fits[$index] = self::declaredMembers($original, $signature);
             } catch (\UnexpectedValueException|\InvalidArgumentException|\ValueError|\TypeError $exception) {
                 $failures[] = static::TYPES[$index] . ': ' . $exception->getMessage();
             }
         }
-        if (count($matches) > 1 && static::FALLBACK !== '' && is_a(static::class, OneOf::class, true)) {
-            $matches = [Hydrator::hydrate($original, static::FALLBACK, false, static::class)];
+        if (count($matches) > 1 && $fits !== [] && is_a(static::class, OneOf::class, true) && !in_array(null, $fits, true)) {
+            // Branches the generator found no mark for: the one that declares most of the value's members, else the model
+            // they extend, else the first of them. A value of a defined shape is always built as a model of the contract.
+            $best = array_keys($fits, max($fits), true);
+            $matches = count($best) === 1 || static::FALLBACK === ''
+                ? [$matches[$best[0]]]
+                : [Hydrator::hydrate($original, static::FALLBACK, false, static::class)];
         }
+        $matches = array_values($matches);
         if ($matches === [] && $failures !== []) {
             try {
                 static::assertMatchCount(0);
@@ -146,7 +155,20 @@ class AnyOf implements \JsonSerializable
         return true;
     }
 
-    /** @param list<string> $types */
+    /**
+     * How many of an object's members a branch declares, or null when the branch keeps no list (its marks tell it apart).
+     *
+     * @param array<string, mixed> $signature
+     */
+    private static function declaredMembers(mixed $value, array $signature): ?int
+    {
+        if (!isset($signature['members']) || !is_array($signature['members']) || !$value instanceof \stdClass) {
+            return null;
+        }
+        return count(array_intersect(array_keys(get_object_vars($value)), $signature['members']));
+    }
+
+        /** @param list<string> $types */
     private static function hasJsonType(mixed $value, array $types): bool
     {
         $type = match (true) {

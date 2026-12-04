@@ -26,7 +26,7 @@ Measured on 2026-12-04 (runtime 1.16.0, generator 1.19.0) against OpenAPI Genera
 
 And less to write: OAuth2 tokens are fetched and renewed for you, models are plain typed properties (no getters and setters), and retries, redirects, timeouts and proxies are one `Configuration`.
 
-Where it is **not** better, said plainly: the runtime is paid once, so a single very small API installs more (met.no alone: 2.8 MB against 1.9 MB) and every further API on the same runtime only adds its own, smaller code (the three above together are half of OpenAPI Generator's), the first call in a fresh process is about 1.25× slower (with or without OPcache), and it needs PHP 8.4. The method and every table are in [Why this runtime](docs/why.md); every benchmark of the project, with its scripts and how to repeat it, is listed in the generator's [Benchmarks](https://github.com/sdk-generator/sdk-generator/blob/main/benchmark/README.md).
+Where it is **not** better, said plainly: the runtime is paid once, so a single very small API installs more (met.no alone: 2.8 MB against 1.9 MB) and every further API on the same runtime only adds its own, smaller code (the three above together are half of OpenAPI Generator's), the first call in a fresh process of a small API with a small answer is about 1.25× slower (with or without OPcache; with larger answers, or a large API such as Stripe, it is faster), and it needs PHP 8.4. The method and every table are in [Why this runtime](docs/why.md); every benchmark of the project, with its scripts and how to repeat it, is listed in the generator's [Benchmarks](https://github.com/sdk-generator/sdk-generator/blob/main/benchmark/README.md).
 
 ## In thirty seconds
 

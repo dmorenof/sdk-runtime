@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Map;
-use Dmorenof\SdkRuntime\QuerySerializer;
-use Dmorenof\SdkRuntime\ParameterStyles;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Map;
+use SDKGenerator\Runtime\QuerySerializer;
+use SDKGenerator\Runtime\ParameterStyles;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -96,7 +96,7 @@ final class ObjectParameterTest extends TestCase {
         };
         foreach ([false, true] as $psr) {
             $transport = new FakeTransport(new HttpResponse(204, ''));
-            $client = FlatParameterClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : $transport));
+            $client = FlatParameterClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : $transport));
             $path = new FlatParameterPath((object) ['selector' => (object) ['code' => 'a,b', 'active' => false, 'server' => 'hidden']]);
             $params = new FlatParameterPayload((object) ['filter' => (object) ['code' => 'safe', 'active' => false, 'server' => 'hidden'], 'queryBody' => 'query body', 'body' => (object) ['name' => 'Ada']]);
             $client->submit($path, $params);

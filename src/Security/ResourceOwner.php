@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /** The end user's own credentials, which the OAuth2 password grant sends to the token endpoint. */
 final readonly class ResourceOwner

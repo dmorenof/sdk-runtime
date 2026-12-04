@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\Operation;
+use SDKGenerator\Runtime\Operation;
 
 /**
  * What the client works out about an operation once and reuses on every later call: the Accept header, whether

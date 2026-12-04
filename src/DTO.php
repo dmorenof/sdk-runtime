@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /**
  * Shared base for strongly typed model classes.

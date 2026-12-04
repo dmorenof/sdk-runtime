@@ -46,7 +46,7 @@ if ($tool === 'oag') {
 } else {
     $configuration = new CasafariSDK\Configuration();
     $configuration->httpClient = $http;
-    $configuration->securityCredentials = new Dmorenof\SdkRuntime\Security\SecurityCredentials(['HTTPBearer' => 'token']);
+    $configuration->securityCredentials = new SDKGenerator\Runtime\Security\SecurityCredentials(['HTTPBearer' => 'token']);
     $client = CasafariSDK\Client::connect($configuration);
     if ($scenario === 'types') {
         $api = $client->resource(CasafariSDK\Resources\Api\V1\References\Types::class);

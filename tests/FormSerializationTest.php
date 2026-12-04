@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\FormSerializer;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\FormSerializer;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 enum FormState: string { case Open = 'open'; }
@@ -35,7 +35,7 @@ class FormProbeClient extends ApiClient
     public function submit(?DTO $body, array $formats = [], string $media = 'application/x-www-form-urlencoded'): void
     {
         $this->executeOperation(['method' => 'POST', 'path' => '/forms', 'success' => [204],
-            'requestMediaType' => $media, 'bodySerialization' => $formats], new \Dmorenof\SdkRuntime\RequestInput(query: ['name' => 'query +'], headers: ['X-Trace' => 'trace'], body: $body));
+            'requestMediaType' => $media, 'bodySerialization' => $formats], new \SDKGenerator\Runtime\RequestInput(query: ['name' => 'query +'], headers: ['X-Trace' => 'trace'], body: $body));
     }
 }
 
@@ -52,7 +52,7 @@ final class FormSerializationTest extends TestCase
     public function testRuntimeKeepsQueryHeadersAndFormBodySeparate(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        FormProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->submit(new FormPayload((object) ['display-name' => 'body value']));
+        FormProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->submit(new FormPayload((object) ['display-name' => 'body value']));
         self::assertSame('https://api.example.test/forms?name=query%20%2B', $transport->sent[0]['url']);
         self::assertSame('display-name=body+value', $transport->sent[0]['body']);
         self::assertSame(['Accept' => 'application/json', 'X-Trace' => 'trace', 'Content-Type' => 'application/x-www-form-urlencoded'], $transport->sent[0]['headers']);
@@ -61,7 +61,7 @@ final class FormSerializationTest extends TestCase
     public function testAbsentBodyAndPresentEmptyBodyAreDifferent(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = FormProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport));
+        $client = FormProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport));
         $client->submit(null);
         $client->submit(new DTO());
         self::assertNull($transport->sent[0]['body']);
@@ -73,7 +73,7 @@ final class FormSerializationTest extends TestCase
     public function testListMutationsAndUndefinedShapesAreRejectedBeforeHttp(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = FormProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport));
+        $client = FormProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport));
         $body = new FormPayload((object) ['display-name' => 'Ada', 'ids' => [1]]);
         $body->ids[] = 'wrong';
         $client->submit($body, ['ids' => 'multi']);
@@ -98,7 +98,7 @@ final class FormSerializationTest extends TestCase
 
     public function testOperationReadsQuerySerializationFromItsArray(): void
     {
-        $operation = \Dmorenof\SdkRuntime\Operation::fromArray(['method' => 'POST', 'path' => '/forms', 'success' => [204], 'querySerialization' => ['ids' => 'multi']]);
+        $operation = \SDKGenerator\Runtime\Operation::fromArray(['method' => 'POST', 'path' => '/forms', 'success' => [204], 'querySerialization' => ['ids' => 'multi']]);
         self::assertSame(['ids' => 'multi'], $operation->querySerialization);
         self::assertSame('application/json', $operation->requestMediaType);
         self::assertSame([], $operation->bodySerialization);
@@ -109,7 +109,7 @@ final class FormSerializationTest extends TestCase
         foreach ([['multipart/form-data', []], ['application/json', ['ids' => 'multi']], ['application/x-www-form-urlencoded', ['ids' => 'unknown']]] as [$media, $formats]) {
             $transport = new FakeTransport(new HttpResponse(204, ''));
             try {
-                FormProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->submit(new FormPayload((object) ['display-name' => 'Ada']), $formats, $media);
+                FormProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->submit(new FormPayload((object) ['display-name' => 'Ada']), $formats, $media);
                 self::fail('Unsupported body metadata accepted.');
             } catch (\InvalidArgumentException) {
                 self::assertSame([], $transport->sent);

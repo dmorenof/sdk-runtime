@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Constraints;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\FormatValidator;
+use SDKGenerator\Runtime\Constraints;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\FormatValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

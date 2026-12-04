@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * What an operation's security requirement adds to a request: headers, query parameters, and the token

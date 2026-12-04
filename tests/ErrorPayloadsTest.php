@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Execution\ResponseFailure;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalUser;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Role;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Scores;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Tags;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+namespace SDKGenerator\Runtime\Tests;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Execution\ResponseFailure;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\Tests\Fixtures\DirectionalUser;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\Role;
+use SDKGenerator\Runtime\Tests\Fixtures\Scores;
+use SDKGenerator\Runtime\Tests\Fixtures\Tags;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 final class ErrorPayloadsTest extends TestCase {
@@ -55,7 +55,7 @@ final class ErrorPayloadsTest extends TestCase {
     public function testExactRangeDefaultAndBodylessErrorsFollowOperationSelection(): void {
         foreach ([[400, 'invalid ignored body', null], [422, '7', 7], [503, 'false', false]] as [$status, $body, $expected]) {
             $transport = new FakeTransport(new HttpResponse($status, $body));
-            $client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport)) extends ApiClient {
+            $client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport)) extends ApiClient {
                 public function get(): mixed { return $this->executeOperation(['method' => 'GET', 'path' => '/errors', 'errorResponses' => [
                     400 => ['type' => null, 'schemaNullable' => false], '4XX' => ['type' => 'int', 'schemaNullable' => false], 'default' => ['type' => 'bool', 'schemaNullable' => false]]]); }
             };

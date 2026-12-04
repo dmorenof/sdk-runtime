@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\QuerySerializer;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\QuerySerializer;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 class QueryListDto extends DTO
@@ -38,7 +38,7 @@ class QueryListClient extends ApiClient
     public function search(array $query, array $formats, bool $secure = false): void
     {
         $this->executeOperation(['method' => 'GET', 'path' => '/search', 'querySerialization' => $formats,
-            'success' => [204], 'security' => $secure ? [['Key' => []]] : []], new \Dmorenof\SdkRuntime\RequestInput(query: $query));
+            'success' => [204], 'security' => $secure ? [['Key' => []]] : []], new \SDKGenerator\Runtime\RequestInput(query: $query));
     }
 }
 
@@ -66,7 +66,7 @@ final class QuerySerializationTest extends TestCase
     public function testDelimitedRuntimeOperationsKeepScalarSecurityAndValidateMutations(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = QueryListClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport,
+        $client = QueryListClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport,
             securityCredentials: new SecurityCredentials(['Key' => 'secret |'])));
         $client->search(['ids' => [1, 2], 'tags' => ['ñ', '+']], ['ids' => 'ssv', 'tags' => 'pipes'], true);
         self::assertSame('https://api.example.test/search?ids=1%202&tags=%C3%B1%7C%2B&key=secret%20%7C', $transport->sent[0]['url']);
@@ -86,7 +86,7 @@ final class QuerySerializationTest extends TestCase
         foreach (['ssv' => 'a b', 'tsv' => "a\tb", 'pipes' => 'a|b'] as $format => $value) {
             $transport = new FakeTransport(new HttpResponse(204, ''));
             try {
-                QueryListClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->search(['ids' => [$value]], ['ids' => $format]);
+                QueryListClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->search(['ids' => [$value]], ['ids' => $format]);
                 self::fail('Ambiguous delimiter accepted.');
             } catch (\UnexpectedValueException $exception) {
                 self::assertStringContainsString('list delimiter', $exception->getMessage());
@@ -115,7 +115,7 @@ final class QuerySerializationTest extends TestCase
 
     public function testDeepMapsAndBackedEnumsUseTheirValidatedScalarValues(): void
     {
-        $map = new class((object) ['city' => 'Madrid']) extends \Dmorenof\SdkRuntime\Map {
+        $map = new class((object) ['city' => 'Madrid']) extends \SDKGenerator\Runtime\Map {
             protected const string VALUE_TYPE = 'string';
             protected const array VALUE_VALIDATION = ['minLength' => 1];
         };
@@ -132,7 +132,7 @@ final class QuerySerializationTest extends TestCase
             (object) ['a' => INF], (object) ['a[b]' => 1], (object) ['' => 1], [], ['a' => 1], 'a'] as $value) {
             $transport = new FakeTransport(new HttpResponse(204, ''));
             try {
-                QueryListClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->search(['filter' => $value], ['filter' => 'deepObject']);
+                QueryListClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->search(['filter' => $value], ['filter' => 'deepObject']);
                 self::fail('Undefined deep value accepted.');
             } catch (\UnexpectedValueException) {
                 self::assertSame([], $transport->sent);
@@ -151,7 +151,7 @@ final class QuerySerializationTest extends TestCase
             }
         }
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = QueryListClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport,
+        $client = QueryListClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport,
             securityCredentials: new SecurityCredentials(['Key' => 'secret'])));
         $client->search(['key' => (object) ['name' => 'ignored'], 'filter' => (object) ['city' => 'Madrid']], ['key' => 'deepObject', 'filter' => 'deepObject'], true);
         self::assertSame('https://api.example.test/search?key=secret&filter%5Bcity%5D=Madrid', $transport->sent[0]['url']);
@@ -182,7 +182,7 @@ final class QuerySerializationTest extends TestCase
     public function testRuntimeBuildsExactUrlAndKeepsSecurityQueryValuesScalar(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = QueryListClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test/v1', transport: $transport,
+        $client = QueryListClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test/v1', transport: $transport,
             securityCredentials: new SecurityCredentials(['Key' => 'secret &+'])));
         $client->search(['ids' => [1, 2], 'q' => 'a b'], ['ids' => 'multi'], true);
         $client->search(['key' => [1, 2], 'ids' => [3, 4]], ['key' => 'csv', 'ids' => 'csv'], true);
@@ -198,7 +198,7 @@ final class QuerySerializationTest extends TestCase
             [['ids' => 1], ['ids' => 'csv']]] as [$query, $formats]) {
             $transport = new FakeTransport(new HttpResponse(204, ''));
             try {
-                QueryListClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->search($query, $formats);
+                QueryListClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->search($query, $formats);
                 self::fail('Unsupported query data accepted.');
             } catch (\UnexpectedValueException|\InvalidArgumentException) {
                 self::assertSame([], $transport->sent);
@@ -232,9 +232,9 @@ final class QuerySerializationTest extends TestCase
     public function testItemEnumsAndStringRulesAreValidatedWithoutHydratingAwayValues(): void
     {
         $rules = ['items' => ['type' => 'string', 'rules' => ['enum' => ['a', 'bb'], 'minLength' => 1, 'pattern' => '^[ab]+$']]];
-        \Dmorenof\SdkRuntime\Constraints::validate(['a', 'bb'], $rules, 'names');
+        \SDKGenerator\Runtime\Constraints::validate(['a', 'bb'], $rules, 'names');
         $this->expectException(\UnexpectedValueException::class);
         $this->expectExceptionMessage('names[1]');
-        \Dmorenof\SdkRuntime\Constraints::validate(['a', 'cc'], $rules, 'names');
+        \SDKGenerator\Runtime\Constraints::validate(['a', 'cc'], $rules, 'names');
     }
 }

@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Constraints;
-use Dmorenof\SdkRuntime\Serializer;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Role;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Scores;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Tags;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Constraints;
+use SDKGenerator\Runtime\Serializer;
+use SDKGenerator\Runtime\Tests\Fixtures\Role;
+use SDKGenerator\Runtime\Tests\Fixtures\Scores;
+use SDKGenerator\Runtime\Tests\Fixtures\Tags;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

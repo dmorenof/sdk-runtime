@@ -8,7 +8,7 @@ service) and get the transport, retries, authentication, typed models and errors
 ## 1. The client: servers and operations
 
 ```php
-use Dmorenof\SdkRuntime\ApiClient;
+use SDKGenerator\Runtime\ApiClient;
 
 class Client extends ApiClient
 {
@@ -44,7 +44,7 @@ A model extends `DTO`. PHP properties are checked where a value is assigned (a P
 against the rules you declare; `WIRE_PROPERTY_MAP` renames properties for the wire:
 
 ```php
-use Dmorenof\SdkRuntime\DTO;
+use SDKGenerator\Runtime\DTO;
 
 final class Order extends DTO
 {

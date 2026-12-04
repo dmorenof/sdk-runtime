@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\QuerySerializer;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+namespace SDKGenerator\Runtime\Tests;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\QuerySerializer;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 class ReservedQueryBody extends DTO { public string $name; }
@@ -61,7 +61,7 @@ final class ReservedQueryTest extends TestCase {
     public function testBothTransportsKeepCredentialsHeadersAndJsonBodyNormallyEncoded(): void {
         $params = new ReservedQueryParams((object) ['q' => 'a/b%26c?x', 'queryBody' => 'query/body', 'trace' => 'h/x', 'body' => (object) ['name' => 'body/x']]);
         $legacy = new FakeTransport(new HttpResponse(204, ''));
-        $client = new ReservedQueryClient(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', securityCredentials: new SecurityCredentials(['Key' => '%2F']), transport: $legacy));
+        $client = new ReservedQueryClient(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', securityCredentials: new SecurityCredentials(['Key' => '%2F']), transport: $legacy));
         $client->call($params);
         self::assertSame('https://example.test/items?q=a/b%26c?x&body=query/body&k=%252F', $legacy->sent[0]['url']);
         self::assertSame('{"name":"body\/x"}', $legacy->sent[0]['body']);
@@ -72,7 +72,7 @@ final class ReservedQueryTest extends TestCase {
                 ++$this->calls; TestCase::assertSame('https://example.test/items?q=a/b%26c?x&body=query/body&k=%252F', (string) $request->getUri()); return new \GuzzleHttp\Psr7\Response(204);
             }
         };
-        $client = new ReservedQueryClient(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, securityCredentials: new SecurityCredentials(['Key' => '%2F']))); $client->call($params);
+        $client = new ReservedQueryClient(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, securityCredentials: new SecurityCredentials(['Key' => '%2F']))); $client->call($params);
         $params->q = 'bad&injected=value';
         try { $client->call($params); self::fail('Unsafe data reached HTTP.'); } catch (\UnexpectedValueException) { self::assertSame(1, $http->calls); }
     }

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /** @internal Implementation detail: not covered by the backward-compatibility promise (see docs/PUBLIC_API.md). */
 final class SecurityApplier
@@ -136,7 +136,7 @@ final class SecurityApplier
         $parameterName = $scheme['parameterName'] ?? throw new \LogicException("API key scheme $name declares no parameter name.");
         match ($scheme['location']) {
             'header' => self::addHeader($headers, $parameterName, $credential),
-            'cookie' => $headers = \Dmorenof\SdkRuntime\CookieHeader::merge($headers, ['Cookie' => \Dmorenof\SdkRuntime\CookieHeader::pair($parameterName, $credential)]),
+            'cookie' => $headers = \SDKGenerator\Runtime\CookieHeader::merge($headers, ['Cookie' => \SDKGenerator\Runtime\CookieHeader::pair($parameterName, $credential)]),
             'query' => self::addQuery($query, $parameterName, $credential),
             default => throw new \LogicException("Unsupported generated API key location for $name."),
         };

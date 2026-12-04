@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\FormSerializer;
-use Dmorenof\SdkRuntime\MultipartSerializer;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\FormSerializer;
+use SDKGenerator\Runtime\MultipartSerializer;
 use PHPUnit\Framework\TestCase;
 
 final class FormEncodingBlockTest extends TestCase {

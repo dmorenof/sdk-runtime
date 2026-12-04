@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\Configuration;
-use Dmorenof\SdkRuntime\Security\ClientCertificate;
-use Dmorenof\SdkRuntime\Security\SecurityApplier;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\Psr18Options;
-use Dmorenof\SdkRuntime\Transport\Psr18Transport;
-use Dmorenof\SdkRuntime\Transport\RedirectPolicy;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\Configuration;
+use SDKGenerator\Runtime\Security\ClientCertificate;
+use SDKGenerator\Runtime\Security\SecurityApplier;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\Psr18Options;
+use SDKGenerator\Runtime\Transport\Psr18Transport;
+use SDKGenerator\Runtime\Transport\RedirectPolicy;
 use GuzzleHttp\Client;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Promise\Create;

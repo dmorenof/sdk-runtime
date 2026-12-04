@@ -3,7 +3,7 @@
 An API declares **security schemes** (for example `ApiKeyAuth`, `BearerAuth`, `OAuth`) and says which operations need which. The SDK already knows both. You only provide the secrets, keyed by scheme name:
 
 ```php
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 
 $config = new Configuration();
 $config->securityCredentials = new SecurityCredentials([
@@ -29,7 +29,7 @@ The scheme names are the ones in the API's specification (`components.securitySc
 Strings may not be empty or contain line breaks. Credentials never appear in `var_dump`, logs or exception messages: debug output only lists *which* schemes are configured.
 
 ```php
-use Dmorenof\SdkRuntime\Security\BasicAuthCredentials;
+use SDKGenerator\Runtime\Security\BasicAuthCredentials;
 
 new SecurityCredentials([
     'ApiKeyAuth' => $key,
@@ -56,7 +56,7 @@ Token endpoints need TLS: `https`, or `http` only toward `localhost`.
 ### Client credentials (machine to machine)
 
 ```php
-use Dmorenof\SdkRuntime\Security\{OAuth2Client, OAuth2ClientCredentials, OAuth2Endpoints, OAuth2Options};
+use SDKGenerator\Runtime\Security\{OAuth2Client, OAuth2ClientCredentials, OAuth2Endpoints, OAuth2Options};
 
 $oauth = new OAuth2ClientCredentials(
     new OAuth2Endpoints('https://auth.example.com/oauth/token'),
@@ -80,7 +80,7 @@ Use `new OAuth2Client($id, $secret, secretInBody: true)` for token servers that 
 For apps that act for a user. The runtime does the protocol; sending the browser to the login page is yours.
 
 ```php
-use Dmorenof\SdkRuntime\Security\{AuthorizationRequest, OAuth2AuthorizationCode, OAuth2Client, OAuth2Endpoints, OAuth2Options};
+use SDKGenerator\Runtime\Security\{AuthorizationRequest, OAuth2AuthorizationCode, OAuth2Client, OAuth2Endpoints, OAuth2Options};
 
 $flow = new OAuth2AuthorizationCode(
     new OAuth2Endpoints(
@@ -128,7 +128,7 @@ Security notes: the PKCE verifier is a secret (session only, never in the URL or
 The password grant (RFC 6749 section 4.3) sends the end user's name and password to the token endpoint from your application. OAuth 2.0 Security Best Current Practice (RFC 9700) says not to use it and OAuth 2.1 drops it, because your application then holds a password the authorization server should be the only one to see. Use it only when an API leaves you no other way.
 
 ```php
-use Dmorenof\SdkRuntime\Security\{OAuth2Client, OAuth2Endpoints, OAuth2Options, OAuth2Password, ResourceOwner};
+use SDKGenerator\Runtime\Security\{OAuth2Client, OAuth2Endpoints, OAuth2Options, OAuth2Password, ResourceOwner};
 
 $oauth = new OAuth2Password(
     new OAuth2Endpoints('https://auth.example.com/oauth/token'),
@@ -147,7 +147,7 @@ It works like the client credentials provider: the token is kept (in memory, or 
 The implicit grant (RFC 6749 section 4.2) returns the token in the **fragment** of the redirect URI, which a browser never sends to a server. It is for an application that sees the URL the user was sent back to: a command-line or desktop tool, or a page script that hands the URL over. RFC 9700 says not to use it either: prefer the authorization code flow with PKCE when the API offers it. There is no refresh token, so when the token expires the user authorizes again.
 
 ```php
-use Dmorenof\SdkRuntime\Security\{OAuth2Client, OAuth2Implicit};
+use SDKGenerator\Runtime\Security\{OAuth2Client, OAuth2Implicit};
 
 $flow = new OAuth2Implicit('https://auth.example.com/authorize', new OAuth2Client($clientId, redirectUri: 'http://localhost:8123/callback'));
 $request = $flow->start();                   // send the user to $request->url; keep $request
@@ -163,7 +163,7 @@ $config->securityCredentials = new SecurityCredentials(['OAuth' => $flow]);
 An OpenID Connect provider publishes its endpoints in a configuration document at `/.well-known/openid-configuration`. `OpenIdDiscovery` fetches it, so you name the issuer instead of copying URLs, and the OAuth2 flows above take the result:
 
 ```php
-use Dmorenof\SdkRuntime\Security\OpenIdDiscovery;
+use SDKGenerator\Runtime\Security\OpenIdDiscovery;
 
 $endpoints = OpenIdDiscovery::forIssuer('https://accounts.example.com')->configuration()->endpoints();
 $flow = new OAuth2AuthorizationCode($endpoints, new OAuth2Client($clientId, $secret, 'https://app.example.com/callback'));
@@ -186,7 +186,7 @@ The configuration also carries `jwksUri` (where the provider publishes the keys 
 The SDK calls the API with the access token. If you also sign users in, the token response carries an ID token (`OAuth2Token::$idToken`; the implicit grant takes it from the fragment). It is kept as it came: **it is not trusted until `IdTokenValidator` accepts it.**
 
 ```php
-use Dmorenof\SdkRuntime\Security\IdTokenValidator;
+use SDKGenerator\Runtime\Security\IdTokenValidator;
 
 $configuration = OpenIdDiscovery::forIssuer('https://accounts.example.com')->configuration();
 $validator = new IdTokenValidator($configuration, 'my-client-id');
@@ -212,7 +212,7 @@ How it stays safe:
 A contract says which scopes each operation needs (for example `security: [{OAuth: [read, write]}]`). The OAuth2 providers keep the scopes their token was granted: the `scope` the token endpoint answers with, or, when it says none, the scopes you requested (RFC 6749 section 5.1), and a renewed token keeps the scopes it had. Before a call is sent, the runtime compares:
 
 ```php
-use Dmorenof\SdkRuntime\Security\InsufficientScopeException;
+use SDKGenerator\Runtime\Security\InsufficientScopeException;
 
 try {
     Reports::create($report);                  // the operation requires the `reports:write` scope
@@ -244,7 +244,7 @@ The runtime does not ask for more scopes by itself: authorize again (authorizati
 Anything that returns a bearer string can be a provider:
 
 ```php
-use Dmorenof\SdkRuntime\Security\TokenProviderInterface;
+use SDKGenerator\Runtime\Security\TokenProviderInterface;
 
 final class VaultToken implements TokenProviderInterface
 {
@@ -262,7 +262,7 @@ new SecurityCredentials(['BearerAuth' => new VaultToken($vault)]);
 A `mutualTLS` scheme (OpenAPI 3.1) sends no header: the client proves who it is in the TLS handshake with a certificate. The credential is a `ClientCertificate`:
 
 ```php
-use Dmorenof\SdkRuntime\Security\ClientCertificate;
+use SDKGenerator\Runtime\Security\ClientCertificate;
 
 $config->securityCredentials = new SecurityCredentials([
     'Mtls' => ClientCertificate::fromFiles('/etc/ssl/client.pem', '/etc/ssl/client.key', $passphrase),

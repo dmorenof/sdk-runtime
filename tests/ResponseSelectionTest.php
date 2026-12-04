@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Address;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Tests\Fixtures\Address;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -40,7 +40,7 @@ final class ResponseSelectionTest extends TestCase {
                         return $this->response;
                     }
                 };
-                $client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : new FakeTransport(new HttpResponse($status, $body, ['X-Test' => 'preserved'])))) extends ApiClient {
+                $client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : new FakeTransport(new HttpResponse($status, $body, ['X-Test' => 'preserved'])))) extends ApiClient {
                     public function fetch(): mixed {
                         return $this->executeOperation(['method' => 'GET', 'path' => '/', 'success' => ['2XX'],
                             'responseTypes' => [201 => ['type' => ResponseInterface::class, 'schemaNullable' => false], 204 => ['type' => null, 'schemaNullable' => false], '2XX' => ['type' => User::class, 'schemaNullable' => false]],

@@ -6,7 +6,7 @@ $process = proc_open([PHP_BINARY, __DIR__ . '/raw-media-http-server.php'], [0 =>
 if (!is_resource($process)) { throw new RuntimeException('Cannot start server.'); }
 try {
     stream_set_timeout($pipes[1], 20); $port = trim((string) fgets($pipes[1])); if (!ctype_digit($port)) { throw new RuntimeException('Missing port.'); }
-    $client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('http://127.0.0.1:' . $port)) extends \Dmorenof\SdkRuntime\ApiClient {
+    $client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('http://127.0.0.1:' . $port)) extends \SDKGenerator\Runtime\ApiClient {
         public function text(string $value): mixed { return $this->executeBody(['method' => 'POST', 'path' => '/text', 'responseType' => 'string', 'responseMediaType' => 'text/plain', 'responseValidation' => ['minLength' => 2],
             'requestMediaType' => 'text/plain', 'requestBody' => ['type' => 'string', 'nullable' => false, 'required' => true, 'encoding' => 'text', 'rules' => ['minLength' => 2]]], $value); }
         public function optional(?string $value = null): mixed {
@@ -14,7 +14,7 @@ try {
                 'requestBody' => ['type' => 'string', 'nullable' => false, 'required' => false, 'encoding' => 'text']];
             return func_num_args() > 0 ? $this->executeBody($spec, $value) : $this->executeArguments($spec);
         }
-        public function binary(\Dmorenof\SdkRuntime\DTO $params): mixed { return $this->executeBody(['method' => 'POST', 'path' => '/binary/{id}', 'success' => [204], 'requestMediaType' => 'application/octet-stream',
+        public function binary(\SDKGenerator\Runtime\DTO $params): mixed { return $this->executeBody(['method' => 'POST', 'path' => '/binary/{id}', 'success' => [204], 'requestMediaType' => 'application/octet-stream',
             'requestBody' => ['type' => 'stream', 'nullable' => false, 'required' => true, 'encoding' => 'binary']], null, path: ['id' => 7], parameters: $params); }
         public function mixed(): mixed { return $this->executeOperation(['method' => 'GET', 'path' => '/mixed', 'success' => [200, 201, 202, 204], 'responseTypes' => [
             200 => ['type' => 'string', 'schemaNullable' => false, 'mediaType' => 'text/plain'], 201 => ['type' => 'int', 'schemaNullable' => false],
@@ -25,7 +25,7 @@ try {
     $file = tmpfile(); if ($file === false) { throw new RuntimeException('Missing temporary upload.'); }
     for ($n = 0; $n < 4096; ++$n) { fwrite($file, str_repeat('x', 8192)); }
     $stream = \GuzzleHttp\Psr7\Utils::streamFor($file); $stream->seek(100);
-    $params = new class((object) ['body' => $stream, 'queryBody' => 'separate', 'header' => 'header']) extends \Dmorenof\SdkRuntime\DTO {
+    $params = new class((object) ['body' => $stream, 'queryBody' => 'separate', 'header' => 'header']) extends \SDKGenerator\Runtime\DTO {
         public const array REQUIRED_FIELDS = ['body']; public const bool OPERATION_BODY = true;
         public const array OPERATION_FIELDS = ['query' => ['body' => 'queryBody'], 'header' => ['X-Test' => 'header']];
         public string|\Psr\Http\Message\StreamInterface $body; public ?string $queryBody; public ?string $header;

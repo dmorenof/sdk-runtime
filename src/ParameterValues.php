@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /**
  * Reading the values a parameter can hold: finite scalars, flat objects and lists of scalars.

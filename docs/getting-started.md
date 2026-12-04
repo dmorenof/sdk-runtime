@@ -61,7 +61,7 @@ Prefer this in services, tests and long-running workers: each client has its own
 
 ```php
 use Acme\Accounts\Configuration;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 
 $config = new Configuration();
 $config->baseUrl = 'https://staging.example.com/v1';       // default: what the API declares
@@ -90,7 +90,7 @@ A client takes a snapshot of its configuration when you connect and never change
 
 | You see | It means |
 | --- | --- |
-| `Dmorenof\SdkRuntime\ApiException` | The API answered with a status the operation does not declare as success. `$e->response` has status, headers and body; `$e->payload` has the decoded error when the API documents one. |
+| `SDKGenerator\Runtime\ApiException` | The API answered with a status the operation does not declare as success. `$e->response` has status, headers and body; `$e->payload` has the decoded error when the API documents one. |
 | `InvalidResponseException` | The API answered with a success status but a body that does not fit what it declared. `$e->response` has the raw answer. |
 | `UnexpectedValueException` | A request did not match the declared schema (missing required field, wrong type, rule broken). |
 | `LogicException` | The facade was used before `configure()`, or `middleware`/`retryPolicy`/`redirectPolicy` were set together with a custom `transport`. |

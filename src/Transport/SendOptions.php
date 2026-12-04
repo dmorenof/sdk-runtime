@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Transport;
+namespace SDKGenerator\Runtime\Transport;
 
-use Dmorenof\SdkRuntime\Security\ClientCertificate;
+use SDKGenerator\Runtime\Security\ClientCertificate;
 
 /**
  * How one call is handed to the HTTP client: whether the answer body is streamed, and which client certificate the

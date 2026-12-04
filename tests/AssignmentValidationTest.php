@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\DTO;
+use SDKGenerator\Runtime\DTO;
 use PHPUnit\Framework\TestCase;
 
 /** A model whose rules are checked by `validate()` only: it has no hooks (plain properties). */
@@ -43,8 +43,8 @@ final class AssignmentValidationTest extends TestCase
         }
         if (!class_exists(RealHookedUser::class, false)) {
             eval(<<<'PHP'
-            namespace Dmorenof\SdkRuntime\Tests;
-            final class RealHookedUser extends \Dmorenof\SdkRuntime\DTO
+            namespace SDKGenerator\Runtime\Tests;
+            final class RealHookedUser extends \SDKGenerator\Runtime\DTO
             {
                 public static int $checks = 0;
                 protected const array VALIDATION = ['name' => ['minLength' => 3], 'age' => ['minimum' => 18], 'nick' => ['minLength' => 2]];
@@ -100,7 +100,7 @@ final class AssignmentValidationTest extends TestCase
 
     public function testACollectionYouBuildChecksItsItemsAndOneBuiltFromAnAnswerTrustsTheHydrator(): void
     {
-        $collection = new class([1, 2]) extends \Dmorenof\SdkRuntime\TypedArray {
+        $collection = new class([1, 2]) extends \SDKGenerator\Runtime\TypedArray {
             protected string $expected_type = 'integer';
         };
         $class = $collection::class;

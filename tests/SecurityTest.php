@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\BasicAuthCredentials;
-use Dmorenof\SdkRuntime\Security\SecurityApplier;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\BasicAuthCredentials;
+use SDKGenerator\Runtime\Security\SecurityApplier;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 use PHPUnit\Framework\TestCase;
 
 final class SecurityTest extends TestCase
@@ -20,7 +20,7 @@ final class SecurityTest extends TestCase
     {
         $headers = [];
         $query = [];
-        \Dmorenof\SdkRuntime\Tests\Support\LegacySecurity::apply(
+        \SDKGenerator\Runtime\Tests\Support\LegacySecurity::apply(
             new SecurityCredentials(['Key' => 'abc']),
             [['Basic' => []], ['Key' => []]],
             self::SCHEMES,
@@ -36,7 +36,7 @@ final class SecurityTest extends TestCase
     {
         $headers = [];
         $query = [];
-        \Dmorenof\SdkRuntime\Tests\Support\LegacySecurity::apply(
+        \SDKGenerator\Runtime\Tests\Support\LegacySecurity::apply(
             new SecurityCredentials(['Basic' => new BasicAuthCredentials('u', 'p'), 'Q' => 'z']),
             [['Basic' => [], 'Q' => []]],
             self::SCHEMES,
@@ -53,14 +53,14 @@ final class SecurityTest extends TestCase
         $headers = [];
         $query = [];
         $this->expectException(\InvalidArgumentException::class);
-        \Dmorenof\SdkRuntime\Tests\Support\LegacySecurity::apply(new SecurityCredentials(), [['Key' => []]], self::SCHEMES, $headers, $query);
+        \SDKGenerator\Runtime\Tests\Support\LegacySecurity::apply(new SecurityCredentials(), [['Key' => []]], self::SCHEMES, $headers, $query);
     }
 
     public function testOptionalSecurityNeedsNoCredentials(): void
     {
         $headers = [];
         $query = [];
-        \Dmorenof\SdkRuntime\Tests\Support\LegacySecurity::apply(new SecurityCredentials(), [[]], self::SCHEMES, $headers, $query);
+        \SDKGenerator\Runtime\Tests\Support\LegacySecurity::apply(new SecurityCredentials(), [[]], self::SCHEMES, $headers, $query);
         self::assertSame([], $headers);
     }
 

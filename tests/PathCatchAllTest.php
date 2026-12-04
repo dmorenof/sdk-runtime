@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\RequestInput;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\RequestInput;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 final class PathCatchAllClient extends ApiClient
@@ -25,7 +25,7 @@ final class PathCatchAllTest extends TestCase
     private function url(array $path, bool $catchAll): string
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        PathCatchAllClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->get($path, $catchAll);
+        PathCatchAllClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.test', transport: $transport))->get($path, $catchAll);
         return $transport->sent[0]['url'];
     }
 

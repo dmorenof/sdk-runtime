@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * A token provider that knows which scopes its token was granted, so a call that needs scopes the token lacks fails

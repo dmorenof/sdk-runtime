@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Address;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\Tests\Fixtures\Address;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -46,7 +46,7 @@ final class StatusResponseTest extends TestCase
                 return new Response($this->status, [], $this->body);
             }
         };
-        return StatusResponseClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http,
+        return StatusResponseClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http,
             transport: $psr ? null : new FakeTransport(new HttpResponse($status, $body))));
     }
     public function testStatusChoosesTheExactHydratorInBothTransportPaths(): void

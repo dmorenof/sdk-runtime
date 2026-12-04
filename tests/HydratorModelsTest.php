@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Hydrator;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Hydrator;
 use PHPUnit\Framework\TestCase;
 
 final class ModelsLine extends DTO

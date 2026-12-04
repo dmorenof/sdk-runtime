@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Hydrator;
-use Dmorenof\SdkRuntime\InvalidResponseException;
-use Dmorenof\SdkRuntime\JsonHydrator;
-use Dmorenof\SdkRuntime\MediaType;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Hydrator;
+use SDKGenerator\Runtime\InvalidResponseException;
+use SDKGenerator\Runtime\JsonHydrator;
+use SDKGenerator\Runtime\MediaType;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 
 /**
  * Everything the client knows about answers: which media types it asks for, how a buffered response becomes

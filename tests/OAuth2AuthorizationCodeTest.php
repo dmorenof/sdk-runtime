@@ -1,23 +1,23 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\AuthorizationRequest;
-use Dmorenof\SdkRuntime\Security\InMemoryTokenStore;
-use Dmorenof\SdkRuntime\Security\OAuth2AuthorizationCode;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2ClientCredentials;
-use Dmorenof\SdkRuntime\Security\OAuth2Endpoints;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
-use Dmorenof\SdkRuntime\Security\TokenStoreInterface;
-use Dmorenof\SdkRuntime\Security\OAuth2Exception;
-use Dmorenof\SdkRuntime\Security\Pkce;
-use Dmorenof\SdkRuntime\Security\ReauthorizationRequiredException;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\TransportInterface;
+use SDKGenerator\Runtime\Security\AuthorizationRequest;
+use SDKGenerator\Runtime\Security\InMemoryTokenStore;
+use SDKGenerator\Runtime\Security\OAuth2AuthorizationCode;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
+use SDKGenerator\Runtime\Security\OAuth2Endpoints;
+use SDKGenerator\Runtime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\TokenStoreInterface;
+use SDKGenerator\Runtime\Security\OAuth2Exception;
+use SDKGenerator\Runtime\Security\Pkce;
+use SDKGenerator\Runtime\Security\ReauthorizationRequiredException;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\TransportInterface;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -471,7 +471,7 @@ final class OAuth2AuthorizationCodeTest extends TestCase
                 return $headers['Authorization'] === 'Bearer new' ? new HttpResponse(200, '{"id":1,"name":"Ada"}') : new HttpResponse(401, '{}');
             }
         };
-        $client = TestClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => $flow]), transport: $transport));
+        $client = TestClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => $flow]), transport: $transport));
 
         self::assertSame('Ada', $client->getUser(1)->name);
         self::assertSame(['Bearer old', 'Bearer new'], $transport->authorization);

@@ -1,26 +1,26 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
-use Dmorenof\SdkRuntime\Execution\InputBuilder;
-use Dmorenof\SdkRuntime\Execution\OperationPlan;
-use Dmorenof\SdkRuntime\Execution\PreparedRequest;
-use Dmorenof\SdkRuntime\Execution\RequestBuilder;
-use Dmorenof\SdkRuntime\Execution\ResponseDecoder;
-use Dmorenof\SdkRuntime\Execution\ServerSelection;
-use Dmorenof\SdkRuntime\Security\AppliedSecurity;
-use Dmorenof\SdkRuntime\Security\DiscoveryOptions;
-use Dmorenof\SdkRuntime\Security\OpenIdDiscovery;
-use Dmorenof\SdkRuntime\Security\SecurityApplier;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Streaming\StreamDecoder;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\Psr18Options;
-use Dmorenof\SdkRuntime\Transport\Psr18Transport;
-use Dmorenof\SdkRuntime\Transport\ResponseHeaders;
-use Dmorenof\SdkRuntime\Transport\ResponseInfo;
-use Dmorenof\SdkRuntime\Transport\TransportInterface;
+use SDKGenerator\Runtime\Execution\InputBuilder;
+use SDKGenerator\Runtime\Execution\OperationPlan;
+use SDKGenerator\Runtime\Execution\PreparedRequest;
+use SDKGenerator\Runtime\Execution\RequestBuilder;
+use SDKGenerator\Runtime\Execution\ResponseDecoder;
+use SDKGenerator\Runtime\Execution\ServerSelection;
+use SDKGenerator\Runtime\Security\AppliedSecurity;
+use SDKGenerator\Runtime\Security\DiscoveryOptions;
+use SDKGenerator\Runtime\Security\OpenIdDiscovery;
+use SDKGenerator\Runtime\Security\SecurityApplier;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Streaming\StreamDecoder;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\Psr18Options;
+use SDKGenerator\Runtime\Transport\Psr18Transport;
+use SDKGenerator\Runtime\Transport\ResponseHeaders;
+use SDKGenerator\Runtime\Transport\ResponseInfo;
+use SDKGenerator\Runtime\Transport\TransportInterface;
 use GuzzleHttp\Psr7\Request as PsrRequest;
 use GuzzleHttp\Psr7\Response as PsrResponse;
 use Psr\Http\Message\ResponseInterface;

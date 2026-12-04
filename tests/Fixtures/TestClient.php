@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests\Fixtures;
+namespace SDKGenerator\Runtime\Tests\Fixtures;
 
-use Dmorenof\SdkRuntime\ApiClient;
+use SDKGenerator\Runtime\ApiClient;
 
 final class TestClient extends ApiClient
 {
@@ -40,23 +40,23 @@ final class TestClient extends ApiClient
 
     public function getUser(int $id, ?bool $verbose = null): User
     {
-        return $this->executeOperation(self::GET_USER, new \Dmorenof\SdkRuntime\RequestInput(path: ['id' => $id], query: ['verbose' => $verbose]));
+        return $this->executeOperation(self::GET_USER, new \SDKGenerator\Runtime\RequestInput(path: ['id' => $id], query: ['verbose' => $verbose]));
     }
 
     /** Same call as getUser(), through the operation built once per class and route. */
     public function getUserReusingOperation(int $id): User
     {
-        return $this->executeOperation(self::operation(self::GET_USER), new \Dmorenof\SdkRuntime\RequestInput(path: ['id' => $id]));
+        return $this->executeOperation(self::operation(self::GET_USER), new \SDKGenerator\Runtime\RequestInput(path: ['id' => $id]));
     }
 
-    public function reusedOperation(): \Dmorenof\SdkRuntime\Operation
+    public function reusedOperation(): \SDKGenerator\Runtime\Operation
     {
         return self::operation(self::GET_USER);
     }
 
     public function createUser(User $user): User
     {
-        return $this->executeOperation(self::CREATE_USER, new \Dmorenof\SdkRuntime\RequestInput(body: $user));
+        return $this->executeOperation(self::CREATE_USER, new \SDKGenerator\Runtime\RequestInput(body: $user));
     }
 
     public function ping(): void
@@ -66,6 +66,6 @@ final class TestClient extends ApiClient
 
     public function deleteUser(int $id): ?User
     {
-        return $this->executeOperation(self::DELETE_USER, new \Dmorenof\SdkRuntime\RequestInput(path: ['id' => $id]));
+        return $this->executeOperation(self::DELETE_USER, new \SDKGenerator\Runtime\RequestInput(path: ['id' => $id]));
     }
 }

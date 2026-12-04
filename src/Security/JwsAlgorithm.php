@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * Checks a JWS signature (RFC 7515) with a public key given as a JWK (RFC 7517), using OpenSSL: RS256/384/512

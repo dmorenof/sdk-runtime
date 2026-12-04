@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests\Fixtures;
+namespace SDKGenerator\Runtime\Tests\Fixtures;
 
-use Dmorenof\SdkRuntime\DTO;
+use SDKGenerator\Runtime\DTO;
 
 /** A reusable model, both a request body and part of a response. */
 final class DirectionalUser extends DTO

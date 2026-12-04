@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\AnyOf;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\OneOf;
+use SDKGenerator\Runtime\AnyOf;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\OneOf;
 use PHPUnit\Framework\TestCase;
 
 class SelectorCustomer extends DTO

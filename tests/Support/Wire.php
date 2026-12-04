@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests\Support;
+namespace SDKGenerator\Runtime\Tests\Support;
 
-use Dmorenof\SdkRuntime\Transport\Psr18Options;
-use Dmorenof\SdkRuntime\Transport\Psr18Transport;
-use Dmorenof\SdkRuntime\Transport\RedirectPolicy;
-use Dmorenof\SdkRuntime\Transport\RetryPolicy;
+use SDKGenerator\Runtime\Transport\Psr18Options;
+use SDKGenerator\Runtime\Transport\Psr18Transport;
+use SDKGenerator\Runtime\Transport\RedirectPolicy;
+use SDKGenerator\Runtime\Transport\RetryPolicy;
 use GuzzleHttp\Psr7\Request;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -17,7 +17,7 @@ final class Wire
 {
     /**
      * @param array<string, string> $defaultHeaders
-     * @param list<\Dmorenof\SdkRuntime\Transport\HttpMiddlewareInterface> $middleware
+     * @param list<\SDKGenerator\Runtime\Transport\HttpMiddlewareInterface> $middleware
      * @param ?\Closure(int): void $sleeper
      */
     public static function transport(

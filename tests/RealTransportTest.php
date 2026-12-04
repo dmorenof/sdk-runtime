@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Tests\Support\Cfg;
-use Dmorenof\SdkRuntime\Tests\Support\ScriptedServer;
-use Dmorenof\SdkRuntime\Tests\Support\Wire;
-use Dmorenof\SdkRuntime\Transport\HttpMiddlewareInterface;
-use Dmorenof\SdkRuntime\Transport\Psr18Transport;
-use Dmorenof\SdkRuntime\Transport\RedirectException;
-use Dmorenof\SdkRuntime\Transport\RedirectPolicy;
-use Dmorenof\SdkRuntime\Transport\RetryPolicy;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Tests\Support\Cfg;
+use SDKGenerator\Runtime\Tests\Support\ScriptedServer;
+use SDKGenerator\Runtime\Tests\Support\Wire;
+use SDKGenerator\Runtime\Transport\HttpMiddlewareInterface;
+use SDKGenerator\Runtime\Transport\Psr18Transport;
+use SDKGenerator\Runtime\Transport\RedirectException;
+use SDKGenerator\Runtime\Transport\RedirectPolicy;
+use SDKGenerator\Runtime\Transport\RetryPolicy;
 use GuzzleHttp\Client;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\NetworkExceptionInterface;

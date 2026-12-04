@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\InvalidResponseException;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Tests\Support\Cfg;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\InvalidResponseException;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Tests\Support\Cfg;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -25,7 +25,7 @@ final class InvalidResponseTest extends TestCase
 
     public function testAnAnswerThatLacksARequiredFieldIsReadAsItCame(): void
     {
-        $client = TestClient::connect(Cfg::make('https://api.example.com', transport: new FakeTransport(new HttpResponse(200, '{"id":1}')), securityCredentials: new \Dmorenof\SdkRuntime\Security\SecurityCredentials(['Bearer' => 't'])));
+        $client = TestClient::connect(Cfg::make('https://api.example.com', transport: new FakeTransport(new HttpResponse(200, '{"id":1}')), securityCredentials: new \SDKGenerator\Runtime\Security\SecurityCredentials(['Bearer' => 't'])));
 
         $user = $client->getUser(1);
 
@@ -37,7 +37,7 @@ final class InvalidResponseTest extends TestCase
     #[DataProvider('badBodies')]
     public function testEveryUnreadableBodyIsAnInvalidResponse(string $body, string $cause): void
     {
-        $client = TestClient::connect(Cfg::make('https://api.example.com', transport: new FakeTransport(new HttpResponse(200, $body)), securityCredentials: new \Dmorenof\SdkRuntime\Security\SecurityCredentials(['Bearer' => 't'])));
+        $client = TestClient::connect(Cfg::make('https://api.example.com', transport: new FakeTransport(new HttpResponse(200, $body)), securityCredentials: new \SDKGenerator\Runtime\Security\SecurityCredentials(['Bearer' => 't'])));
 
         try {
             $client->getUser(1);

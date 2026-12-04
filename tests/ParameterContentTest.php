@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Map;
-use Dmorenof\SdkRuntime\ParameterStyles;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Tags;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+namespace SDKGenerator\Runtime\Tests;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Map;
+use SDKGenerator\Runtime\ParameterStyles;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Tests\Fixtures\Tags;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 class ContentPath extends DTO { public const array OPERATION_FIELDS = ['path' => ['id' => 'id']]; public User $id; }
 class ContentParams extends DTO {
@@ -21,7 +21,7 @@ class ContentClient extends ApiClient {
         $this->executeArguments(['method' => 'POST', 'path' => '/items/{id}', 'success' => [204], 'parameterContent' => ['path' => ['id' => 'application/json'], 'query' => ['body' => 'application/json', 'labels' => 'application/json', 'text' => 'text/plain'], 'header' => ['X-Filter' => 'application/json'], 'cookie' => ['session' => 'text/plain']]], path: $path, parameters: $params);
     }
     public function raw(array $metadata): void { $this->executeOperation(['method' => 'GET', 'path' => '/items', 'success' => [204]] + $metadata); }
-    public function scalar(string $id): void { $this->executeOperation(['method' => 'GET', 'path' => '/{id}', 'success' => [204], 'validation' => ['id' => ['minLength' => 1]], 'parameterContent' => ['path' => ['id' => 'application/json']]], new \Dmorenof\SdkRuntime\RequestInput(path: ['id' => $id])); }
+    public function scalar(string $id): void { $this->executeOperation(['method' => 'GET', 'path' => '/{id}', 'success' => [204], 'validation' => ['id' => ['minLength' => 1]], 'parameterContent' => ['path' => ['id' => 'application/json']]], new \SDKGenerator\Runtime\RequestInput(path: ['id' => $id])); }
 }
 final class ParameterContentTest extends TestCase {
     public function testContentReusesRequestDirectionCollectionsAndNumericMapKeys(): void {
@@ -60,7 +60,7 @@ final class ParameterContentTest extends TestCase {
         $params->labels = new Tags(['x/y', '']); $params->text = '100% / ñ'; $params->raw = 'caller=ok'; $params->session = 'a+/b=='; $params->theme = 'a/b';
         $json = '{"name":"a\/b","age":0}';
         $expected = 'https://example.test/items/' . rawurlencode($json) . '?body=' . rawurlencode($json) . '&labels=' . rawurlencode('["x\/y",""]') . '&text=100%25%20%2F%20%C3%B1';
-        $legacy = new FakeTransport(new HttpResponse(204, '')); $client = new ContentClient(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $legacy)); $client->call($path, $params);
+        $legacy = new FakeTransport(new HttpResponse(204, '')); $client = new ContentClient(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $legacy)); $client->call($path, $params);
         self::assertSame($expected, $legacy->sent[0]['url']); self::assertSame($json, $legacy->sent[0]['headers']['X-Filter']); self::assertSame($json, $legacy->sent[0]['body']);
         self::assertSame('caller=ok; session=a+/b==; theme=a%2Fb', $legacy->sent[0]['headers']['Cookie']);
         $http = new class($expected, $json) implements \Psr\Http\Client\ClientInterface {
@@ -71,11 +71,11 @@ final class ParameterContentTest extends TestCase {
                 TestCase::assertSame('default=base; caller=ok; session=a+/b==; theme=a%2Fb', $request->getHeaderLine('Cookie')); return new \GuzzleHttp\Psr7\Response(204);
             }
         };
-        $client = new ContentClient(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, headers: ['COOKIE' => 'default=base'])); $client->call($path, $params);
+        $client = new ContentClient(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, headers: ['COOKIE' => 'default=base'])); $client->call($path, $params);
         $params->session = 'bad;cookie'; try { $client->call($path, $params); self::fail('Invalid cookie reached HTTP.'); } catch (\UnexpectedValueException) { self::assertSame(1, $http->calls); }
     }
     public function testConflictingOrUnsupportedMetadataCannotReachTransport(): void {
-        $legacy = new FakeTransport(new HttpResponse(204, '')); $client = new ContentClient(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $legacy));
+        $legacy = new FakeTransport(new HttpResponse(204, '')); $client = new ContentClient(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $legacy));
         foreach ([['parameterContent' => ['unknown' => []]], ['parameterContent' => ['query' => 'bad']], ['parameterContent' => ['query' => ['q' => 'application/xml']]], ['parameterContent' => ['cookie' => ['q' => 'application/json']]],
             ['parameterContent' => ['query' => ['q' => 'application/json']], 'querySerialization' => ['q' => 'multi']], ['parameterContent' => ['query' => ['q' => 'application/json']], 'queryAllowReserved' => ['q']]] as $metadata) {
             try { $client->raw($metadata); self::fail('Invalid metadata reached HTTP.'); } catch (\InvalidArgumentException) { self::assertSame([], $legacy->sent); }

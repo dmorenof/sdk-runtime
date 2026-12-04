@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\ApiException;
+namespace SDKGenerator\Runtime\Tests;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\ApiException;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\TestCase;
@@ -13,7 +13,7 @@ final class MimeMediaTest extends TestCase {
             public array $calls = []; public \Psr\Http\Message\ResponseInterface $reply;
             public function sendRequest(\Psr\Http\Message\RequestInterface $request): \Psr\Http\Message\ResponseInterface { $this->calls[] = $request; return $this->reply; }
         };
-        $client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends ApiClient {
+        $client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends ApiClient {
             public function post(array $spec, mixed $body): mixed { return $this->executeBody(['method' => 'POST', 'path' => '/media'] + $spec, $body); }
             public function get(array $spec): mixed { return $this->executeOperation(['method' => 'GET', 'path' => '/media'] + $spec); }
         };

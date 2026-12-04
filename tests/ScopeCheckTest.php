@@ -1,24 +1,24 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Configuration;
-use Dmorenof\SdkRuntime\Security\InsufficientScopeException;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2ClientCredentials;
-use Dmorenof\SdkRuntime\Security\OAuth2Endpoints;
-use Dmorenof\SdkRuntime\Security\OAuth2Implicit;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
-use Dmorenof\SdkRuntime\Security\OAuth2Token;
-use Dmorenof\SdkRuntime\Security\ScopeAwareTokenProvider;
-use Dmorenof\SdkRuntime\Security\SecurityApplier;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Security\TokenProviderInterface;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Configuration;
+use SDKGenerator\Runtime\Security\InsufficientScopeException;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
+use SDKGenerator\Runtime\Security\OAuth2Endpoints;
+use SDKGenerator\Runtime\Security\OAuth2Implicit;
+use SDKGenerator\Runtime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\OAuth2Token;
+use SDKGenerator\Runtime\Security\ScopeAwareTokenProvider;
+use SDKGenerator\Runtime\Security\SecurityApplier;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\TokenProviderInterface;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -86,7 +86,7 @@ final class ScopeCheckTest extends TestCase
     }
 
     /** @param list<array<string, list<string>>> $requirements */
-    private static function apply(array $credentials, array $requirements): \Dmorenof\SdkRuntime\Security\AppliedSecurity
+    private static function apply(array $credentials, array $requirements): \SDKGenerator\Runtime\Security\AppliedSecurity
     {
         return SecurityApplier::apply(new SecurityCredentials($credentials), $requirements, self::SCHEMES);
     }

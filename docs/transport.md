@@ -54,7 +54,7 @@ $client = Client::connect($config);
 A middleware sees every request before it leaves and every response before the SDK decodes it:
 
 ```php
-use Dmorenof\SdkRuntime\Transport\HttpMiddlewareInterface;
+use SDKGenerator\Runtime\Transport\HttpMiddlewareInterface;
 use Psr\Http\Message\{RequestInterface, ResponseInterface};
 
 final class RequestId implements HttpMiddlewareInterface
@@ -101,7 +101,7 @@ Middleware must not read a streaming response body (`jsonl`, `sse`): it would co
 Off by default. Turn them on for transient failures:
 
 ```php
-use Dmorenof\SdkRuntime\Transport\RetryPolicy;
+use SDKGenerator\Runtime\Transport\RetryPolicy;
 
 $config->retryPolicy = new RetryPolicy();                                    // sensible defaults
 $config->retryPolicy = new RetryPolicy(maxAttempts: 5, baseDelayMs: 500);    // or tune it
@@ -118,7 +118,7 @@ Defaults: up to **3 attempts in total**; retries statuses **429, 502, 503, 504**
 By default a `3xx` is **not** followed: you get it as it arrives (an `ApiException` unless the operation declares it).
 
 ```php
-use Dmorenof\SdkRuntime\Transport\RedirectPolicy;
+use SDKGenerator\Runtime\Transport\RedirectPolicy;
 
 $config->redirectPolicy = new RedirectPolicy();                                              // follow up to 5
 $config->redirectPolicy = new RedirectPolicy(maxRedirects: 2, followCrossOrigin: false);     // or tune it

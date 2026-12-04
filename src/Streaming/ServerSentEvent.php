@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Streaming;
+namespace SDKGenerator\Runtime\Streaming;
 
 /**
  * One event of a `text/event-stream` response, as defined by the HTML Living Standard.

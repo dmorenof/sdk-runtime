@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\ParameterStyles;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\ParameterStyles;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -35,7 +35,7 @@ class SimpleParameterClient extends ApiClient {
             'pathSerialization' => ['ids' => 'csv'], 'headerSerialization' => ['X-Ids' => 'csv'], 'querySerialization' => ['q' => 'multi']], path: $path, parameters: $params);
     }
     public function raw(array $path, array $headers = [], array $metadata = []): void {
-        $this->executeOperation(['method' => 'GET', 'path' => '/items/{ids}', 'success' => [204]] + $metadata, new \Dmorenof\SdkRuntime\RequestInput(path: $path, headers: $headers));
+        $this->executeOperation(['method' => 'GET', 'path' => '/items/{ids}', 'success' => [204]] + $metadata, new \SDKGenerator\Runtime\RequestInput(path: $path, headers: $headers));
     }
 }
 final class SimpleParameterTest extends TestCase {
@@ -69,7 +69,7 @@ final class SimpleParameterTest extends TestCase {
         };
         foreach ([false, true] as $psr) {
             $transport = new FakeTransport(new HttpResponse(204, ''));
-            $client = SimpleParameterClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : $transport));
+            $client = SimpleParameterClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : $transport));
             $path = new SimplePathParams((object) ['ids' => ['a,b', 'c/d', '%2F', 'ñ']]);
             $params = new SimplePayload((object) ['queryBody' => 'query body', 'q' => [2, false], 'codes' => ['alpha', 'beta'], 'body' => (object) ['name' => 'Ada']]);
             $client->submit($path, $params);
@@ -94,10 +94,10 @@ final class SimpleParameterTest extends TestCase {
         };
         foreach ([false, true] as $psr) {
             $transport = new FakeTransport(new HttpResponse(204, ''));
-            $client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : $transport)) extends ApiClient {
+            $client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http, transport: $psr ? null : $transport)) extends ApiClient {
                 public function numeric(): void {
                     $this->executeOperation(['method' => 'GET', 'path' => '/numeric/{0}', 'success' => [204],
-                        'pathSerialization' => ['0' => 'csv'], 'headerSerialization' => ['0' => 'csv']], new \Dmorenof\SdkRuntime\RequestInput(path: ['0' => ['a,b', 'c/d']], headers: ['0' => ['alpha', 'beta']]));
+                        'pathSerialization' => ['0' => 'csv'], 'headerSerialization' => ['0' => 'csv']], new \SDKGenerator\Runtime\RequestInput(path: ['0' => ['a,b', 'c/d']], headers: ['0' => ['alpha', 'beta']]));
                 }
             };
             $client->numeric();
@@ -112,7 +112,7 @@ final class SimpleParameterTest extends TestCase {
             self::assertSame('a%2Fb' . $encoded . '%252F' . $encoded . '%C3%B1', ParameterStyles::path(['a/b', '%2F', 'ñ'], 'ids', $format));
             self::assertSame('alpha' . $raw . 'beta', ParameterStyles::simple(['alpha', 'beta'], 'X-Ids', $format, true));
             $transport = new FakeTransport(new HttpResponse(204, ''));
-            $client = SimpleParameterClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+            $client = SimpleParameterClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
             $client->raw(['ids' => ['a/b', '%2F']], ['X-Ids' => ['alpha', 'beta']],
                 ['pathSerialization' => ['ids' => $format], 'headerSerialization' => ['X-Ids' => $format]]);
             self::assertSame('https://example.test/items/a%2Fb' . $encoded . '%252F', $transport->sent[0]['url']);
@@ -138,7 +138,7 @@ final class SimpleParameterTest extends TestCase {
     }
     public function testMissingNullUndeclaredAndUnsupportedFormatsFailBeforeTransport(): void {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = SimpleParameterClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = SimpleParameterClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         foreach ([[[], [], []], [['ids' => null], [], []], [['ids' => [1, 2]], [], []],
             [['ids' => 'one'], ['X-Ids' => [1, 2]], []], [['ids' => [1, 2]], [], ['pathSerialization' => ['ids' => 'multi']]]] as [$path, $headers, $metadata]) {
             try { $client->raw($path, $headers, $metadata); self::fail('Invalid metadata/input accepted.'); }

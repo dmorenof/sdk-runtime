@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Configuration;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Configuration;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
 use GuzzleHttp\Client;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Promise\Create;
@@ -28,14 +28,14 @@ final class ColdPathTest extends TestCase
         TestClient::connect($configuration)->ping();
 
         foreach ([
-            \Dmorenof\SdkRuntime\Execution\RequestBody::class,
-            \Dmorenof\SdkRuntime\Execution\ResponseFailure::class,
-            \Dmorenof\SdkRuntime\Security\SecurityApplier::class,
-            \Dmorenof\SdkRuntime\CookieHeader::class,
-            \Dmorenof\SdkRuntime\MediaType::class,
-            \Dmorenof\SdkRuntime\ParameterValues::class,
-            \Dmorenof\SdkRuntime\Transport\RetryPolicy::class,
-            \Dmorenof\SdkRuntime\Transport\RedirectPolicy::class,
+            \SDKGenerator\Runtime\Execution\RequestBody::class,
+            \SDKGenerator\Runtime\Execution\ResponseFailure::class,
+            \SDKGenerator\Runtime\Security\SecurityApplier::class,
+            \SDKGenerator\Runtime\CookieHeader::class,
+            \SDKGenerator\Runtime\MediaType::class,
+            \SDKGenerator\Runtime\ParameterValues::class,
+            \SDKGenerator\Runtime\Transport\RetryPolicy::class,
+            \SDKGenerator\Runtime\Transport\RedirectPolicy::class,
         ] as $class) {
             self::assertFalse(class_exists($class, false), "$class was loaded by a plain call.");
         }

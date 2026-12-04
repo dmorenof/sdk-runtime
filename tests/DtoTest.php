@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Hydrator;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Role;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Scores;
-use Dmorenof\SdkRuntime\Tests\Fixtures\StringOrAddress;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Users;
+use SDKGenerator\Runtime\Hydrator;
+use SDKGenerator\Runtime\Tests\Fixtures\Role;
+use SDKGenerator\Runtime\Tests\Fixtures\Scores;
+use SDKGenerator\Runtime\Tests\Fixtures\StringOrAddress;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Tests\Fixtures\Users;
 use PHPUnit\Framework\TestCase;
 
 final class DtoTest extends TestCase
@@ -92,7 +92,7 @@ final class DtoTest extends TestCase
     }
     public function testOneDtoClassWorksInRequestsAndResponsesWithDirectionalRequirements(): void
     {
-        $body = new \Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalUser((object) [
+        $body = new \SDKGenerator\Runtime\Tests\Fixtures\DirectionalUser((object) [
             'name' => 'Ada',
             'password' => 'secret',
         ]);
@@ -101,26 +101,26 @@ final class DtoTest extends TestCase
             json_encode($body->jsonSerializeForRequest(), JSON_THROW_ON_ERROR),
         );
 
-        $response = \Dmorenof\SdkRuntime\JsonHydrator::decode(
+        $response = \SDKGenerator\Runtime\JsonHydrator::decode(
             '{"id":7,"name":"Ada"}',
-            \Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalUser::class,
+            \SDKGenerator\Runtime\Tests\Fixtures\DirectionalUser::class,
         );
         self::assertSame(7, $response->id);
         self::assertSame('{"id":7,"name":"Ada"}',
             json_encode($response->jsonSerializeForResponse(), JSON_THROW_ON_ERROR));
 
-        $nested = \Dmorenof\SdkRuntime\JsonHydrator::decode(
+        $nested = \SDKGenerator\Runtime\JsonHydrator::decode(
             '{"result":true,"user":{"id":7,"name":"Ada"}}',
-            \Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalEnvelope::class,
+            \SDKGenerator\Runtime\Tests\Fixtures\DirectionalEnvelope::class,
         );
         self::assertSame(7, $nested->user->id);
         self::assertTrue($nested->result);
 
         // Reading an answer checks each model as it is built, not the wire direction: a readOnly field
         // that is absent is caught only by an explicit check.
-        $partial = \Dmorenof\SdkRuntime\JsonHydrator::decode(
+        $partial = \SDKGenerator\Runtime\JsonHydrator::decode(
             '{"result":true,"user":{"name":"Ada"}}',
-            \Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalEnvelope::class,
+            \SDKGenerator\Runtime\Tests\Fixtures\DirectionalEnvelope::class,
         );
         $this->expectException(\UnexpectedValueException::class);
         $partial->validateForResponse();
@@ -128,7 +128,7 @@ final class DtoTest extends TestCase
 
     public function testRequestDirectionRequiresWriteOnlyFieldEvenOnNeutralDto(): void
     {
-        $body = new \Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalUser((object) ['name' => 'Ada']);
+        $body = new \SDKGenerator\Runtime\Tests\Fixtures\DirectionalUser((object) ['name' => 'Ada']);
         $this->expectException(\UnexpectedValueException::class);
         $body->validateForRequest();
     }

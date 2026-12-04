@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /** Shared exact-one-match semantics for generated OpenAPI oneOf wrappers. */
 class OneOf extends AnyOf

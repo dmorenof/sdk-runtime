@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\FormSerializer;
-use Dmorenof\SdkRuntime\QuerySerializer;
+use SDKGenerator\Runtime\FormSerializer;
+use SDKGenerator\Runtime\QuerySerializer;
 use PHPUnit\Framework\TestCase;
 
 final class NestedFormTest extends TestCase
@@ -40,7 +40,7 @@ final class NestedFormTest extends TestCase
 
     public function testFormBodyNestsAFieldDeclaredNested(): void
     {
-        $body = new class extends \Dmorenof\SdkRuntime\DTO {
+        $body = new class extends \SDKGenerator\Runtime\DTO {
             public function jsonSerializeForRequest(): \stdClass
             {
                 return (object) ['type' => 'x', 'collection_options' => (object) ['fields' => 'all', 'list' => [(object) ['k' => 'v']]], 'expand' => ['a']];
@@ -54,13 +54,13 @@ final class NestedFormTest extends TestCase
 
     public function testMultipartWritesANestedFieldAsTextParts(): void
     {
-        $body = new class extends \Dmorenof\SdkRuntime\DTO {
+        $body = new class extends \SDKGenerator\Runtime\DTO {
             public function multipartSerializeForRequest(): object
             {
                 return (object) ['file_link_data' => (object) ['create' => true, 'metadata' => (object) ['k' => 'v']]];
             }
         };
-        $mime = (string) \Dmorenof\SdkRuntime\MultipartSerializer::encode($body, ['file_link_data' => ['contentType' => 'text/plain', 'nested' => true]]);
+        $mime = (string) \SDKGenerator\Runtime\MultipartSerializer::encode($body, ['file_link_data' => ['contentType' => 'text/plain', 'nested' => true]]);
         self::assertStringContainsString('name="file_link_data[create]"', $mime);
         self::assertStringContainsString("\r\n\r\ntrue\r\n", $mime);
         self::assertStringContainsString('name="file_link_data[metadata][k]"', $mime);

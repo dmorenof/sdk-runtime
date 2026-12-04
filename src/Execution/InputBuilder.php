@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Map;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\RequestInput;
-use Dmorenof\SdkRuntime\TypedArray;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Map;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\RequestInput;
+use SDKGenerator\Runtime\TypedArray;
 
 /**
  * Turns what a generated method receives (path values, a parameter object, a body) into a RequestInput.

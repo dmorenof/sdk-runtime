@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\ResponseHeaders;
-use Dmorenof\SdkRuntime\Transport\TransportInterface;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\ResponseHeaders;
+use SDKGenerator\Runtime\Transport\TransportInterface;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -171,7 +171,7 @@ final class ResponseHeadersTest extends TestCase
 
     public function testLastResponseExposesTypedHeadersThroughPsr18(): void
     {
-        $client = ResponseHeadersProbe::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', $this->psrClient(new Response(200, [
+        $client = ResponseHeadersProbe::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', $this->psrClient(new Response(200, [
             'X-Rate-Limit' => '12', 'X-Tags' => ['a', 'b'], 'Set-Cookie' => ['a=1', 'b=2'],
         ], ''))));
 
@@ -190,7 +190,7 @@ final class ResponseHeadersTest extends TestCase
 
     public function testLastResponseIsRecordedForErrorsWithTheirOwnDeclarations(): void
     {
-        $client = ResponseHeadersProbe::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', $this->psrClient(new Response(503, ['X-Request-Id' => 'r-9'], '{}'))));
+        $client = ResponseHeadersProbe::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', $this->psrClient(new Response(503, ['X-Request-Id' => 'r-9'], '{}'))));
 
         try {
             $client->list();
@@ -209,7 +209,7 @@ final class ResponseHeadersTest extends TestCase
                 return new HttpResponse(200, '', ['x-rate-limit' => '5']);
             }
         };
-        $client = ResponseHeadersProbe::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', transport: $transport));
+        $client = ResponseHeadersProbe::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', transport: $transport));
 
         $client->list();
 
@@ -218,7 +218,7 @@ final class ResponseHeadersTest extends TestCase
 
     public function testMissingRequiredDeclaredHeaderFailsOnlyWhenRead(): void
     {
-        $client = ResponseHeadersProbe::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', $this->psrClient(new Response(200, [], ''))));
+        $client = ResponseHeadersProbe::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', $this->psrClient(new Response(200, [], ''))));
 
         $client->list(); // the call itself succeeds
         $this->expectException(\UnexpectedValueException::class);

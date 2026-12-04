@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Transport;
+namespace SDKGenerator\Runtime\Transport;
 
 /**
  * What the PSR-18 transport does around each request: headers it adds, middleware, retries and redirects.

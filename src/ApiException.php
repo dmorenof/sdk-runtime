@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
-use Dmorenof\SdkRuntime\Security\OAuth2TokenEndpoint;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Security\OAuth2TokenEndpoint;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 
 /**
  * An HTTP answer the operation does not declare as success. It always keeps the raw response, even when the

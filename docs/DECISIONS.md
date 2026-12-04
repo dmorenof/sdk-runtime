@@ -140,3 +140,9 @@ Supersedes what D19 and D20 said about validating on send and when reading an an
 - **The price:** an answer with a missing required field or a value outside a rule is returned without complaint (the field is simply not set). Reading it throws `Error` for an uninitialized property. The tests that fixed the old behavior now fix this one.
 - **Not done here:** the query and path parameter classes of an operation still have no `set` hooks, so their ranges (a latitude of 91) are not checked at all now. The generator can emit hooks for them so they are checked when assigned.
 
+
+### D26. Namespace `SDKGenerator\Runtime` (2.0.0)
+Decided by the owner on 2026-12-04, after the move to the [sdk-generator](https://github.com/sdk-generator) organization and the `sdk-generator/*` package names: a public namespace does not carry a person's name. `Dmorenof\SdkRuntime` became `SDKGenerator\Runtime` and the generator's `Dmorenof\SdkGenerator` became `SDKGenerator\Generator` (`SDKGenerator` with *SDK* in capitals, as in the generated SDKs' own namespaces such as `StripeSDK`).
+- **Direct rename, no alias.** There were very few installations, and a `class_alias` layer would keep the old name alive in every stack trace and autoloader. Released as **2.0.0** so that a `^1.x` constraint never receives the rename on `composer update`.
+- **`TypedArray\` stays.** It never carried the name, and the old package `typedarray/typedarray` still reads the same repository.
+- Every SDK of the organization was released again on runtime `^2.0.0` the same day; how to upgrade is in [MIGRATING.md](MIGRATING.md).

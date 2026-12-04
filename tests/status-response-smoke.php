@@ -2,11 +2,11 @@
 declare(strict_types=1);
 require $argv[1] ?? throw new RuntimeException('Missing autoload path.');
 require_once __DIR__ . '/Support/Cfg.php'; // run from an installed copy, where the test autoloader is absent
-$user = new class extends \Dmorenof\SdkRuntime\DTO {
+$user = new class extends \SDKGenerator\Runtime\DTO {
     public const array REQUIRED_FIELDS = ['name'];
     public string $name;
 };
-$created = new class extends \Dmorenof\SdkRuntime\DTO {
+$created = new class extends \SDKGenerator\Runtime\DTO {
     public const array REQUIRED_FIELDS = ['name', 'ticket'];
     public string $name;
     public string $ticket;
@@ -28,11 +28,11 @@ $http = new class implements \Psr\Http\Client\ClientInterface {
         return new \GuzzleHttp\Psr7\Response($status, [], $body);
     }
 };
-$client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends \Dmorenof\SdkRuntime\ApiClient {
+$client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends \SDKGenerator\Runtime\ApiClient {
     public function fetch(int $scenario, array $types): mixed
     {
         return $this->executeOperation(['method' => 'GET', 'path' => '/objects', 'success' => [200, 201, 202, 204],
-            'responseTypes' => $types], new \Dmorenof\SdkRuntime\RequestInput(query: ['scenario' => $scenario]));
+            'responseTypes' => $types], new \SDKGenerator\Runtime\RequestInput(query: ['scenario' => $scenario]));
     }
 };
 if ($client->fetch(200, $types)::class !== $user::class || $client->fetch(201, $types)::class !== $created::class
@@ -40,9 +40,9 @@ if ($client->fetch(200, $types)::class !== $user::class || $client->fetch(201, $
     throw new RuntimeException('Status-specific hydration failed.');
 }
 try { $client->fetch(0, $types); throw new RuntimeException('Empty 200 accepted because 204 exists.'); }
-catch (\Dmorenof\SdkRuntime\InvalidResponseException $e) { if (!$e->getPrevious() instanceof JsonException) { throw new RuntimeException('Empty body must report its JSON failure.'); } }
+catch (\SDKGenerator\Runtime\InvalidResponseException $e) { if (!$e->getPrevious() instanceof JsonException) { throw new RuntimeException('Empty body must report its JSON failure.'); } }
 try { $client->fetch(400, $types); throw new RuntimeException('Unexpected status accepted.'); }
-catch (\Dmorenof\SdkRuntime\ApiException $e) {
+catch (\SDKGenerator\Runtime\ApiException $e) {
     if ($e->response->status !== 400 || $e->response->body !== 'error') { throw new RuntimeException('Error contract changed.'); }
 }
 echo 'STATUS_RESPONSE_RUNTIME_OK', PHP_EOL;

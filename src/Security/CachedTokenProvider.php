@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * The token lifecycle every OAuth2 provider shares: reuse a valid stored token, renew an expired one with its

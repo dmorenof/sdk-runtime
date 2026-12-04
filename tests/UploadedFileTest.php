@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\MultipartSerializer;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\MultipartSerializer;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\NoSeekStream;
 use GuzzleHttp\Psr7\UploadedFile;
 use GuzzleHttp\Psr7\Utils;
@@ -32,7 +32,7 @@ class UploadProbeClient extends ApiClient
         $this->executeOperation(['method' => 'POST', 'path' => '/uploads', 'success' => [204],
             'requestMediaType' => $media, 'bodyParts' => $media === 'multipart/form-data'
                 ? ['upload-file' => ['contentType' => $mime, 'filename' => 'fallback.bin'],
-                    'optional' => ['contentType' => null, 'filename' => 'optional.bin']] : []], new \Dmorenof\SdkRuntime\RequestInput(body: $body));
+                    'optional' => ['contentType' => null, 'filename' => 'optional.bin']] : []], new \SDKGenerator\Runtime\RequestInput(body: $body));
     }
 }
 
@@ -68,7 +68,7 @@ final class UploadedFileTest extends TestCase
     public function testClientMetadataAndBinaryBytesUseGuzzleWithDirectionalFiltering(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = UploadProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = UploadProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $body = new UploadPayload((object) ['upload-file' => self::upload(), 'optional' => null]);
         $body->internal = new UploadedFile(null, null, UPLOAD_ERR_PARTIAL);
         $client->submit($body);
@@ -83,7 +83,7 @@ final class UploadedFileTest extends TestCase
     public function testReplayRewindsSeekableStreamsAndReadsNewAssignments(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = UploadProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = UploadProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $upload = self::upload();
         $upload->getStream()->read(2);
         $body = new UploadPayload((object) ['upload-file' => $upload]);
@@ -116,7 +116,7 @@ final class UploadedFileTest extends TestCase
     public function testDeclaredMimeIsEnforcedAndUnsafeOrFailedUploadsNeverReachHttp(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = UploadProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = UploadProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $client->submit(new UploadPayload((object) ['upload-file' => self::upload()]), 'image/png');
         self::assertCount(1, $transport->sent);
         foreach ([self::upload('bytes', 'photo.jpg', 'image/jpeg'), self::upload('bytes', 'a"b', 'image/png'),
@@ -157,7 +157,7 @@ final class UploadedFileTest extends TestCase
         }
         $transport = new FakeTransport(new HttpResponse(204, ''));
         try {
-            UploadProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport))->submit($body, media: 'application/json');
+            UploadProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport))->submit($body, media: 'application/json');
             self::fail('Uploaded file sent as JSON.');
         } catch (\UnexpectedValueException) {
             self::assertSame([], $transport->sent);

@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\Configuration;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\ServerUrl;
+use SDKGenerator\Runtime\Configuration;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\ServerUrl;
 
 /**
  * Where each operation goes: the base URL, the server an operation declares (fixed, or chosen among several and

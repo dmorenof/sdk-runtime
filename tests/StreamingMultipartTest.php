@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpMiddlewareInterface;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\Psr18Transport;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpMiddlewareInterface;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\Psr18Transport;
 use GuzzleHttp\Psr7\FnStream;
 use GuzzleHttp\Psr7\MultipartStream;
 use GuzzleHttp\Psr7\Response;
@@ -35,7 +35,7 @@ class StreamingProbeClient extends ApiClient
             'requestMediaType' => 'multipart/form-data', 'bodyParts' => [
                 'file' => ['contentType' => null, 'filename' => 'file.bin'],
                 'second' => ['contentType' => null, 'filename' => 'second.bin'],
-            ]], new \Dmorenof\SdkRuntime\RequestInput(query: ['body' => 'query +'], headers: ['X-Trace' => 'trace'], body: $body));
+            ]], new \SDKGenerator\Runtime\RequestInput(query: ['body' => 'query +'], headers: ['X-Trace' => 'trace'], body: $body));
     }
 }
 
@@ -72,7 +72,7 @@ final class StreamingMultipartTest extends TestCase
         };
         $upload = new UploadedFile($tracked, 9, UPLOAD_ERR_OK, 'original.bin', 'application/octet-stream');
         $body = new StreamingPayload((object) ['file' => $upload]);
-        $client = StreamingProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', $http));
+        $client = StreamingProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', $http));
         $client->submit($body);
         $client->submit($body);
         self::assertSame(0, $http->entryReads[0]);
@@ -109,7 +109,7 @@ final class StreamingMultipartTest extends TestCase
                 return $response->withHeader('X-After', 'yes');
             }
         };
-        $transport = \Dmorenof\SdkRuntime\Tests\Support\Wire::transport($http, middleware: [$inspector]);
+        $transport = \SDKGenerator\Runtime\Tests\Support\Wire::transport($http, middleware: [$inspector]);
         $response = $transport->send('POST', 'https://example.test', [], Utils::streamFor('original'));
         self::assertSame($replacement, $http->request->getBody());
         self::assertSame('yes', $response->headers['X-After']);
@@ -119,7 +119,7 @@ final class StreamingMultipartTest extends TestCase
     public function testLegacyCustomTransportsStillReceiveCompleteStringBodies(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = StreamingProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = StreamingProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $client->submit(new StreamingPayload((object) ['file' => new UploadedFile(Utils::streamFor("\x00\xff"), 2, UPLOAD_ERR_OK)]));
         $client->submit(null);
         $client->submit(new DTO());
@@ -135,7 +135,7 @@ final class StreamingMultipartTest extends TestCase
         $transport = new FakeTransport(new HttpResponse(204, ''));
         $file = new UploadedFile(Utils::streamFor('bytes'), 5, UPLOAD_ERR_OK);
         try {
-            StreamingProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport))->submit(
+            StreamingProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport))->submit(
                 new StreamingPayload((object) ['file' => $file, 'second' => $file]));
             self::fail('Shared stream cursor accepted.');
         } catch (\UnexpectedValueException) {

@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\IdTokenException;
-use Dmorenof\SdkRuntime\Security\IdTokenOptions;
-use Dmorenof\SdkRuntime\Security\IdTokenValidator;
-use Dmorenof\SdkRuntime\Security\OAuth2Exception;
-use Dmorenof\SdkRuntime\Security\OpenIdDiscovery;
-use Dmorenof\SdkRuntime\Tests\Support\ScriptedServer;
+use SDKGenerator\Runtime\Security\IdTokenException;
+use SDKGenerator\Runtime\Security\IdTokenOptions;
+use SDKGenerator\Runtime\Security\IdTokenValidator;
+use SDKGenerator\Runtime\Security\OAuth2Exception;
+use SDKGenerator\Runtime\Security\OpenIdDiscovery;
+use SDKGenerator\Runtime\Tests\Support\ScriptedServer;
 use PHPUnit\Framework\TestCase;
 
 /**

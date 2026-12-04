@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /** The token you hold was not granted a scope the operation requires. Nothing was sent. */
 final class InsufficientScopeException extends OAuth2Exception

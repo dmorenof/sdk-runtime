@@ -17,31 +17,31 @@ $http = new class implements \Psr\Http\Client\ClientInterface {
         return new \GuzzleHttp\Psr7\Response(204);
     }
 };
-$client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends \Dmorenof\SdkRuntime\ApiClient {
+$client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends \SDKGenerator\Runtime\ApiClient {
     public function numeric(): void {
         $this->executeOperation(['method' => 'GET', 'path' => '/numeric/{0}', 'success' => [204],
-            'pathSerialization' => ['0' => 'csv'], 'headerSerialization' => ['0' => 'csv']], new \Dmorenof\SdkRuntime\RequestInput(path: ['0' => ['a,b', 'c/d']], headers: ['0' => ['alpha', 'beta']]));
+            'pathSerialization' => ['0' => 'csv'], 'headerSerialization' => ['0' => 'csv']], new \SDKGenerator\Runtime\RequestInput(path: ['0' => ['a,b', 'c/d']], headers: ['0' => ['alpha', 'beta']]));
     }
-    public function submit(\Dmorenof\SdkRuntime\DTO $path, \Dmorenof\SdkRuntime\DTO $payload): void {
+    public function submit(\SDKGenerator\Runtime\DTO $path, \SDKGenerator\Runtime\DTO $payload): void {
         $this->executeArguments(['method' => 'POST', 'path' => '/items/{ids}', 'success' => [204],
             'pathSerialization' => ['ids' => 'csv'], 'headerSerialization' => ['X-Codes' => 'csv'],
             'querySerialization' => ['q' => 'multi']], path: $path, parameters: $payload);
     }
 };
-$path = new class((object) ['ids' => ['a,b', 'c/d', '%2F', 'ñ']]) extends \Dmorenof\SdkRuntime\DTO {
+$path = new class((object) ['ids' => ['a,b', 'c/d', '%2F', 'ñ']]) extends \SDKGenerator\Runtime\DTO {
     public const array REQUIRED_FIELDS = ['ids'];
     public const array OPERATION_FIELDS = ['path' => ['ids' => 'ids'], 'query' => [], 'header' => []];
     protected const array VALIDATION = ['ids' => ['minItems' => 1, 'items' => ['type' => 'string', 'rules' => []]]];
     public array $ids;
 };
-$form = new class((object) ['name' => 'Ada']) extends \Dmorenof\SdkRuntime\DTO { public string $name; };
-$payload = new class((object) ['queryBody' => 'query body', 'q' => [2, false], 'codes' => ['alpha', 'beta']]) extends \Dmorenof\SdkRuntime\DTO {
+$form = new class((object) ['name' => 'Ada']) extends \SDKGenerator\Runtime\DTO { public string $name; };
+$payload = new class((object) ['queryBody' => 'query body', 'q' => [2, false], 'codes' => ['alpha', 'beta']]) extends \SDKGenerator\Runtime\DTO {
     public const bool OPERATION_BODY = true;
     public const array OPERATION_FIELDS = ['path' => [], 'query' => ['body' => 'queryBody', 'q' => 'q'], 'header' => ['X-Codes' => 'codes']];
     public string $queryBody;
     public array $q;
     public array $codes;
-    public \Dmorenof\SdkRuntime\DTO $body;
+    public \SDKGenerator\Runtime\DTO $body;
 };
 $payload->body = $form;
 $client->submit($path, $payload);

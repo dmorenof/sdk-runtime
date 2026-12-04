@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests\Support;
+namespace SDKGenerator\Runtime\Tests\Support;
 
 /**
  * Describes the public API (public and protected members of every class not tagged @internal)
@@ -9,7 +9,7 @@ namespace Dmorenof\SdkRuntime\Tests\Support;
  */
 final class ApiSnapshot
 {
-    public static function render(string $srcDir, string $namespace = 'Dmorenof\\SdkRuntime'): string
+    public static function render(string $srcDir, string $namespace = 'SDKGenerator\\Runtime'): string
     {
         $classes = [];
         $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($srcDir, \FilesystemIterator::SKIP_DOTS));

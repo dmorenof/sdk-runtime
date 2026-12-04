@@ -1,6 +1,6 @@
 # Pendientes — sdk-runtime
 
-> **Estado (2026-11-25):** publicada la **1.14.1** (`TypedArray` y `Map` genéricos: los elementos de una colección generada tienen tipo para el análisis estático; solo PHPDoc). Antes la **1.14.0** (compresión de respuestas por defecto; los eventos de un flujo llegan cuando se envían; pruebas con servidor real). Antes: **1.13.0** (formato `nested` y `pathAllowReserved`) y **1.12.1** (1.12.0: la llamada solo serializa y la respuesta se da por buena, D25; 1.12.1: solo documentación). Publicados también: TypedArray 1.3.1, sdk-generator 1.14.0, casafari-sdk 0.7.0 y redsys-sdk 0.1.0. Publicada la **1.13.0**.
+> **Estado (2026-12-04):** publicada la **2.0.0**: el namespace pasa de `Dmorenof\SdkRuntime` a `SDKGenerator\Runtime`, sin alias (de ahí la versión mayor; nada más cambia). Antes la **1.16.0** (uniones `anyOf`/`oneOf` resueltas por marcas, `SELECTOR`, en vez de esquemas embebidos), la **1.15.0** (traslado a la organización `sdk-generator` y paquete `sdk-generator/sdk-runtime`; `dmorenof/sdk-runtime` queda abandonado apuntando aquí) y la **1.14.2** (la primera llamada carga solo las clases que usa). A la par: sdk-generator 2.0.0, typed-array 1.4.0 y los 26 SDK de la organización con runtime `^2.0.0`.
 >
 > **Qué es este fichero:** lo que **falta**. Lo que ya está hecho y publicado no se repite aquí: está en [CHANGELOG.md](CHANGELOG.md) y en [docs/DECISIONS.md](docs/DECISIONS.md). Cada punto de abajo se comprobó en el código en la fecha de arriba; si deja de ser cierto, se borra.
 >
@@ -69,14 +69,17 @@ Una versión se publica cuando el trabajo está **terminado y probado**, y solo 
 **sdk-generator**
 - [ ] Deduplicar enums de parámetros idénticos entre operaciones (Wikimedia).
 - [ ] Ergonomía de la navegación por parámetros de ruta profundos (`ByProject\ByAccess\…`).
-- [ ] weather.gov no se genera: refinamiento anidado de elementos de lista con objeto en línea.
+- [ ] weather.gov: el refinamiento `allOf` de elementos de lista y objetos libres se arregló (PR #102 del generador), pero falta generar desde su especificación completa (el host está bloqueado en el contenedor cloud).
 - [ ] Menos archivos por SDK (hoy una clase por archivo: ~1.200 frente a ~420 de OpenAPI Generator en los tres contratos medidos).
 - [ ] Quitar los restos inertes de `SDK_RUNTIME_REF` en `live-apis.yml` y en los scripts *smoke*.
-- [ ] `ci/verify-published.php` (arreglado en #88) solo se ejecuta al publicar: comprobar en el próximo release.
 
 **redsys-sdk**
-- [ ] Poner `main` como rama por defecto del repositorio (Settings).
 - [ ] No cubiertos: API de consultas, Bizum e InSite.
+- [ ] Rama `claude/project-thread-i269up`: 16 commits sin fusionar con la batería de pruebas en vivo contra el entorno de pruebas de Redsys (`tests/live/`, redirección con navegador, devoluciones, preautorizaciones). Es anterior a la 2.0.0 y choca con el cambio de namespace. Falta que el titular decida si se fusiona (adaptada a `SDKGenerator\Runtime`) o se descarta.
+
+**SDKs generados**
+- [ ] eLife, commercetools y Rick and Morty se generaron antes de las uniones por marcas (generador 1.19.0): aún llevan `BRANCH_SCHEMAS`. Regenerarlos cambia sus uniones; va en una versión menor de cada uno.
+- [ ] Mollie: probarlo contra la API real (necesita una clave `test_` del titular).
 
 
 ## Historial de seguimiento
@@ -88,3 +91,4 @@ Una versión se publica cuando el trabajo está **terminado y probado**, y solo 
 | 2026-11-23 | Se reescribe la hoja de ruta: lo hecho remite al CHANGELOG y solo quedan como pendientes los puntos comprobados en el código. Se fija la regla de publicación. | Revisión de limpieza |
 | 2026-11-24 | Publicadas TypedArray 1.3.1, runtime 1.12.0/1.12.1, generador 1.14.0, casafari-sdk 0.7.0 y redsys-sdk 0.1.0. Se anotan todos los pendientes del proyecto. | PR #35, #37, #39 |
 | 2026-11-25 | Limpieza de ramas y PR de los tres repos principales; el PR #39 (1.12.2) se integra en la 1.13.0. | Limpieza |
+| 2026-12-04 | Cabecera al día con la 2.0.0; fuera lo ya hecho (rama por defecto de redsys-sdk es `main`; `ci/verify-published.php` pasó en la release 2.0.0 del generador); weather.gov, arreglado a medias. | Recopilación de pendientes |

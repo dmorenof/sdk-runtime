@@ -11,22 +11,22 @@ A client holds its own transport and credentials, and nothing is shared between 
 
 ## Why use it
 
-Measured against OpenAPI Generator 7.26 on PHP 8.4, with the SDK each generator makes from the same published contract, a clean process per measurement and the same real answer served to both:
+Measured on 2026-12-04 (runtime 1.16.0, generator 1.19.0) against OpenAPI Generator 7.26 on PHP 8.4, with the SDK each generator makes from the same published contract, a clean process per measurement and the same real answer served to both:
 
 | | This runtime + generator | OpenAPI Generator |
 | --- | ---: | ---: |
-| **PokeAPI** (102 operations): PHP code + dependencies | **4.1 MB** | 7.0 MB |
-| PokeAPI: one Pokémon (350 KB of JSON), time per call | **0.47×** (4.2 ms) | 8.8 ms |
-| PokeAPI: peak memory of that call | **0.68×** (9.8 MB) | 14.4 MB |
-| **met.no** (Swagger, 12 operations): time per call | **0.34×–0.37×** | |
-| **Casafari** (46 operations): PHP code + dependencies | **4.3 MB** | 6.9 MB |
-| **PokeAPI + Wikimedia + met.no in one project**: PHP code + dependencies | **4.4 MB** | 9.1 MB |
+| **PokeAPI** (102 operations): everything installed | **3.6 MB** | 6.7 MB |
+| PokeAPI: one Pokémon (350 KB of JSON), time per call | **0.50×** (5.2 ms) | 10.5 ms |
+| PokeAPI: peak memory of that call | **0.67×** (9.7 MB) | 14.4 MB |
+| **met.no** (Swagger, 12 operations): time per call | **0.33×–0.36×** | |
+| **Casafari** (46 operations): everything installed | **4.0 MB** | 6.3 MB |
+| **PokeAPI + Wikimedia + met.no in one project**: everything installed | **3.9 MB** | 8.6 MB |
 | Casafari: peak memory, nested models | **2.5 MB** | 10 MB |
 | Memory growth over thousands of calls | **4 KiB** | 163–3,130 KiB |
 
 And less to write: OAuth2 tokens are fetched and renewed for you, models are plain typed properties (no getters and setters), and retries, redirects, timeouts and proxies are one `Configuration`.
 
-Where it is **not** better, said plainly: the runtime is paid once, so a single very small API installs more (met.no alone: 3.3 MB against 2.5 MB) and every further API on the same runtime only adds its own, smaller code (the three above together are half of OpenAPI Generator's), the first call in a fresh process is about 1.25× slower (with or without OPcache), and it needs PHP 8.4. The method, every table and how to repeat the measurements are in [Why this runtime](docs/why.md).
+Where it is **not** better, said plainly: the runtime is paid once, so a single very small API installs more (met.no alone: 2.8 MB against 1.9 MB) and every further API on the same runtime only adds its own, smaller code (the three above together are half of OpenAPI Generator's), the first call in a fresh process is about 1.25× slower (with or without OPcache), and it needs PHP 8.4. The method and every table are in [Why this runtime](docs/why.md); every benchmark of the project, with its scripts and how to repeat it, is listed in the generator's [Benchmarks](https://github.com/sdk-generator/sdk-generator/blob/main/benchmark/README.md).
 
 ## In thirty seconds
 

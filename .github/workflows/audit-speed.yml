@@ -17,7 +17,7 @@ on:
         default: false
       generator_ref:
         description: 'Branch of sdk-generator to use with checkout'
-        default: 'claude/busy-franklin-9x9zpa'
+        default: 'main'
       profile:
         description: 'Profile our SDK with Xdebug instead of timing it'
         type: boolean
@@ -46,6 +46,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Keep the OpenAPI Generator jar between runs (Maven Central answers 429 to runners at times)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/oag.jar
+          key: openapi-generator-cli-7.26.0
       - name: Install the published generator and runtime
         run: |
           mkdir -p /tmp/gen && cd /tmp/gen
@@ -56,7 +61,7 @@ jobs:
         run: |
           OUT=/tmp/audit-out; mkdir -p "$OUT"
           php /tmp/gen/vendor/bin/generate-sdk.php audit/specs/${{ inputs.spec }}.json "$OUT/ours-${{ inputs.spec }}" 'Ours' ours/accounts
-          curl -fsSL https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar -o /tmp/oag.jar
+          [[ -s /tmp/oag.jar ]] || curl -fLsS --retry 5 --retry-delay 15 --retry-all-errors -o /tmp/oag.jar https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar
           java -jar /tmp/oag.jar generate -i audit/specs/${{ inputs.spec }}.json -g php -o "$OUT/oag-${{ inputs.spec }}" \
             --additional-properties=invokerPackage=Oag,composerPackageName=bench/accounts,library=guzzle,modern=true
       - name: Build our SDK from this branch of the runtime and the generator

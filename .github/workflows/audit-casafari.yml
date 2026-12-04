@@ -50,6 +50,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Keep the OpenAPI Generator jar between runs (Maven Central answers 429 to runners at times)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/og.jar
+          key: openapi-generator-cli-7.26.0
       - name: The generator of a branch, when asked
         if: env.SDK_GENERATOR_REF != ''
         uses: actions/checkout@v7
@@ -77,7 +82,7 @@ jobs:
           composer show sdk-generator/sdk-runtime --working-dir=/tmp/ours | grep -E '^(name|versions|source)' | cut -c1-120
       - name: OpenAPI Generator 7.26.0 from the same contract
         run: |
-          curl -fLsS --retry 3 -o /tmp/og.jar https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar
+          [[ -s /tmp/og.jar ]] || curl -fLsS --retry 5 --retry-delay 15 --retry-all-errors -o /tmp/og.jar https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar
           # Its validator refuses the contract (repeated tags); ours accepts it.
           java -Xms64m -Xmx1g -jar /tmp/og.jar generate --skip-validate-spec -g php -i casafari/contract/openapi.json -o /tmp/oag \
             --additional-properties='invokerPackage=OpenAPI\Client,composerPackageName=bench/casafari,library=guzzle,modern=true' \

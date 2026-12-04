@@ -94,13 +94,13 @@ final readonly class ResponseHeaders
             return $lines[0];
         }
         // HTTP allows repeated lines to be combined with commas; simple-style lists use the same form.
-        $raw = $spec['type'] === 'array' ? implode(',', $lines) : $lines[0];
+        // A single empty line is an empty list.
         $value = $spec['type'] === 'array'
             ? array_map(
                 static fn (string $item): string|int|float|bool => self::convert(trim($item, " \t"), $spec['items'] ?? 'string', $name),
-                $raw === '' ? [] : explode(',', $raw),
+                $lines === [''] ? [] : explode(',', implode(',', $lines)),
             )
-            : self::convert($raw, $spec['type'], $name);
+            : self::convert($lines[0], $spec['type'], $name);
         return $value;
     }
 

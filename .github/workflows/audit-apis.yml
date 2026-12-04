@@ -13,10 +13,10 @@ on:
         default: '7'
       runtime_ref:
         description: 'Branch of sdk-runtime to run ours on'
-        default: 'claude/busy-franklin-9x9zpa'
+        default: 'main'
       generator_ref:
         description: 'Branch of sdk-generator to generate ours with'
-        default: 'claude/busy-franklin-9x9zpa'
+        default: 'main'
 
 permissions:
   contents: read
@@ -67,6 +67,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Keep the OpenAPI Generator jar between runs (Maven Central answers 429 to runners at times)
+        uses: actions/cache@v4
+        with:
+          path: /tmp/og.jar
+          key: openapi-generator-cli-7.26.0
       - name: The contract and the real answers
         env:
           ANSWERS: ${{ matrix.answers }}
@@ -90,7 +95,7 @@ jobs:
           { echo '### Operations left out of ours (not executable by the generator)'; echo; grep '^Skipped' /tmp/ours.log || echo 'none'; echo; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: OpenAPI Generator 7.26.0 from the same contract
         run: |
-          curl -fLsS --retry 3 -o /tmp/og.jar https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar
+          [[ -s /tmp/og.jar ]] || curl -fLsS --retry 5 --retry-delay 15 --retry-all-errors -o /tmp/og.jar https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/7.26.0/openapi-generator-cli-7.26.0.jar
           java -Xms64m -Xmx1g -jar /tmp/og.jar generate --skip-validate-spec -g php -i /tmp/api/${{ matrix.file }} -o /tmp/oag \
             --additional-properties='invokerPackage=OpenAPI\Client,composerPackageName=bench/audit,library=guzzle,modern=true' \
             --global-property='modelDocs=false,apiDocs=false,modelTests=false,apiTests=false' > /tmp/og.log 2>&1

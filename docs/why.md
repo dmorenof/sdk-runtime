@@ -4,21 +4,23 @@ A generic generator (OpenAPI Generator is the usual choice) gives you every feat
 
 Everything below was measured on a real contract, not a toy: Casafari's published OpenAPI 3.1 (46 operations), against **OpenAPI Generator 7.26** (PHP, Guzzle, `modern` mode) generating from the same file. Each measurement is a clean PHP 8.4 process on a GitHub Actions runner, with the same mocked answer on both sides; speed is the median of 7 runs, and only ratios taken **inside one run** are compared, because a shared runner's absolute times drift. You can repeat it: the `audit-casafari` workflow of this repository (Actions → Audit Casafari) does exactly this.
 
+**Last measured on 2026-12-04** with sdk-runtime 1.16.0 and sdk-generator 1.19.0 (PHP 8.4.28); the runs are linked in [Benchmarks](https://github.com/sdk-generator/sdk-generator/blob/main/benchmark/README.md), which lists every measurement of the project and how to repeat it.
+
 ## What it costs you
 
 | | This runtime + generator | OpenAPI Generator |
 | --- | ---: | ---: |
-| Generated code | **1.10 MB** in 928 small files | 4.74 MB in 218 files |
-| PHP code + dependencies | **4.3 MB** | 6.9 MB |
+| Generated code | **1.16 MB** in 929 small files | 4.74 MB in 218 files |
+| Everything installed (code + production dependencies) | **4.0 MB** | 6.3 MB |
 | PHP memory at the peak of a call that builds nested models | **2.5 MB** | 10 MB |
 | Memory growth over 5,000 such calls | **4 KiB** | 163 KiB |
 | Process peak (RSS) for that call | **60.8 MB** | 68.5 MB |
-| Starting the client | **0.57–0.96×** the time | 1× |
-| Time of a call (a flat model; nested models) | **0.74×** and 1.01× | 1× |
+| Starting the client | **0.54–0.90×** the time | 1× |
+| Time of a call (a flat model; nested models) | **0.74×** and 1.04× | 1× |
 
-About a fifth of the generated code and 37 % less PHP to install, because the engine (transport, authentication, hydration, errors, retries) is written once in this runtime and the SDK only declares its models and operations. A generic generator repeats that engine in every SDK it makes, and writes several variants of every call (OpenAPI Generator's PHP client has a plain, a `WithHttpInfo`, an `Async` and an `AsyncWithHttpInfo` method per operation).
+About a quarter of the generated code and 36 % less PHP to install, because the engine (transport, authentication, hydration, errors, retries) is written once in this runtime and the SDK only declares its models and operations. A generic generator repeats that engine in every SDK it makes, and writes several variants of every call (OpenAPI Generator's PHP client has a plain, a `WithHttpInfo`, an `Async` and an `AsyncWithHttpInfo` method per operation).
 
-Two things the table does not hide: the dependencies alone weigh more here (3.2 MB of PHP against 2.1 MB, because the runtime is a full engine and not just Guzzle), and the call is faster only on the flat model (a quarter less time); on nested models it is level. What you gain is memory, disk and start-up, and above all less to write. This is one run on a shared runner: an earlier run of the same code gave 0.96× and 1.07×, so read the calls as "between a quarter faster and level", not as a precise figure.
+Two things the table does not hide: the dependencies alone weigh more here (2.7 MB of PHP against 1.3 MB, because the runtime is a full engine and not just Guzzle), and the call is faster only on the flat model (a quarter less time); on nested models it is level. What you gain is memory, disk and start-up, and above all less to write. Runs on a shared runner move: earlier runs gave 0.74× / 1.01× and 0.96× / 1.07×, so read the calls as "between a quarter faster and level", not as a precise figure.
 
 ## More APIs, measured the same way
 
@@ -26,21 +28,21 @@ Casafari is one contract. Three public, free ones repeat the measurement (workfl
 
 | | This runtime + generator | OpenAPI Generator |
 | --- | ---: | ---: |
-| **PokeAPI** (OpenAPI 3.1, 102 operations): generated code | **0.88 MB** in 788 files | 5.15 MB in 301 files |
-| PokeAPI: PHP code + dependencies | **4.1 MB** | 7.0 MB |
-| PokeAPI: one Pokémon (350 KB of JSON), time / peak memory | **4.2 ms (0.47×) / 9.8 MB (0.68×)** | 8.8 ms / 14.4 MB |
-| PokeAPI: a list of 20, time / peak memory | **48 µs (0.76×) / 2.4 MB (0.53×)** | 63 µs / 4.6 MB |
-| **Wikimedia** (Swagger 2.0, 35 operations): generated code / PHP code + dependencies | **0.25 MB / 3.5 MB** | 1.8 MB / 3.8 MB |
-| Wikimedia: a short list / a top of 1,000, time | **0.52× / 0.53×** | 1× |
-| **met.no** (Swagger 2.0 without a host, 12 operations): generated code / PHP code + dependencies | **55 KB / 3.3 MB** | 377 KB / **2.5 MB** |
-| met.no: a 39 KB / 61 KB forecast, time / peak memory | **0.34× / 0.48×** and **0.37× / 0.49×** | 1× |
+| **PokeAPI** (OpenAPI 3.1, 102 operations): generated code | **0.91 MB** in 788 files | 5.15 MB in 301 files |
+| PokeAPI: everything installed | **3.6 MB** | 6.7 MB |
+| PokeAPI: one Pokémon (350 KB of JSON), time / peak memory | **5.2 ms (0.50×) / 9.7 MB (0.67×)** | 10.5 ms / 14.4 MB |
+| PokeAPI: a list of 20, time / peak memory | **61 µs (0.80×) / 2.4 MB (0.52×)** | 76 µs / 4.6 MB |
+| **Wikimedia** (Swagger 2.0, 35 operations): generated code / everything installed | **0.26 MB / 3.0 MB** | 1.8 MB / 3.3 MB |
+| Wikimedia: a short list / a top of 1,000, time | **0.54× / 0.52×** | 1× |
+| **met.no** (Swagger 2.0 without a host, 12 operations): generated code / everything installed | **58 KB / 2.8 MB** | 386 KB / **1.9 MB** |
+| met.no: a 39 KB / 61 KB forecast, time / peak memory | **0.33× / 0.47×** and **0.36× / 0.48×** | 1× |
 | Memory growth over thousands of calls | **4 KiB** | 1,575 and 3,130 KiB (PokeAPI list, met.no) |
 
 What this says, and does not:
 
-- **Time and memory per call favour this runtime in all three**, most where the answer is big: building a large nested answer is where a client that goes through setters pays most. Two runs of PokeAPI agree (0.46× and 0.47×).
-- **Size is measured in bytes of PHP, never with `du`.** `du` counts the blocks the file system reserves, which depends on the disk and punishes many small files; what a user installs or downloads is the bytes. The generated code is 6× to 7× smaller everywhere. The runtime and its dependencies are 3.2 MB of PHP against Guzzle's 2.1 MB, **but the runtime is paid once**: for one API, ours is smaller from about 30 operations up (PokeAPI −42 %, Casafari −37 %, Wikimedia −10 %) and larger on a very small one (met.no alone: +32 %); with the three public APIs in one project it is 4.4 MB against 9.1 MB (**−52 %**), and each further API adds only its own code. Compressed (what Composer downloads), the three together are level: 687 KB against 705 KB, because the dependencies dominate.
-- **Starting is slower on the smallest APIs** (Wikimedia 1.24–1.29×) and the first call in a fresh process about 1.25×, with or without OPcache, because more files are loaded (36 against 26 on the first call of the same API).
+- **Time and memory per call favour this runtime in all three**, most where the answer is big: building a large nested answer is where a client that goes through setters pays most. Three runs of PokeAPI agree (0.46×, 0.47× and 0.50×).
+- **Size is measured in bytes of PHP, never with `du`.** `du` counts the blocks the file system reserves, which depends on the disk and punishes many small files; what a user installs or downloads is the bytes. The generated code is 6× to 7× smaller everywhere. The runtime and its dependencies are 2.7 MB of PHP against Guzzle's 1.3 MB, **but the runtime is paid once**: for one API, ours is smaller from about 30 operations up (PokeAPI −46 %, Casafari −36 %, Wikimedia −10 %) and larger on a very small one (met.no alone: +49 %); with the three public APIs in one project it is about 3.9 MB against 8.6 MB (**−55 %**), and each further API adds only its own code.
+- **Starting is slower on the smallest APIs** (Wikimedia 1.16–1.28×) and the first call in a fresh process about 1.25×, with or without OPcache, because more files are loaded (36 against 26 on the first call of the same API).
 
 ## What you write
 
@@ -78,7 +80,7 @@ We would rather you choose well than choose us:
 - **You are on PHP older than 8.4.** This runtime needs 8.4 (property hooks); OpenAPI Generator's client runs on PHP 8.1.
 - **Your contract uses something we refuse.** This generator is a deliberate subset of OpenAPI and rejects, with a message, what it does not support (remote `$ref`, structured XML models and some exotic compositions; see [Supported scope](https://github.com/sdk-generator/sdk-generator/blob/main/docs/SUPPORTED_SCOPE.md)). OpenAPI Generator covers more of the standard.
 - **You need another language.** This is PHP only.
-- **The first call matters more than the next thousand.** A first call in a fresh process takes about 1.25× as long (3.83 ms against 3.07 ms; runtime 1.14.2 and generator 1.16.0 against OpenAPI Generator 7.26, PHP 8.4 on a GitHub runner, median of 41 processes), because more PHP has to be compiled (36 files against 26). With OPcache's file cache both are faster and the ratio stays: 1.23 ms against 0.99 ms (1.24×). The whole process is 1.13× (1.17× with OPcache). With `opcache.preload` of the runtime and Guzzle it drops to about 0.75 ms. Measure it yourself with Actions → Audit speed → `cold`.
+- **The first call matters more than the next thousand.** A first call in a fresh process takes about 1.25× as long (6.08 ms against 4.86 ms on a slow runner; 1.23× on the list-of-models scenario; runtime 1.16.0 and generator 1.19.0 against OpenAPI Generator 7.26, PHP 8.4 on a GitHub runner, median of 41 processes, 2026-12-04), because more PHP has to be compiled (36 files against 26). With OPcache's file cache both are faster and the ratio stays: 2.19 ms against 1.74 ms (1.26×). The whole process is 1.14× (1.19× with OPcache). With `opcache.preload` of the runtime and Guzzle it dropped to about 0.75 ms (measured with runtime 1.14.2). Measure it yourself with Actions → Audit speed → `cold`.
 - **You want answers checked.** An answer is read as the API sent it (decision D25): PHP's own type errors still refuse a value that does not fit, but a rule such as a length or a range is not checked on a response, and a field the API left out is simply not set. If your API is not trustworthy, validate in your own code.
 
 ## Why it is cheaper

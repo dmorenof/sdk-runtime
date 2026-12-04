@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * The credential of an OpenAPI `mutualTLS` scheme: the client presents a TLS certificate instead of sending a header.

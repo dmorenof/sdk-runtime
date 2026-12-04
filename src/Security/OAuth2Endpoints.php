@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * Where an OAuth2 authorization server lives. Only the token URL is always needed; the authorization URL is

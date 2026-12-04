@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
-use Dmorenof\SdkRuntime\ParameterStyles;
+namespace SDKGenerator\Runtime\Tests;
+use SDKGenerator\Runtime\ParameterStyles;
 use PHPUnit\Framework\TestCase;
 final class PathStyleTest extends TestCase {
  /** Examples from https://github.com/uri-templates/uritemplate-test (RFC 6570 sections 3.2.5/3.2.7). */
@@ -35,9 +35,9 @@ final class PathStyleTest extends TestCase {
   try {
    stream_set_timeout($pipes[1],10);$port=trim((string)fgets($pipes[1]));
    self::assertMatchesRegularExpression('/^[0-9]+$/',$port);
-   $client=new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('http://127.0.0.1:'.$port)) extends \Dmorenof\SdkRuntime\ApiClient {
+   $client=new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('http://127.0.0.1:'.$port)) extends \SDKGenerator\Runtime\ApiClient {
     public function target(string $format): string {
-     return $this->executeOperation(['method'=>'GET','path'=>'/items/{id}','responseType'=>'string','pathSerialization'=>['id'=>$format]], new \Dmorenof\SdkRuntime\RequestInput(path: ['id'=>'']));
+     return $this->executeOperation(['method'=>'GET','path'=>'/items/{id}','responseType'=>'string','pathSerialization'=>['id'=>$format]], new \SDKGenerator\Runtime\RequestInput(path: ['id'=>'']));
     }
    };
    self::assertSame('/items/.',$client->target('label'));

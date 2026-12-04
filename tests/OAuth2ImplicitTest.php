@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\AuthorizationRequest;
-use Dmorenof\SdkRuntime\Security\InMemoryTokenStore;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2Exception;
-use Dmorenof\SdkRuntime\Security\OAuth2Implicit;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
-use Dmorenof\SdkRuntime\Security\ReauthorizationRequiredException;
-use Dmorenof\SdkRuntime\Security\SecurityApplier;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\AuthorizationRequest;
+use SDKGenerator\Runtime\Security\InMemoryTokenStore;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2Exception;
+use SDKGenerator\Runtime\Security\OAuth2Implicit;
+use SDKGenerator\Runtime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\ReauthorizationRequiredException;
+use SDKGenerator\Runtime\Security\SecurityApplier;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 use PHPUnit\Framework\TestCase;
 
 final class OAuth2ImplicitTest extends TestCase

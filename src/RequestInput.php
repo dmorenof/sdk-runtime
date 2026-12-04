@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /**
  * The values of one call, already split by where they travel: path, query string, headers and body.

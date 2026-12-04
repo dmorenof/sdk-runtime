@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Streaming\ServerSentEvent;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Tests\Support\Cfg;
-use Dmorenof\SdkRuntime\Tests\Support\ScriptedServer;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Streaming\ServerSentEvent;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Tests\Support\Cfg;
+use SDKGenerator\Runtime\Tests\Support\ScriptedServer;
 use PHPUnit\Framework\TestCase;
 
 /**

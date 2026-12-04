@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\OAuth2AuthorizationCode;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2ClientCredentials;
-use Dmorenof\SdkRuntime\Security\OAuth2Endpoints;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\OAuth2AuthorizationCode;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
+use SDKGenerator\Runtime\Security\OAuth2Endpoints;
+use SDKGenerator\Runtime\Security\OAuth2Options;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

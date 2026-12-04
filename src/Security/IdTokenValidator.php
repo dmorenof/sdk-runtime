@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * Validates the ID token an OpenID Connect provider issues (OpenID Connect Core 1.0 section 3.1.3.7), so you can trust

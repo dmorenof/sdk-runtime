@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Hydrator;
-use Dmorenof\SdkRuntime\OneOf;
-use Dmorenof\SdkRuntime\SchemaValidator;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Hydrator;
+use SDKGenerator\Runtime\OneOf;
+use SDKGenerator\Runtime\SchemaValidator;
 use PHPUnit\Framework\TestCase;
 
 enum DiscriminatorTag: string
@@ -101,7 +101,7 @@ final class DiscriminatorTest extends TestCase
 
     public function testBackedDiscriminatorUsesItsScalarValue(): void
     {
-        self::assertSame(DiscriminatorDog::class, \Dmorenof\SdkRuntime\Discriminator::select(
+        self::assertSame(DiscriminatorDog::class, \SDKGenerator\Runtime\Discriminator::select(
             (object) ['pet_type' => DiscriminatorTag::Dog], 'pet_type', DiscriminatorPet::DISCRIMINATOR_MAPPING, 'pet',
         ));
     }

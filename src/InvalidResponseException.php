@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 
 /**
  * The API answered with a success status but a body that does not match what the operation declares: not JSON,

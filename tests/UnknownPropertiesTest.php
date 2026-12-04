@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\JsonHydrator;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\JsonHydrator;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
 use PHPUnit\Framework\TestCase;
 
 /** An API that adds a field must not break clients generated before it; a model built by hand stays strict. */

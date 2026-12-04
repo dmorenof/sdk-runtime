@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
 use Psr\Http\Message\StreamInterface;
 
@@ -13,7 +13,7 @@ use Psr\Http\Message\StreamInterface;
 final readonly class PreparedRequest
 {
     /**
-     * @param array<string, scalar|list<scalar>|\Dmorenof\SdkRuntime\DTO|\Dmorenof\SdkRuntime\Map|\Dmorenof\SdkRuntime\TypedArray|\stdClass|null> $query
+     * @param array<string, scalar|list<scalar>|\SDKGenerator\Runtime\DTO|\SDKGenerator\Runtime\Map|\SDKGenerator\Runtime\TypedArray|\stdClass|null> $query
      * @param array<string, string> $headers
      */
     public function __construct(

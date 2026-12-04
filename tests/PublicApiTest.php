@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Tests\Support\ApiSnapshot;
+use SDKGenerator\Runtime\Tests\Support\ApiSnapshot;
 use PHPUnit\Framework\TestCase;
 
 final class PublicApiTest extends TestCase

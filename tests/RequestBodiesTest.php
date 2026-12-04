@@ -1,19 +1,19 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Tests\Fixtures\DirectionalUser;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Scores;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Tags;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Tests\Fixtures\DirectionalUser;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\Scores;
+use SDKGenerator\Runtime\Tests\Fixtures\Tags;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 final class RequestBodiesTest extends TestCase {
     private function client(FakeTransport $transport): ApiClient {
-        return new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport)) extends ApiClient {
+        return new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport)) extends ApiClient {
             public function post(mixed $body, array $contract, bool $present = true, ?DTO $params = null): mixed {
                 $spec = ['method' => 'POST', 'path' => '/items/{id}', 'requestMediaType' => 'application/problem+json', 'requestBody' => $contract];
                 return $present ? $this->executeBody($spec, $body, ['id' => 7], $params) : $this->executeArguments($spec, ['id' => 7], $params);

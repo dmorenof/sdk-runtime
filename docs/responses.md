@@ -21,7 +21,7 @@ When the API documents the error body (`404` → `{"message": …}`), `ApiExcept
 ```php
 try {
     $users->getById(99);
-} catch (\Dmorenof\SdkRuntime\ApiException $e) {
+} catch (\SDKGenerator\Runtime\ApiException $e) {
     $e->getCode();            // 404
     $e->payload?->message;    // decoded error model, if documented
     $e->response->body;       // raw body, always

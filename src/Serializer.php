@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /**
  * Turns already validated models, collections, maps and unions back into JSON-ready values.

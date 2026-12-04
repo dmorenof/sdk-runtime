@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /**
  * Declarative value rules (pattern, enum, length, range, item count) taken from the API contract.

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests\Support;
+namespace SDKGenerator\Runtime\Tests\Support;
 
 /**
  * A real HTTP server on 127.0.0.1, in a child process, that answers with a script and records what it received

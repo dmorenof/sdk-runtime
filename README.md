@@ -59,12 +59,13 @@ echo $user->id;
 | Write or change a generator | [Operation metadata](docs/operation-metadata.md) |
 | Look up a class | [API reference](docs/api-reference.md) |
 | Know what may change between versions | [Public API and versioning](docs/PUBLIC_API.md) |
+| Upgrade from 1.x (namespace `Dmorenof\SdkRuntime`) | [Migrating](docs/MIGRATING.md) |
 
 The full index, with a one-minute model of how the pieces fit, is [docs/README.md](docs/README.md). Notes on features as they were introduced in versions 0.4 to 0.31 are kept in [docs/archive](docs/archive/0.x-release-notes.md).
 
 ## Compatibility
 
-From 1.0.0 the package follows Semantic Versioning. What is stable, what is internal and what counts as a breaking change is defined in [docs/PUBLIC_API.md](docs/PUBLIC_API.md).
+From 1.0.0 the package follows Semantic Versioning. Since 2.0.0 the namespace is `SDKGenerator\Runtime` (1.x used `Dmorenof\SdkRuntime`); how to upgrade is in [docs/MIGRATING.md](docs/MIGRATING.md). What is stable, what is internal and what counts as a breaking change is defined in [docs/PUBLIC_API.md](docs/PUBLIC_API.md).
 
 ## Development
 
@@ -75,7 +76,7 @@ composer install
 bash ci/run-tests.sh
 ```
 
-Source code belongs in `src/` under `Dmorenof\SdkRuntime\`; tests belong in `tests/`.
+Source code belongs in `src/` under `SDKGenerator\Runtime\`; tests belong in `tests/`.
 
 ## GitHub Flow
 

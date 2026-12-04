@@ -2,7 +2,7 @@
 
 Every public class, grouped by purpose. Signatures are abbreviated; the authoritative list is [`tests/Fixtures/public-api.txt`](../tests/Fixtures/public-api.txt), which a test keeps in sync with the code. What may change between versions: [Public API and versioning](PUBLIC_API.md).
 
-Namespace: `Dmorenof\SdkRuntime` unless shown.
+Namespace: `SDKGenerator\Runtime` unless shown.
 
 ## Client
 

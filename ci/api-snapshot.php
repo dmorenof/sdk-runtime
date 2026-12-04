@@ -6,4 +6,4 @@ declare(strict_types=1);
 require $argv[1] ?? __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../tests/Support/ApiSnapshot.php';
 
-echo \Dmorenof\SdkRuntime\Tests\Support\ApiSnapshot::render(__DIR__ . '/../src');
+echo \SDKGenerator\Runtime\Tests\Support\ApiSnapshot::render(__DIR__ . '/../src');

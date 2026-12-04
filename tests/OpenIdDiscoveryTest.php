@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\Security\DiscoveryOptions;
-use Dmorenof\SdkRuntime\Security\OAuth2AuthorizationCode;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2ClientCredentials;
-use Dmorenof\SdkRuntime\Security\OAuth2Exception;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
-use Dmorenof\SdkRuntime\Security\OpenIdDiscovery;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\Security\DiscoveryOptions;
+use SDKGenerator\Runtime\Security\OAuth2AuthorizationCode;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
+use SDKGenerator\Runtime\Security\OAuth2Exception;
+use SDKGenerator\Runtime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\OpenIdDiscovery;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;

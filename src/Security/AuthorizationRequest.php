@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * A started authorization-code flow. Redirect the user to `url`, and keep `state`, `codeVerifier` and

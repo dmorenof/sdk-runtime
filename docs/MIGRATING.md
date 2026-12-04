@@ -1,3 +1,24 @@
+# Migrating from 1.x to 2.0.0
+
+2.0.0 only renames the namespace: `Dmorenof\SdkRuntime` is now `SDKGenerator\Runtime`. Class names, their sub-namespaces (`Security`, `Transport`, `Execution`, `Streaming`), signatures and behavior are unchanged, and the package is still `sdk-generator/sdk-runtime`. There is no alias for the old namespace.
+
+1. Require the new major version: `composer require sdk-generator/sdk-runtime:^2.0`.
+2. Update each generated SDK to its release that requires `^2.0.0` (every SDK of the [sdk-generator organization](https://github.com/sdk-generator) has one, published on 2026-12-04), or regenerate your own SDKs with sdk-generator 2.0.0. An SDK generated with sdk-generator 1.x extends `Dmorenof\SdkRuntime\...` and does not load with runtime 2.0.0.
+3. Replace the namespace in your own code:
+
+```bash
+grep -rl 'Dmorenof\\SdkRuntime' src tests | xargs sed -i 's/Dmorenof\\SdkRuntime/SDKGenerator\\Runtime/g'
+```
+
+| 1.x | 2.0.0 |
+| --- | --- |
+| `Dmorenof\SdkRuntime\Configuration` | `SDKGenerator\Runtime\Configuration` |
+| `Dmorenof\SdkRuntime\ApiException` | `SDKGenerator\Runtime\ApiException` |
+| `Dmorenof\SdkRuntime\Security\SecurityCredentials` | `SDKGenerator\Runtime\Security\SecurityCredentials` |
+| `Dmorenof\SdkRuntime\Transport\RetryPolicy` | `SDKGenerator\Runtime\Transport\RetryPolicy` |
+
+A string that names a class (`'Dmorenof\\SdkRuntime\\DTO'` in a configuration file, a `class_exists()` call) needs the same change.
+
 # Migrating from 1.0.0 to 1.1.0
 
 This release changes how a client is created and configured and how OAuth2 providers are built. The HTTP behavior, models, validation and error types are unchanged. Regenerate generated SDKs with the matching sdk-generator.

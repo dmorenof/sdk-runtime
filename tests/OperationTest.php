@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Operation;
+use SDKGenerator\Runtime\Operation;
 use PHPUnit\Framework\TestCase;
 
 final class OperationTest extends TestCase

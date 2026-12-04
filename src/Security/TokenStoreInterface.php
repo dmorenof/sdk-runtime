@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /** Where OAuth2 tokens are kept between requests. Implement it to share tokens across processes. */
 interface TokenStoreInterface

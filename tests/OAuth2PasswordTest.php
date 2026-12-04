@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\InMemoryTokenStore;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2Endpoints;
-use Dmorenof\SdkRuntime\Security\OAuth2Exception;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
-use Dmorenof\SdkRuntime\Security\OAuth2Password;
-use Dmorenof\SdkRuntime\Security\ResourceOwner;
-use Dmorenof\SdkRuntime\Security\SecurityApplier;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\InMemoryTokenStore;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2Endpoints;
+use SDKGenerator\Runtime\Security\OAuth2Exception;
+use SDKGenerator\Runtime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\OAuth2Password;
+use SDKGenerator\Runtime\Security\ResourceOwner;
+use SDKGenerator\Runtime\Security\SecurityApplier;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;

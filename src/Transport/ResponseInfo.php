@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Transport;
+namespace SDKGenerator\Runtime\Transport;
 
 /** Status and headers of the most recent response received by a client. */
 final readonly class ResponseInfo

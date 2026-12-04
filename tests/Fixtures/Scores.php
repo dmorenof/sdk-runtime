@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests\Fixtures;
+namespace SDKGenerator\Runtime\Tests\Fixtures;
 
-use Dmorenof\SdkRuntime\Map;
+use SDKGenerator\Runtime\Map;
 
 final class Scores extends Map
 {

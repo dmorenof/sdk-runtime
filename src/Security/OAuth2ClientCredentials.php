@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * OAuth2 client credentials grant (RFC 6749 section 4.4) with token caching and refresh-token renewal.

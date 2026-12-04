@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\ServerUrl;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\ServerUrl;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -52,7 +52,7 @@ final class DynamicServersTest extends TestCase
     private function client(string $base = 'https://root.test/v1', array $overrides = [], int|string|null $server = null, array $variables = []): array
     {
         $transport = new FakeTransport(new HttpResponse(200, ''));
-        return [ServersProbe::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make($base, transport: $transport, serverOverrides: $overrides, server: $server, serverVariables: $variables)), $transport];
+        return [ServersProbe::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make($base, transport: $transport, serverOverrides: $overrides, server: $server, serverVariables: $variables)), $transport];
     }
 
     /** @return iterable<string, array{string, string}> */
@@ -266,7 +266,7 @@ final class DynamicServersTest extends TestCase
     public function testConnectedClientUsesTheHelperResult(): void
     {
         $transport = new FakeTransport(new HttpResponse(200, ''));
-        $client = ServersProbe::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make(ServersProbe::serverUrl('production', ['region' => 'us']), transport: $transport));
+        $client = ServersProbe::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make(ServersProbe::serverUrl('production', ['region' => 'us']), transport: $transport));
 
         $client->root();
 

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Streaming;
+namespace SDKGenerator\Runtime\Streaming;
 
-use Dmorenof\SdkRuntime\JsonHydrator;
+use SDKGenerator\Runtime\JsonHydrator;
 use Psr\Http\Message\StreamInterface;
 
 /**

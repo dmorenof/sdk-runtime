@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Constraints;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Role;
+use SDKGenerator\Runtime\Constraints;
+use SDKGenerator\Runtime\Tests\Fixtures\Role;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

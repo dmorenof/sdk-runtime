@@ -7,11 +7,11 @@ if (!is_resource($process)) { throw new RuntimeException('Cannot start server.')
 try {
     stream_set_timeout($pipes[1], 15); $port = trim((string) fgets($pipes[1]));
     if (!ctype_digit($port)) { throw new RuntimeException('Missing port.'); }
-    $client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('http://127.0.0.1:' . $port)) extends \Dmorenof\SdkRuntime\ApiClient {
+    $client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('http://127.0.0.1:' . $port)) extends \SDKGenerator\Runtime\ApiClient {
         public function send(string $method): void {
             $this->executeOperation(['method' => $method, 'path' => '/items/{spaces}/{tabs}/{pipes}', 'success' => [204],
                 'pathSerialization' => ['spaces' => 'ssv', 'tabs' => 'tsv', 'pipes' => 'pipes'],
-                'headerSerialization' => ['X-Spaces' => 'ssv', 'X-Tabs' => 'tsv', 'X-Pipes' => 'pipes']], new \Dmorenof\SdkRuntime\RequestInput(path: array_fill_keys(['spaces', 'tabs', 'pipes'], ['a/b', '%2F', 'ñ']), query: ['body' => 'query body'], headers: array_fill_keys(['X-Spaces', 'X-Tabs', 'X-Pipes'], ['alpha', 'beta']), body: $method === 'POST' ? new class((object) ['name' => 'Ada']) extends \Dmorenof\SdkRuntime\DTO { public string $name; } : null));
+                'headerSerialization' => ['X-Spaces' => 'ssv', 'X-Tabs' => 'tsv', 'X-Pipes' => 'pipes']], new \SDKGenerator\Runtime\RequestInput(path: array_fill_keys(['spaces', 'tabs', 'pipes'], ['a/b', '%2F', 'ñ']), query: ['body' => 'query body'], headers: array_fill_keys(['X-Spaces', 'X-Tabs', 'X-Pipes'], ['alpha', 'beta']), body: $method === 'POST' ? new class((object) ['name' => 'Ada']) extends \SDKGenerator\Runtime\DTO { public string $name; } : null));
         }
     };
     $client->send('GET'); $client->send('POST');

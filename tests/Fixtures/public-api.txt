@@ -1,4 +1,4 @@
-class Dmorenof\SdkRuntime\AnyOf implements JsonSerializable
+class SDKGenerator\Runtime\AnyOf implements JsonSerializable
     const protected BRANCH_SCHEMAS
     const protected DISCRIMINATOR_MAPPING
     const protected DISCRIMINATOR_PROPERTY
@@ -11,36 +11,36 @@ class Dmorenof\SdkRuntime\AnyOf implements JsonSerializable
     method public matchedVariants(): array
     method public static fromValue(mixed $value): static
 
-abstract class Dmorenof\SdkRuntime\ApiClient
+abstract class SDKGenerator\Runtime\ApiClient
     const protected SECURITY_SCHEMES
     const protected SERVERS
-    method protected executeArguments(Dmorenof\SdkRuntime\Operation|array $operation, Dmorenof\SdkRuntime\DTO|array $path = array ( ), ?Dmorenof\SdkRuntime\DTO $parameters = NULL, ?Dmorenof\SdkRuntime\DTO $body = NULL): mixed
-    method protected executeBody(Dmorenof\SdkRuntime\Operation|array $operation, mixed $body, Dmorenof\SdkRuntime\DTO|array $path = array ( ), ?Dmorenof\SdkRuntime\DTO $parameters = NULL): mixed
-    method protected executeOperation(Dmorenof\SdkRuntime\Operation|array $operation, Dmorenof\SdkRuntime\RequestInput $input = \Dmorenof\SdkRuntime\RequestInput::__set_state(array( 'bodyPresent' => false, 'path' => array ( ), 'query' => array ( ), 'headers' => array ( ), 'body' => NULL, ))): mixed
-    method protected static operation(array $spec): Dmorenof\SdkRuntime\Operation
-    method public final __construct(Dmorenof\SdkRuntime\Configuration $configuration)
-    method public lastResponse(): ?Dmorenof\SdkRuntime\Transport\ResponseInfo
+    method protected executeArguments(SDKGenerator\Runtime\Operation|array $operation, SDKGenerator\Runtime\DTO|array $path = array ( ), ?SDKGenerator\Runtime\DTO $parameters = NULL, ?SDKGenerator\Runtime\DTO $body = NULL): mixed
+    method protected executeBody(SDKGenerator\Runtime\Operation|array $operation, mixed $body, SDKGenerator\Runtime\DTO|array $path = array ( ), ?SDKGenerator\Runtime\DTO $parameters = NULL): mixed
+    method protected executeOperation(SDKGenerator\Runtime\Operation|array $operation, SDKGenerator\Runtime\RequestInput $input = \SDKGenerator\Runtime\RequestInput::__set_state(array( 'bodyPresent' => false, 'path' => array ( ), 'query' => array ( ), 'headers' => array ( ), 'body' => NULL, ))): mixed
+    method protected static operation(array $spec): SDKGenerator\Runtime\Operation
+    method public final __construct(SDKGenerator\Runtime\Configuration $configuration)
+    method public lastResponse(): ?SDKGenerator\Runtime\Transport\ResponseInfo
     method public resource(string $type): self
-    method public static connect(Dmorenof\SdkRuntime\Configuration|string $configuration): static
-    method public static openIdDiscovery(string $scheme, Dmorenof\SdkRuntime\Security\DiscoveryOptions $options = \Dmorenof\SdkRuntime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, ))): Dmorenof\SdkRuntime\Security\OpenIdDiscovery
+    method public static connect(SDKGenerator\Runtime\Configuration|string $configuration): static
+    method public static openIdDiscovery(string $scheme, SDKGenerator\Runtime\Security\DiscoveryOptions $options = \SDKGenerator\Runtime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, ))): SDKGenerator\Runtime\Security\OpenIdDiscovery
     method public static serverUrl(string|int $server = 0, array $variables = array ( )): string
-    property protected Dmorenof\SdkRuntime\Security\SecurityCredentials $securityCredentials
-    property protected Dmorenof\SdkRuntime\Transport\TransportInterface $transport
+    property protected SDKGenerator\Runtime\Security\SecurityCredentials $securityCredentials
+    property protected SDKGenerator\Runtime\Transport\TransportInterface $transport
 
-class Dmorenof\SdkRuntime\ApiException extends RuntimeException
-    method public __construct(Dmorenof\SdkRuntime\Transport\HttpResponse $response, string $operation, mixed $payload = NULL, ?Throwable $previous = NULL)
+class SDKGenerator\Runtime\ApiException extends RuntimeException
+    method public __construct(SDKGenerator\Runtime\Transport\HttpResponse $response, string $operation, mixed $payload = NULL, ?Throwable $previous = NULL)
     method public isInsufficientScope(): bool
     method public missingScopes(): array
-    property public readonly ?Dmorenof\SdkRuntime\DTO $error
-    property public readonly Dmorenof\SdkRuntime\Transport\HttpResponse $response
+    property public readonly ?SDKGenerator\Runtime\DTO $error
+    property public readonly SDKGenerator\Runtime\Transport\HttpResponse $response
     property public readonly mixed $payload
 
-class Dmorenof\SdkRuntime\Configuration
-    property public ?Dmorenof\SdkRuntime\Security\SecurityCredentials $securityCredentials
-    property public ?Dmorenof\SdkRuntime\Transport\RedirectPolicy $redirectPolicy
-    property public ?Dmorenof\SdkRuntime\Transport\RetryPolicy $retryPolicy
-    property public ?Dmorenof\SdkRuntime\Transport\TransportInterface $transport
+class SDKGenerator\Runtime\Configuration
     property public ?Psr\Http\Client\ClientInterface $httpClient
+    property public ?SDKGenerator\Runtime\Security\SecurityCredentials $securityCredentials
+    property public ?SDKGenerator\Runtime\Transport\RedirectPolicy $redirectPolicy
+    property public ?SDKGenerator\Runtime\Transport\RetryPolicy $retryPolicy
+    property public ?SDKGenerator\Runtime\Transport\TransportInterface $transport
     property public array $headers
     property public array $middleware
     property public array $serverOverrides
@@ -51,7 +51,7 @@ class Dmorenof\SdkRuntime\Configuration
     property public string $baseUrl
     property public string|int|null $server
 
-class Dmorenof\SdkRuntime\DTO implements JsonSerializable, Stringable
+class SDKGenerator\Runtime\DTO implements JsonSerializable, Stringable
     const protected ADDITIONAL_PROPERTIES_VALIDATION
     const protected MODEL_VALIDATION
     const protected OPERATION_FIELDS
@@ -74,11 +74,11 @@ class Dmorenof\SdkRuntime\DTO implements JsonSerializable, Stringable
     method public validateForRequest(): void
     method public validateForResponse(): void
 
-final class Dmorenof\SdkRuntime\InvalidResponseException extends UnexpectedValueException
-    method public __construct(Dmorenof\SdkRuntime\Transport\HttpResponse $response, string $operation, Throwable $cause)
-    property public readonly Dmorenof\SdkRuntime\Transport\HttpResponse $response
+final class SDKGenerator\Runtime\InvalidResponseException extends UnexpectedValueException
+    method public __construct(SDKGenerator\Runtime\Transport\HttpResponse $response, string $operation, Throwable $cause)
+    property public readonly SDKGenerator\Runtime\Transport\HttpResponse $response
 
-class Dmorenof\SdkRuntime\Map implements ArrayAccess, Countable, IteratorAggregate, JsonSerializable, Traversable
+class SDKGenerator\Runtime\Map implements ArrayAccess, Countable, IteratorAggregate, JsonSerializable, Traversable
     const protected MAP_VALIDATION
     const protected VALUE_NULLABLE
     const protected VALUE_TYPE
@@ -96,10 +96,10 @@ class Dmorenof\SdkRuntime\Map implements ArrayAccess, Countable, IteratorAggrega
     method public validateForRequest(): void
     method public validateForResponse(): void
 
-class Dmorenof\SdkRuntime\OneOf extends Dmorenof\SdkRuntime\AnyOf
+class SDKGenerator\Runtime\OneOf extends SDKGenerator\Runtime\AnyOf
     method protected static assertMatchCount(int $count): void
 
-final readonly class Dmorenof\SdkRuntime\Operation
+final readonly class SDKGenerator\Runtime\Operation
     const public DEFAULTS
     const public STREAMING_ENCODINGS
     method public errorResponseFor(int $status, ?string $contentType = NULL): ?array
@@ -138,11 +138,11 @@ final readonly class Dmorenof\SdkRuntime\Operation
     property public readonly string $responseEncoding
     property public readonly string $responseMediaType
 
-class Dmorenof\SdkRuntime\Request extends Dmorenof\SdkRuntime\DTO
+class SDKGenerator\Runtime\Request extends SDKGenerator\Runtime\DTO
     method public jsonSerialize(): object
     method public validate(): void
 
-final readonly class Dmorenof\SdkRuntime\RequestInput
+final readonly class SDKGenerator\Runtime\RequestInput
     method public __construct(array $path = array ( ), array $query = array ( ), array $headers = array ( ), mixed $body = NULL, ?bool $bodyPresent = NULL)
     property public readonly array $headers
     property public readonly array $path
@@ -150,11 +150,11 @@ final readonly class Dmorenof\SdkRuntime\RequestInput
     property public readonly bool $bodyPresent
     property public readonly mixed $body
 
-class Dmorenof\SdkRuntime\Response extends Dmorenof\SdkRuntime\DTO
+class SDKGenerator\Runtime\Response extends SDKGenerator\Runtime\DTO
     method public jsonSerialize(): object
     method public validate(): void
 
-final readonly class Dmorenof\SdkRuntime\Security\AuthorizationRequest
+final readonly class SDKGenerator\Runtime\Security\AuthorizationRequest
     method public __construct(string $url, string $state, string $codeVerifier, int $expiresAt)
     method public __debugInfo(): array
     method public static fromArray(array $data): self
@@ -164,25 +164,25 @@ final readonly class Dmorenof\SdkRuntime\Security\AuthorizationRequest
     property public readonly string $state
     property public readonly string $url
 
-final readonly class Dmorenof\SdkRuntime\Security\BasicAuthCredentials
+final readonly class SDKGenerator\Runtime\Security\BasicAuthCredentials
     method public __construct(string $username, string $password)
     method public __debugInfo(): array
     method public password(): string
     method public username(): string
 
-final readonly class Dmorenof\SdkRuntime\Security\ClientCertificate
+final readonly class SDKGenerator\Runtime\Security\ClientCertificate
     method public __debugInfo(): array
     method public isConfiguredOnTheClient(): bool
     method public static configuredOnTheClient(): self
     method public static fromFiles(string $certificate, ?string $privateKey = NULL, ?string $password = NULL): self
 
-final readonly class Dmorenof\SdkRuntime\Security\DiscoveryOptions
+final readonly class SDKGenerator\Runtime\Security\DiscoveryOptions
     method public __construct(?Psr\Http\Client\ClientInterface $http = NULL, int $ttl = 3600, ?Closure $clock = NULL)
     property public readonly ?Closure $clock
     property public readonly ?Psr\Http\Client\ClientInterface $http
     property public readonly int $ttl
 
-final readonly class Dmorenof\SdkRuntime\Security\IdToken
+final readonly class SDKGenerator\Runtime\Security\IdToken
     method public __construct(array $claims)
     method public __debugInfo(): array
     method public audience(): array
@@ -192,9 +192,9 @@ final readonly class Dmorenof\SdkRuntime\Security\IdToken
     method public subject(): string
     property public readonly array $claims
 
-final class Dmorenof\SdkRuntime\Security\IdTokenException extends Dmorenof\SdkRuntime\Security\OAuth2Exception
+final class SDKGenerator\Runtime\Security\IdTokenException extends SDKGenerator\Runtime\Security\OAuth2Exception
 
-final readonly class Dmorenof\SdkRuntime\Security\IdTokenOptions
+final readonly class SDKGenerator\Runtime\Security\IdTokenOptions
     const public SUPPORTED_ALGORITHMS
     method public __construct(?Psr\Http\Client\ClientInterface $http = NULL, array $algorithms = self::SUPPORTED_ALGORITHMS, int $leeway = 60, int $keysTtl = 3600, ?Closure $clock = NULL)
     property public readonly ?Closure $clock
@@ -203,34 +203,34 @@ final readonly class Dmorenof\SdkRuntime\Security\IdTokenOptions
     property public readonly int $keysTtl
     property public readonly int $leeway
 
-final class Dmorenof\SdkRuntime\Security\IdTokenValidator
-    method public __construct(Dmorenof\SdkRuntime\Security\OpenIdConfiguration $configuration, string $clientId, Dmorenof\SdkRuntime\Security\IdTokenOptions $options = \Dmorenof\SdkRuntime\Security\IdTokenOptions::__set_state(array( 'http' => NULL, 'algorithms' => array ( 0 => 'RS256', 1 => 'RS384', 2 => 'RS512', 3 => 'ES256', 4 => 'ES384', 5 => 'ES512', ), 'leeway' => 60, 'keysTtl' => 3600, 'clock' => NULL, )))
+final class SDKGenerator\Runtime\Security\IdTokenValidator
+    method public __construct(SDKGenerator\Runtime\Security\OpenIdConfiguration $configuration, string $clientId, SDKGenerator\Runtime\Security\IdTokenOptions $options = \SDKGenerator\Runtime\Security\IdTokenOptions::__set_state(array( 'http' => NULL, 'algorithms' => array ( 0 => 'RS256', 1 => 'RS384', 2 => 'RS512', 3 => 'ES256', 4 => 'ES384', 5 => 'ES512', ), 'leeway' => 60, 'keysTtl' => 3600, 'clock' => NULL, )))
     method public __debugInfo(): array
-    method public validate(string $idToken, ?string $nonce = NULL, ?string $accessToken = NULL): Dmorenof\SdkRuntime\Security\IdToken
+    method public validate(string $idToken, ?string $nonce = NULL, ?string $accessToken = NULL): SDKGenerator\Runtime\Security\IdToken
 
-final class Dmorenof\SdkRuntime\Security\InMemoryTokenStore implements Dmorenof\SdkRuntime\Security\TokenStoreInterface
+final class SDKGenerator\Runtime\Security\InMemoryTokenStore implements SDKGenerator\Runtime\Security\TokenStoreInterface
     method public delete(string $key): void
-    method public get(string $key): ?Dmorenof\SdkRuntime\Security\OAuth2Token
-    method public set(string $key, Dmorenof\SdkRuntime\Security\OAuth2Token $token): void
+    method public get(string $key): ?SDKGenerator\Runtime\Security\OAuth2Token
+    method public set(string $key, SDKGenerator\Runtime\Security\OAuth2Token $token): void
 
-final class Dmorenof\SdkRuntime\Security\InsufficientScopeException extends Dmorenof\SdkRuntime\Security\OAuth2Exception
+final class SDKGenerator\Runtime\Security\InsufficientScopeException extends SDKGenerator\Runtime\Security\OAuth2Exception
     method public __construct(string $scheme, array $missing, array $granted)
     property public readonly array $granted
     property public readonly array $missing
     property public readonly string $scheme
 
-final class Dmorenof\SdkRuntime\Security\OAuth2AuthorizationCode implements Dmorenof\SdkRuntime\Security\ScopeAwareTokenProvider, Dmorenof\SdkRuntime\Security\TokenProviderInterface
-    method public __construct(Dmorenof\SdkRuntime\Security\OAuth2Endpoints $endpoints, Dmorenof\SdkRuntime\Security\OAuth2Client $client, Dmorenof\SdkRuntime\Security\OAuth2Options $options = \Dmorenof\SdkRuntime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
+final class SDKGenerator\Runtime\Security\OAuth2AuthorizationCode implements SDKGenerator\Runtime\Security\ScopeAwareTokenProvider, SDKGenerator\Runtime\Security\TokenProviderInterface
+    method public __construct(SDKGenerator\Runtime\Security\OAuth2Endpoints $endpoints, SDKGenerator\Runtime\Security\OAuth2Client $client, SDKGenerator\Runtime\Security\OAuth2Options $options = \SDKGenerator\Runtime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
     method public __debugInfo(): array
-    method public complete(Dmorenof\SdkRuntime\Security\AuthorizationRequest $request, array $callback): Dmorenof\SdkRuntime\Security\OAuth2Token
+    method public complete(SDKGenerator\Runtime\Security\AuthorizationRequest $request, array $callback): SDKGenerator\Runtime\Security\OAuth2Token
     method public final accessToken(): string
     method public final forget(): void
     method public final grantedScopes(): ?array
     method public final invalidate(): void
     method public isAuthorized(): bool
-    method public start(array $extra = array ( )): Dmorenof\SdkRuntime\Security\AuthorizationRequest
+    method public start(array $extra = array ( )): SDKGenerator\Runtime\Security\AuthorizationRequest
 
-final readonly class Dmorenof\SdkRuntime\Security\OAuth2Client
+final readonly class SDKGenerator\Runtime\Security\OAuth2Client
     method public __construct(string $id, ?string $secret = NULL, ?string $redirectUri = NULL, bool $secretInBody = false)
     method public __debugInfo(): array
     property public readonly ?string $redirectUri
@@ -238,53 +238,53 @@ final readonly class Dmorenof\SdkRuntime\Security\OAuth2Client
     property public readonly bool $secretInBody
     property public readonly string $id
 
-final class Dmorenof\SdkRuntime\Security\OAuth2ClientCredentials implements Dmorenof\SdkRuntime\Security\ScopeAwareTokenProvider, Dmorenof\SdkRuntime\Security\TokenProviderInterface
-    method public __construct(Dmorenof\SdkRuntime\Security\OAuth2Endpoints $endpoints, Dmorenof\SdkRuntime\Security\OAuth2Client $client, Dmorenof\SdkRuntime\Security\OAuth2Options $options = \Dmorenof\SdkRuntime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
+final class SDKGenerator\Runtime\Security\OAuth2ClientCredentials implements SDKGenerator\Runtime\Security\ScopeAwareTokenProvider, SDKGenerator\Runtime\Security\TokenProviderInterface
+    method public __construct(SDKGenerator\Runtime\Security\OAuth2Endpoints $endpoints, SDKGenerator\Runtime\Security\OAuth2Client $client, SDKGenerator\Runtime\Security\OAuth2Options $options = \SDKGenerator\Runtime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
     method public __debugInfo(): array
     method public final accessToken(): string
     method public final forget(): void
     method public final grantedScopes(): ?array
     method public final invalidate(): void
 
-final readonly class Dmorenof\SdkRuntime\Security\OAuth2Endpoints
+final readonly class SDKGenerator\Runtime\Security\OAuth2Endpoints
     method public __construct(string $tokenUrl, ?string $authorizationUrl = NULL, ?string $issuer = NULL)
     property public readonly ?string $authorizationUrl
     property public readonly ?string $issuer
     property public readonly string $tokenUrl
 
-class Dmorenof\SdkRuntime\Security\OAuth2Exception extends RuntimeException
+class SDKGenerator\Runtime\Security\OAuth2Exception extends RuntimeException
     method public __construct(string $message, int $status = 0, ?Throwable $previous = NULL)
     method public isRejection(): bool
 
-final class Dmorenof\SdkRuntime\Security\OAuth2Implicit implements Dmorenof\SdkRuntime\Security\ScopeAwareTokenProvider, Dmorenof\SdkRuntime\Security\TokenProviderInterface
-    method public __construct(string $authorizationUrl, Dmorenof\SdkRuntime\Security\OAuth2Client $client, Dmorenof\SdkRuntime\Security\OAuth2Options $options = \Dmorenof\SdkRuntime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
+final class SDKGenerator\Runtime\Security\OAuth2Implicit implements SDKGenerator\Runtime\Security\ScopeAwareTokenProvider, SDKGenerator\Runtime\Security\TokenProviderInterface
+    method public __construct(string $authorizationUrl, SDKGenerator\Runtime\Security\OAuth2Client $client, SDKGenerator\Runtime\Security\OAuth2Options $options = \SDKGenerator\Runtime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
     method public __debugInfo(): array
     method public accessToken(): string
-    method public complete(Dmorenof\SdkRuntime\Security\AuthorizationRequest $request, string $redirectedUrl): Dmorenof\SdkRuntime\Security\OAuth2Token
+    method public complete(SDKGenerator\Runtime\Security\AuthorizationRequest $request, string $redirectedUrl): SDKGenerator\Runtime\Security\OAuth2Token
     method public grantedScopes(): ?array
     method public invalidate(): void
     method public isAuthorized(): bool
-    method public start(array $extra = array ( )): Dmorenof\SdkRuntime\Security\AuthorizationRequest
+    method public start(array $extra = array ( )): SDKGenerator\Runtime\Security\AuthorizationRequest
 
-final readonly class Dmorenof\SdkRuntime\Security\OAuth2Options
-    method public __construct(array $scopes = array ( ), ?Psr\Http\Client\ClientInterface $http = NULL, ?Dmorenof\SdkRuntime\Security\TokenStoreInterface $store = NULL, string $subject = '', int $leeway = 30, ?Closure $clock = NULL)
+final readonly class SDKGenerator\Runtime\Security\OAuth2Options
+    method public __construct(array $scopes = array ( ), ?Psr\Http\Client\ClientInterface $http = NULL, ?SDKGenerator\Runtime\Security\TokenStoreInterface $store = NULL, string $subject = '', int $leeway = 30, ?Closure $clock = NULL)
     method public withSubject(string $subject): self
     property public readonly ?Closure $clock
-    property public readonly ?Dmorenof\SdkRuntime\Security\TokenStoreInterface $store
     property public readonly ?Psr\Http\Client\ClientInterface $http
+    property public readonly ?SDKGenerator\Runtime\Security\TokenStoreInterface $store
     property public readonly array $scopes
     property public readonly int $leeway
     property public readonly string $subject
 
-final class Dmorenof\SdkRuntime\Security\OAuth2Password implements Dmorenof\SdkRuntime\Security\ScopeAwareTokenProvider, Dmorenof\SdkRuntime\Security\TokenProviderInterface
-    method public __construct(Dmorenof\SdkRuntime\Security\OAuth2Endpoints $endpoints, Dmorenof\SdkRuntime\Security\OAuth2Client $client, Dmorenof\SdkRuntime\Security\ResourceOwner $owner, Dmorenof\SdkRuntime\Security\OAuth2Options $options = \Dmorenof\SdkRuntime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
+final class SDKGenerator\Runtime\Security\OAuth2Password implements SDKGenerator\Runtime\Security\ScopeAwareTokenProvider, SDKGenerator\Runtime\Security\TokenProviderInterface
+    method public __construct(SDKGenerator\Runtime\Security\OAuth2Endpoints $endpoints, SDKGenerator\Runtime\Security\OAuth2Client $client, SDKGenerator\Runtime\Security\ResourceOwner $owner, SDKGenerator\Runtime\Security\OAuth2Options $options = \SDKGenerator\Runtime\Security\OAuth2Options::__set_state(array( 'scopes' => array ( ), 'http' => NULL, 'store' => NULL, 'subject' => '', 'leeway' => 30, 'clock' => NULL, )))
     method public __debugInfo(): array
     method public final accessToken(): string
     method public final forget(): void
     method public final grantedScopes(): ?array
     method public final invalidate(): void
 
-final readonly class Dmorenof\SdkRuntime\Security\OAuth2Token
+final readonly class SDKGenerator\Runtime\Security\OAuth2Token
     method public __construct(string $accessToken, ?int $expiresAt = NULL, ?string $refreshToken = NULL, ?array $scopes = NULL, ?string $idToken = NULL)
     method public __debugInfo(): array
     method public isValid(int $now, int $leeway = 0): bool
@@ -294,9 +294,9 @@ final readonly class Dmorenof\SdkRuntime\Security\OAuth2Token
     property public readonly ?string $refreshToken
     property public readonly string $accessToken
 
-final readonly class Dmorenof\SdkRuntime\Security\OpenIdConfiguration
+final readonly class SDKGenerator\Runtime\Security\OpenIdConfiguration
     method public __construct(string $issuer, ?string $authorizationEndpoint, ?string $tokenEndpoint, array $codeChallengeMethods = array ( ), array $scopes = array ( ), ?string $jwksUri = NULL, array $idTokenSigningAlgorithms = array ( ))
-    method public endpoints(): Dmorenof\SdkRuntime\Security\OAuth2Endpoints
+    method public endpoints(): SDKGenerator\Runtime\Security\OAuth2Endpoints
     method public supportsPkce(): bool
     property public readonly ?string $authorizationEndpoint
     property public readonly ?string $jwksUri
@@ -306,40 +306,40 @@ final readonly class Dmorenof\SdkRuntime\Security\OpenIdConfiguration
     property public readonly array $scopes
     property public readonly string $issuer
 
-final class Dmorenof\SdkRuntime\Security\OpenIdDiscovery
-    method public __construct(string $configurationUrl, ?string $issuer = NULL, Dmorenof\SdkRuntime\Security\DiscoveryOptions $options = \Dmorenof\SdkRuntime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, )))
+final class SDKGenerator\Runtime\Security\OpenIdDiscovery
+    method public __construct(string $configurationUrl, ?string $issuer = NULL, SDKGenerator\Runtime\Security\DiscoveryOptions $options = \SDKGenerator\Runtime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, )))
     method public __debugInfo(): array
-    method public configuration(): Dmorenof\SdkRuntime\Security\OpenIdConfiguration
+    method public configuration(): SDKGenerator\Runtime\Security\OpenIdConfiguration
     method public forget(): void
-    method public static forIssuer(string $issuer, Dmorenof\SdkRuntime\Security\DiscoveryOptions $options = \Dmorenof\SdkRuntime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, ))): self
-    method public static forUrl(string $configurationUrl, Dmorenof\SdkRuntime\Security\DiscoveryOptions $options = \Dmorenof\SdkRuntime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, ))): self
+    method public static forIssuer(string $issuer, SDKGenerator\Runtime\Security\DiscoveryOptions $options = \SDKGenerator\Runtime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, ))): self
+    method public static forUrl(string $configurationUrl, SDKGenerator\Runtime\Security\DiscoveryOptions $options = \SDKGenerator\Runtime\Security\DiscoveryOptions::__set_state(array( 'http' => NULL, 'ttl' => 3600, 'clock' => NULL, ))): self
 
-final class Dmorenof\SdkRuntime\Security\ReauthorizationRequiredException extends Dmorenof\SdkRuntime\Security\OAuth2Exception
+final class SDKGenerator\Runtime\Security\ReauthorizationRequiredException extends SDKGenerator\Runtime\Security\OAuth2Exception
 
-final readonly class Dmorenof\SdkRuntime\Security\ResourceOwner
+final readonly class SDKGenerator\Runtime\Security\ResourceOwner
     method public __construct(string $username, string $password)
     method public __debugInfo(): array
     property public readonly string $password
     property public readonly string $username
 
-interface Dmorenof\SdkRuntime\Security\ScopeAwareTokenProvider
+interface SDKGenerator\Runtime\Security\ScopeAwareTokenProvider
     method public grantedScopes(): ?array
 
-final readonly class Dmorenof\SdkRuntime\Security\SecurityCredentials
+final readonly class SDKGenerator\Runtime\Security\SecurityCredentials
     method public __construct(array $credentials = array ( ))
     method public __debugInfo(): array
-    method public forScheme(string $name): Dmorenof\SdkRuntime\Security\BasicAuthCredentials|Dmorenof\SdkRuntime\Security\TokenProviderInterface|Dmorenof\SdkRuntime\Security\ClientCertificate|string|null
+    method public forScheme(string $name): SDKGenerator\Runtime\Security\BasicAuthCredentials|SDKGenerator\Runtime\Security\TokenProviderInterface|SDKGenerator\Runtime\Security\ClientCertificate|string|null
 
-interface Dmorenof\SdkRuntime\Security\TokenProviderInterface
+interface SDKGenerator\Runtime\Security\TokenProviderInterface
     method public accessToken(): string
     method public invalidate(): void
 
-interface Dmorenof\SdkRuntime\Security\TokenStoreInterface
+interface SDKGenerator\Runtime\Security\TokenStoreInterface
     method public delete(string $key): void
-    method public get(string $key): ?Dmorenof\SdkRuntime\Security\OAuth2Token
-    method public set(string $key, Dmorenof\SdkRuntime\Security\OAuth2Token $token): void
+    method public get(string $key): ?SDKGenerator\Runtime\Security\OAuth2Token
+    method public set(string $key, SDKGenerator\Runtime\Security\OAuth2Token $token): void
 
-final readonly class Dmorenof\SdkRuntime\Streaming\ServerSentEvent
+final readonly class SDKGenerator\Runtime\Streaming\ServerSentEvent
     method public __construct(string $event, string $data, ?string $id = NULL, ?int $retry = NULL, mixed $item = NULL)
     property public readonly ?int $retry
     property public readonly ?string $id
@@ -347,11 +347,11 @@ final readonly class Dmorenof\SdkRuntime\Streaming\ServerSentEvent
     property public readonly string $data
     property public readonly string $event
 
-interface Dmorenof\SdkRuntime\Transport\HttpMiddlewareInterface
+interface SDKGenerator\Runtime\Transport\HttpMiddlewareInterface
     method public afterResponse(Psr\Http\Message\RequestInterface $request, Psr\Http\Message\ResponseInterface $response): Psr\Http\Message\ResponseInterface
     method public beforeRequest(Psr\Http\Message\RequestInterface $request): Psr\Http\Message\RequestInterface
 
-final readonly class Dmorenof\SdkRuntime\Transport\HttpResponse
+final readonly class SDKGenerator\Runtime\Transport\HttpResponse
     method public __construct(int $status, string $body, array $headers = array ( ))
     method public header(string $name): ?string
     method public static fromPsr(Psr\Http\Message\ResponseInterface $response): self
@@ -359,25 +359,25 @@ final readonly class Dmorenof\SdkRuntime\Transport\HttpResponse
     property public readonly int $status
     property public readonly string $body
 
-final readonly class Dmorenof\SdkRuntime\Transport\Psr18Options
-    method public __construct(array $defaultHeaders = array ( ), array $middleware = array ( ), ?Dmorenof\SdkRuntime\Transport\RetryPolicy $retryPolicy = NULL, ?Dmorenof\SdkRuntime\Transport\RedirectPolicy $redirectPolicy = NULL, ?Closure $sleeper = NULL, bool $compression = false)
+final readonly class SDKGenerator\Runtime\Transport\Psr18Options
+    method public __construct(array $defaultHeaders = array ( ), array $middleware = array ( ), ?SDKGenerator\Runtime\Transport\RetryPolicy $retryPolicy = NULL, ?SDKGenerator\Runtime\Transport\RedirectPolicy $redirectPolicy = NULL, ?Closure $sleeper = NULL, bool $compression = false)
     property public readonly ?Closure $sleeper
-    property public readonly ?Dmorenof\SdkRuntime\Transport\RedirectPolicy $redirectPolicy
-    property public readonly ?Dmorenof\SdkRuntime\Transport\RetryPolicy $retryPolicy
+    property public readonly ?SDKGenerator\Runtime\Transport\RedirectPolicy $redirectPolicy
+    property public readonly ?SDKGenerator\Runtime\Transport\RetryPolicy $retryPolicy
     property public readonly array $defaultHeaders
     property public readonly array $middleware
     property public readonly bool $compression
 
-final class Dmorenof\SdkRuntime\Transport\Psr18Transport implements Dmorenof\SdkRuntime\Transport\TransportInterface
-    method public __construct(Psr\Http\Client\ClientInterface $client, Dmorenof\SdkRuntime\Transport\Psr18Options $options = \Dmorenof\SdkRuntime\Transport\Psr18Options::__set_state(array( 'defaultHeaders' => array ( ), 'middleware' => array ( ), 'retryPolicy' => NULL, 'redirectPolicy' => NULL, 'sleeper' => NULL, 'compression' => false, )))
-    method public send(string $method, string $url, array $headers, Psr\Http\Message\StreamInterface|string|null $body): Dmorenof\SdkRuntime\Transport\HttpResponse
-    method public sendResponse(Psr\Http\Message\RequestInterface $request, bool $stream = false, ?Dmorenof\SdkRuntime\Security\ClientCertificate $certificate = NULL): Psr\Http\Message\ResponseInterface
+final class SDKGenerator\Runtime\Transport\Psr18Transport implements SDKGenerator\Runtime\Transport\TransportInterface
+    method public __construct(Psr\Http\Client\ClientInterface $client, SDKGenerator\Runtime\Transport\Psr18Options $options = \SDKGenerator\Runtime\Transport\Psr18Options::__set_state(array( 'defaultHeaders' => array ( ), 'middleware' => array ( ), 'retryPolicy' => NULL, 'redirectPolicy' => NULL, 'sleeper' => NULL, 'compression' => false, )))
+    method public send(string $method, string $url, array $headers, Psr\Http\Message\StreamInterface|string|null $body): SDKGenerator\Runtime\Transport\HttpResponse
+    method public sendResponse(Psr\Http\Message\RequestInterface $request, bool $stream = false, ?SDKGenerator\Runtime\Security\ClientCertificate $certificate = NULL): Psr\Http\Message\ResponseInterface
 
-final class Dmorenof\SdkRuntime\Transport\RedirectException extends RuntimeException
+final class SDKGenerator\Runtime\Transport\RedirectException extends RuntimeException
     method public __construct(string $message, Psr\Http\Message\ResponseInterface $response)
     property public readonly Psr\Http\Message\ResponseInterface $response
 
-final readonly class Dmorenof\SdkRuntime\Transport\RedirectPolicy
+final readonly class SDKGenerator\Runtime\Transport\RedirectPolicy
     method public __construct(int $maxRedirects = 5, array $statuses = array ( 0 => 301, 1 => 302, 2 => 303, 3 => 307, 4 => 308, ), bool $allowDowngrade = false, bool $followCrossOrigin = true, array $crossOriginHeaders = array ( 0 => 'Accept', 1 => 'Accept-Encoding', 2 => 'Accept-Language', 3 => 'User-Agent', 4 => 'Content-Type', ))
     method public follows(int $status): bool
     method public forwardsAcrossOrigins(string $header): bool
@@ -390,7 +390,7 @@ final readonly class Dmorenof\SdkRuntime\Transport\RedirectPolicy
     property public readonly bool $followCrossOrigin
     property public readonly int $maxRedirects
 
-final readonly class Dmorenof\SdkRuntime\Transport\ResponseHeaders
+final readonly class SDKGenerator\Runtime\Transport\ResponseHeaders
     method public __construct(array $headers = array ( ), array $declared = array ( ))
     method public __debugInfo(): array
     method public cookies(): array
@@ -400,13 +400,13 @@ final readonly class Dmorenof\SdkRuntime\Transport\ResponseHeaders
     method public names(): array
     method public values(string $name): array
 
-final readonly class Dmorenof\SdkRuntime\Transport\ResponseInfo
-    method public __construct(int $status, Dmorenof\SdkRuntime\Transport\ResponseHeaders $headers, string $operation)
-    property public readonly Dmorenof\SdkRuntime\Transport\ResponseHeaders $headers
+final readonly class SDKGenerator\Runtime\Transport\ResponseInfo
+    method public __construct(int $status, SDKGenerator\Runtime\Transport\ResponseHeaders $headers, string $operation)
+    property public readonly SDKGenerator\Runtime\Transport\ResponseHeaders $headers
     property public readonly int $status
     property public readonly string $operation
 
-final readonly class Dmorenof\SdkRuntime\Transport\RetryPolicy
+final readonly class SDKGenerator\Runtime\Transport\RetryPolicy
     method public __construct(int $maxAttempts = 3, array $statuses = array ( 0 => 429, 1 => 502, 2 => 503, 3 => 504, ), array $methods = array ( 0 => 'GET', 1 => 'HEAD', 2 => 'OPTIONS', 3 => 'PUT', 4 => 'DELETE', ), int $baseDelayMs = 200, int $maxDelayMs = 10000, bool $retryNetworkErrors = true)
     method public allows(string $method): bool
     method public delayMs(int $retry, ?Psr\Http\Message\ResponseInterface $response = NULL, ?int $now = NULL): int
@@ -418,10 +418,10 @@ final readonly class Dmorenof\SdkRuntime\Transport\RetryPolicy
     property public readonly int $maxAttempts
     property public readonly int $maxDelayMs
 
-interface Dmorenof\SdkRuntime\Transport\TransportInterface
-    method public send(string $method, string $url, array $headers, ?string $body): Dmorenof\SdkRuntime\Transport\HttpResponse
+interface SDKGenerator\Runtime\Transport\TransportInterface
+    method public send(string $method, string $url, array $headers, ?string $body): SDKGenerator\Runtime\Transport\HttpResponse
 
-class Dmorenof\SdkRuntime\TypedArray extends TypedArray\TypedArray
+class SDKGenerator\Runtime\TypedArray extends TypedArray\TypedArray
     const protected COLLECTION_VALIDATION
     const protected ITEM_VALIDATION
     method public __construct(array $items = array ( ))

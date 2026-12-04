@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /**
  * Shared keyed JSON-object collection behavior for generated map wrappers.
  *
  * A generated map says what it holds, so that static analysis knows the type of every value it gives:
- * `@extends \Dmorenof\SdkRuntime\Map<\Ns\DTOs\Item>`. Without it the value is `mixed`.
+ * `@extends \SDKGenerator\Runtime\Map<\Ns\DTOs\Item>`. Without it the value is `mixed`.
  *
  * @template TValue = mixed
  * @implements \ArrayAccess<string|int, TValue>

@@ -1,23 +1,23 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\Security\BasicAuthCredentials;
-use Dmorenof\SdkRuntime\Security\OAuth2AuthorizationCode;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2ClientCredentials;
-use Dmorenof\SdkRuntime\Security\OAuth2Endpoints;
-use Dmorenof\SdkRuntime\Security\OAuth2Exception;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
-use Dmorenof\SdkRuntime\Security\OAuth2Password;
-use Dmorenof\SdkRuntime\Security\Pkce;
-use Dmorenof\SdkRuntime\Security\ResourceOwner;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Tests\Support\Cfg;
-use Dmorenof\SdkRuntime\Tests\Support\ScriptedServer;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\Security\BasicAuthCredentials;
+use SDKGenerator\Runtime\Security\OAuth2AuthorizationCode;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
+use SDKGenerator\Runtime\Security\OAuth2Endpoints;
+use SDKGenerator\Runtime\Security\OAuth2Exception;
+use SDKGenerator\Runtime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\OAuth2Password;
+use SDKGenerator\Runtime\Security\Pkce;
+use SDKGenerator\Runtime\Security\ResourceOwner;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Tests\Support\Cfg;
+use SDKGenerator\Runtime\Tests\Support\ScriptedServer;
 use PHPUnit\Framework\TestCase;
 
 /**

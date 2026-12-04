@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Hydrator;
-use Dmorenof\SdkRuntime\JsonHydrator;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Hydrator;
+use SDKGenerator\Runtime\JsonHydrator;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 
 /**
  * How a failed response becomes an ApiException. Kept apart from ResponseDecoder so that a call that succeeds

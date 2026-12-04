@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\Address;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Tests\Fixtures\User;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\Address;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Tests\Fixtures\User;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 final class ApiClientTest extends TestCase
@@ -17,7 +17,7 @@ final class ApiClientTest extends TestCase
     private function client(int $status, string $body): array
     {
         $transport = new FakeTransport(new HttpResponse($status, $body));
-        $client = TestClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make(
+        $client = TestClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make(
             'https://api.example.com/',
             securityCredentials: new SecurityCredentials(['Bearer' => 'secret']),
             transport: $transport,
@@ -60,7 +60,7 @@ final class ApiClientTest extends TestCase
     public function testRefusesToSendWithoutRequiredCredentials(): void
     {
         $transport = new FakeTransport(new HttpResponse(200, '{}'));
-        $client = TestClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', transport: $transport));
+        $client = TestClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', transport: $transport));
 
         try {
             $client->getUser(1);

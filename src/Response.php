@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /** Base response behavior; vendor-specific envelopes are NOT universal fields. */
 class Response extends DTO

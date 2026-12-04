@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Tests\Support\Cfg;
-use Dmorenof\SdkRuntime\Transport\HttpMiddlewareInterface;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Tests\Support\Cfg;
+use SDKGenerator\Runtime\Transport\HttpMiddlewareInterface;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
@@ -94,7 +94,7 @@ final class ConfigurationTest extends TestCase
     /** The Guzzle client of a connection that was not given one: the transport holds it, the client holds its options. */
     private static function guzzleOf(TestClient $client): \GuzzleHttp\Client
     {
-        $transport = (new \ReflectionProperty(\Dmorenof\SdkRuntime\ApiClient::class, 'transport'))->getValue($client);
+        $transport = (new \ReflectionProperty(\SDKGenerator\Runtime\ApiClient::class, 'transport'))->getValue($client);
         $http = (new \ReflectionProperty($transport, 'client'))->getValue($transport);
         self::assertInstanceOf(\GuzzleHttp\Client::class, $http);
         return $http;
@@ -110,7 +110,7 @@ final class ConfigurationTest extends TestCase
 
     public function testTheTimeoutsAreSetInTheConfiguration(): void
     {
-        $configuration = new \Dmorenof\SdkRuntime\Configuration();
+        $configuration = new \SDKGenerator\Runtime\Configuration();
         $configuration->baseUrl = 'https://api.example.com';
         $configuration->timeout = 5.5;
         $configuration->connectTimeout = 2.0;

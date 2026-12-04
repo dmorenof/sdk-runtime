@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\MultipartSerializer;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\MultipartSerializer;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use GuzzleHttp\Psr7\UploadedFile;
 use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\TestCase;
@@ -30,7 +30,7 @@ class FileListProbeClient extends ApiClient
         $this->executeOperation(['method' => 'POST', 'path' => '/files', 'success' => [204],
             'requestMediaType' => 'multipart/form-data', 'bodyParts' => [
                 'upload-files' => ['contentType' => $mime, 'filename' => 'upload.bin'],
-            ]], new \Dmorenof\SdkRuntime\RequestInput(body: $body));
+            ]], new \SDKGenerator\Runtime\RequestInput(body: $body));
     }
 }
 
@@ -68,7 +68,7 @@ final class MultipartFileListTest extends TestCase
             }
         }
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = FileListProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = FileListProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $body = new FileListPayload((object) ['upload-files' => [self::upload()]]);
         $body->files[] = null;
         try {
@@ -82,7 +82,7 @@ final class MultipartFileListTest extends TestCase
     public function testEachFileChecksMimeUploadStatusAndIndependentCursorBeforeTransport(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = FileListProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = FileListProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $first = self::upload();
         foreach ([self::upload('pdf', 'report.pdf', 'application/pdf'), new UploadedFile(null, null, UPLOAD_ERR_PARTIAL), $first] as $second) {
             try {

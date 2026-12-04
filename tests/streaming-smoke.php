@@ -28,24 +28,24 @@ $http = $realHttp ? null : new class($bytes) implements \Psr\Http\Client\ClientI
         return new \GuzzleHttp\Psr7\Response(204);
     }
 };
-$client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make($realHttp ? $argv[2] : 'https://example.test', httpClient: $http)) extends \Dmorenof\SdkRuntime\ApiClient {
+$client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make($realHttp ? $argv[2] : 'https://example.test', httpClient: $http)) extends \SDKGenerator\Runtime\ApiClient {
     public function submit(\Psr\Http\Message\UploadedFileInterface|array $file): void
     {
         $values = (object) ['file' => $file, 'name' => 'bounded'];
         $body = is_array($file)
-            ? new class($values) extends \Dmorenof\SdkRuntime\DTO {
+            ? new class($values) extends \SDKGenerator\Runtime\DTO {
                 protected const array VALIDATION = ['file' => ['minItems' => 2, 'maxItems' => 2, 'items' => ['type' => 'binary', 'rules' => []]]];
                 public array $file;
                 public string $name;
             }
-            : new class($values) extends \Dmorenof\SdkRuntime\DTO {
+            : new class($values) extends \SDKGenerator\Runtime\DTO {
                 public string|\Psr\Http\Message\UploadedFileInterface $file;
                 public string $name;
             };
         $this->executeOperation(['method' => 'POST', 'path' => '/uploads', 'success' => [204],
             'requestMediaType' => 'multipart/form-data', 'bodyParts' => [
                 'file' => ['contentType' => null, 'filename' => 'fallback.bin'], 'name' => ['contentType' => 'text/plain'],
-            ]], new \Dmorenof\SdkRuntime\RequestInput(query: ['body' => 'query body'], headers: ['X-Trace' => 'trace'], body: $body));
+            ]], new \SDKGenerator\Runtime\RequestInput(query: ['body' => 'query body'], headers: ['X-Trace' => 'trace'], body: $body));
     }
 };
 $files = [];

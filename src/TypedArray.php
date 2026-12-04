@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 /**
  * Shared typed-collection behavior without duplicating TypedArray validation.
  *
  * A generated collection says what it holds, so that static analysis knows the type of every item it gives:
- * `@extends \Dmorenof\SdkRuntime\TypedArray<\Ns\DTOs\Item>`. Without it the item is `mixed`.
+ * `@extends \SDKGenerator\Runtime\TypedArray<\Ns\DTOs\Item>`. Without it the item is `mixed`.
  *
  * @template TValue = mixed
  * @extends \TypedArray\TypedArray<TValue>

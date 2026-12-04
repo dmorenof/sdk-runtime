@@ -1,21 +1,21 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\Security\InMemoryTokenStore;
-use Dmorenof\SdkRuntime\Security\OAuth2Client;
-use Dmorenof\SdkRuntime\Security\OAuth2ClientCredentials;
-use Dmorenof\SdkRuntime\Security\OAuth2Endpoints;
-use Dmorenof\SdkRuntime\Security\OAuth2Options;
-use Dmorenof\SdkRuntime\Security\TokenStoreInterface;
-use Dmorenof\SdkRuntime\Security\OAuth2Token;
-use Dmorenof\SdkRuntime\Security\SecurityApplier;
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\TransportInterface;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\Security\InMemoryTokenStore;
+use SDKGenerator\Runtime\Security\OAuth2Client;
+use SDKGenerator\Runtime\Security\OAuth2ClientCredentials;
+use SDKGenerator\Runtime\Security\OAuth2Endpoints;
+use SDKGenerator\Runtime\Security\OAuth2Options;
+use SDKGenerator\Runtime\Security\TokenStoreInterface;
+use SDKGenerator\Runtime\Security\OAuth2Token;
+use SDKGenerator\Runtime\Security\SecurityApplier;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\TransportInterface;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
@@ -221,7 +221,7 @@ final class OAuth2ClientCredentialsTest extends TestCase
         $query = [];
         $used = [];
 
-        \Dmorenof\SdkRuntime\Tests\Support\LegacySecurity::apply(new SecurityCredentials(['O' => $oauth]), [['O' => ['read']]], $schemes, $headers, $query, $used);
+        \SDKGenerator\Runtime\Tests\Support\LegacySecurity::apply(new SecurityCredentials(['O' => $oauth]), [['O' => ['read']]], $schemes, $headers, $query, $used);
 
         self::assertSame(['Authorization' => 'Bearer t1'], $headers);
         self::assertSame([$oauth], $used);
@@ -242,7 +242,7 @@ final class OAuth2ClientCredentialsTest extends TestCase
                     : new HttpResponse(401, '{}');
             }
         };
-        $client = TestClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => $oauth]), transport: $transport));
+        $client = TestClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => $oauth]), transport: $transport));
 
         self::assertSame('Grace', $client->getUser(1)->name);
         self::assertSame(['Bearer old', 'Bearer new'], array_column($transport->headers, 'Authorization'));
@@ -260,7 +260,7 @@ final class OAuth2ClientCredentialsTest extends TestCase
                 return new HttpResponse(401, '{}');
             }
         };
-        $client = TestClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => $oauth]), transport: $transport));
+        $client = TestClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => $oauth]), transport: $transport));
 
         try {
             $client->getUser(1);
@@ -281,7 +281,7 @@ final class OAuth2ClientCredentialsTest extends TestCase
                 return new HttpResponse(401, '{}');
             }
         };
-        $client = TestClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => 'static']), transport: $transport));
+        $client = TestClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com', securityCredentials: new SecurityCredentials(['Bearer' => 'static']), transport: $transport));
 
         try {
             $client->getUser(1);
@@ -326,7 +326,7 @@ final class OAuth2ClientCredentialsTest extends TestCase
         try {
             $oauth->accessToken();
             self::fail('Expected OAuth2Exception.');
-        } catch (\Dmorenof\SdkRuntime\Security\OAuth2Exception $e) {
+        } catch (\SDKGenerator\Runtime\Security\OAuth2Exception $e) {
             self::assertSame(401, $e->getCode());
             self::assertTrue($e->isRejection());
         }

@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Constraints;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Hydrator;
+use SDKGenerator\Runtime\Constraints;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Hydrator;
 use PHPUnit\Framework\TestCase;
 
 final class NativeSchemasTest extends TestCase {
@@ -14,7 +14,7 @@ final class NativeSchemasTest extends TestCase {
             self::assertSame($type, gettype($model->value)); self::assertSame($value, $model->value);
         }
         self::assertSame(1, Hydrator::hydrate(1.0, 'int', false, 'native'));
-        self::assertSame(\Dmorenof\SdkRuntime\Tests\Fixtures\IntegerCode::One, Hydrator::hydrate(1.0, \Dmorenof\SdkRuntime\Tests\Fixtures\IntegerCode::class, false, 'enum'));
+        self::assertSame(\SDKGenerator\Runtime\Tests\Fixtures\IntegerCode::One, Hydrator::hydrate(1.0, \SDKGenerator\Runtime\Tests\Fixtures\IntegerCode::class, false, 'enum'));
         self::assertSame(PHP_INT_MIN, Hydrator::hydrate((float) PHP_INT_MIN, 'int', false, 'native'));
         self::assertSame(1.0, Hydrator::hydrate(1.0, 'int|float', false, 'native'));
         self::assertSame(1, Hydrator::hydrate(1, 'int|float', false, 'native'));

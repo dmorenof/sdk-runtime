@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime;
+namespace SDKGenerator\Runtime;
 
 use Opis\JsonSchema\Format;
 use Opis\JsonSchema\Resolvers\FormatResolver;

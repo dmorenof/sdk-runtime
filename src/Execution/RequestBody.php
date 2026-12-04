@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\FormSerializer;
-use Dmorenof\SdkRuntime\Hydrator;
-use Dmorenof\SdkRuntime\MediaType;
-use Dmorenof\SdkRuntime\MultipartSerializer;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\Serializer;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\FormSerializer;
+use SDKGenerator\Runtime\Hydrator;
+use SDKGenerator\Runtime\MediaType;
+use SDKGenerator\Runtime\MultipartSerializer;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\Serializer;
 
 /**
  * The request body: how the operation carries it, whether it matches its contract, and its wire bytes.

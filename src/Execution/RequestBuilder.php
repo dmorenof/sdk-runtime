@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\RequestInput;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\RequestInput;
 
 /**
  * Builds the request of one call from its operation and its values: parameters first, then the body.

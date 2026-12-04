@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Constraints;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Map;
-use Dmorenof\SdkRuntime\TypedArray;
+use SDKGenerator\Runtime\Constraints;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Map;
+use SDKGenerator\Runtime\TypedArray;
 use PHPUnit\Framework\TestCase;
 
 final class SchemaRulesBlockTest extends TestCase {
@@ -66,7 +66,7 @@ final class SchemaRulesBlockTest extends TestCase {
     }
     public function testTheRulesOfAScalarResponseAreNotAppliedTheAnswerIsTrusted(): void {
         foreach ([false, true] as $statusMap) {
-            $client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: new \Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport(new \Dmorenof\SdkRuntime\Transport\HttpResponse(200, '0.31')))) extends \Dmorenof\SdkRuntime\ApiClient {
+            $client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: new \SDKGenerator\Runtime\Tests\Fixtures\FakeTransport(new \SDKGenerator\Runtime\Transport\HttpResponse(200, '0.31')))) extends \SDKGenerator\Runtime\ApiClient {
                 public function fetch(bool $statusMap): mixed {
                     return $this->executeOperation(['method' => 'GET', 'path' => '/', 'responseType' => 'float'] + ($statusMap
                         ? ['responseTypes' => [200 => ['type' => 'float', 'schemaNullable' => false, 'rules' => ['multipleOf' => 0.1]]]]

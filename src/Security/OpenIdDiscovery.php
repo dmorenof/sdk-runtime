@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 use GuzzleHttp\Psr7\Request;
 use Psr\Http\Client\ClientInterface;

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /**
  * OAuth2 resource owner password credentials grant (RFC 6749 section 4.3), with token caching and refresh-token

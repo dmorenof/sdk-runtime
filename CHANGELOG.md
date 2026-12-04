@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-04
+
+- **Breaking: new namespace `SDKGenerator\Runtime`** (it was `Dmorenof\SdkRuntime`). Every class keeps its name and its place under the namespace (`Dmorenof\SdkRuntime\Transport\RetryPolicy` is now `SDKGenerator\Runtime\Transport\RetryPolicy`); nothing else changes: same behavior, same signatures, same package name (`sdk-generator/sdk-runtime`). There is no alias for the old namespace. To migrate, replace `Dmorenof\SdkRuntime\` with `SDKGenerator\Runtime\` in your code and update the generated SDKs to their versions that require `^2.0.0` (or regenerate with sdk-generator 2.0.0); see [docs/MIGRATING.md](docs/MIGRATING.md). Released as a major version so that `^1.x` constraints never receive the rename on `composer update`.
+- Internal: `ResponseHeaders` tells an empty header list by its lines instead of by the joined string (same result), because PHPStan 2.4 reads the old check as always false.
 - **Benchmarks re-measured (2026-12-04) with 1.16.0 and generator 1.19.0**: README, `docs/why.md` and `docs/AUDIT.md` carry the new figures, and sizes are now always "everything installed" (real bytes of code and production dependencies). The audit workflows default to `main` instead of a deleted branch, and keep the OpenAPI Generator jar in the Actions cache with longer retries, because Maven Central answers 429 to shared runners at times. Every benchmark of the project is listed in the generator's `benchmark/README.md`.
 
 ## [1.16.0] — 2026-12-03

@@ -36,7 +36,7 @@ if ($tool === 'oag') {
     $api = new Oag\Api\DefaultApi($http, (new Oag\Configuration())->setHost('https://api.example.test/v1'));
     $call = $orders ? static fn () => $api->getOrder(7)->getLines() : static fn () => $api->getUser(7)->getName();
 } else {
-    $configuration = new Dmorenof\SdkRuntime\Configuration();
+    $configuration = new SDKGenerator\Runtime\Configuration();
     $configuration->baseUrl = 'https://api.example.test/v1';
     $configuration->httpClient = $http;
     $api = Ours\Client::connect($configuration)->resource($orders ? Ours\Resources\Orders::class : Ours\Resources\Users::class);

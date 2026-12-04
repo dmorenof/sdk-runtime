@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\Security\IdTokenException;
-use Dmorenof\SdkRuntime\Security\IdTokenOptions;
-use Dmorenof\SdkRuntime\Security\IdTokenValidator;
-use Dmorenof\SdkRuntime\Security\OAuth2Exception;
-use Dmorenof\SdkRuntime\Security\OpenIdConfiguration;
+use SDKGenerator\Runtime\Security\IdTokenException;
+use SDKGenerator\Runtime\Security\IdTokenOptions;
+use SDKGenerator\Runtime\Security\IdTokenValidator;
+use SDKGenerator\Runtime\Security\OAuth2Exception;
+use SDKGenerator\Runtime\Security\OpenIdConfiguration;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

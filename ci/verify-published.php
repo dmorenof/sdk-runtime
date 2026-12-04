@@ -16,12 +16,12 @@ if ($status !== 0) {
 }
 require $directory . '/vendor/autoload.php';
 if (\Composer\InstalledVersions::getReference('sdk-generator/sdk-runtime') !== $expected
-    || !class_exists(\Dmorenof\SdkRuntime\ApiClient::class)) {
+    || !class_exists(\SDKGenerator\Runtime\ApiClient::class)) {
     throw new RuntimeException('Installed runtime does not match the immutable release commit.');
 }
 echo "PUBLISHED_RUNTIME_INSTALL_OK ", $tag, " ", $expected, PHP_EOL;
-$transport = new class implements \Dmorenof\SdkRuntime\Transport\TransportInterface {
-    public function send(string $method, string $url, array $headers, ?string $body): \Dmorenof\SdkRuntime\Transport\HttpResponse
+$transport = new class implements \SDKGenerator\Runtime\Transport\TransportInterface {
+    public function send(string $method, string $url, array $headers, ?string $body): \SDKGenerator\Runtime\Transport\HttpResponse
     {
         if ($method === 'POST') {
             if ($url !== 'https://example.test/forms?q=a%20b'
@@ -29,29 +29,29 @@ $transport = new class implements \Dmorenof\SdkRuntime\Transport\TransportInterf
                 || ($headers['Content-Type'] ?? null) !== 'application/x-www-form-urlencoded') {
                 throw new RuntimeException('Installed runtime form encoding failed.');
             }
-            return new \Dmorenof\SdkRuntime\Transport\HttpResponse(204, '');
+            return new \SDKGenerator\Runtime\Transport\HttpResponse(204, '');
         }
         if ($url !== 'https://example.test/search?ids=1&ids=2&codes=a%2Cb,x%20y&spaces=3%204&pipes=a%7Cb&tabs=5%096&filter%5Bcity%5D=Madrid&filter%5Bactive%5D=false') {
             throw new RuntimeException('Installed runtime query serialization failed.');
         }
-        return new \Dmorenof\SdkRuntime\Transport\HttpResponse(204, '');
+        return new \SDKGenerator\Runtime\Transport\HttpResponse(204, '');
     }
 };
-$configuration = new \Dmorenof\SdkRuntime\Configuration();
+$configuration = new \SDKGenerator\Runtime\Configuration();
 $configuration->baseUrl = 'https://example.test';
 $configuration->transport = $transport;
-$client = new class($configuration) extends \Dmorenof\SdkRuntime\ApiClient {
+$client = new class($configuration) extends \SDKGenerator\Runtime\ApiClient {
     public function formProbe(): void
     {
-        $body = new class((object) ['name' => 'ñ +~', 'ids' => [1, 2]]) extends \Dmorenof\SdkRuntime\DTO {
+        $body = new class((object) ['name' => 'ñ +~', 'ids' => [1, 2]]) extends \SDKGenerator\Runtime\DTO {
             public string $name;
             public array $ids;
         };
-        $params = new class extends \Dmorenof\SdkRuntime\DTO {
+        $params = new class extends \SDKGenerator\Runtime\DTO {
             public const bool OPERATION_BODY = true;
             public const array OPERATION_FIELDS = ['path' => [], 'query' => ['q' => 'q'], 'header' => []];
             public string $q;
-            public \Dmorenof\SdkRuntime\DTO $body;
+            public \SDKGenerator\Runtime\DTO $body;
         };
         $params->q = 'a b';
         $params->body = $body;
@@ -63,7 +63,7 @@ $client = new class($configuration) extends \Dmorenof\SdkRuntime\ApiClient {
     {
         $this->executeOperation(['method' => 'GET', 'path' => '/search', 'success' => [204],
             'querySerialization' => ['ids' => 'multi', 'codes' => 'csv', 'spaces' => 'ssv', 'pipes' => 'pipes', 'tabs' => 'tsv', 'filter' => 'deepObject']],
-            new \Dmorenof\SdkRuntime\RequestInput(query: ['ids' => [1, 2], 'codes' => ['a,b', 'x y'], 'spaces' => [3, 4], 'pipes' => ['a', 'b'], 'tabs' => [5, 6], 'filter' => (object) ['city' => 'Madrid', 'active' => false]]));
+            new \SDKGenerator\Runtime\RequestInput(query: ['ids' => [1, 2], 'codes' => ['a,b', 'x y'], 'spaces' => [3, 4], 'pipes' => ['a', 'b'], 'tabs' => [5, 6], 'filter' => (object) ['city' => 'Madrid', 'active' => false]]));
     }
 };
 $client->probe();
@@ -72,17 +72,17 @@ echo "PUBLISHED_QUERY_SERIALIZATION_OK", PHP_EOL;
 $client->formProbe();
 echo "PUBLISHED_FORM_SERIALIZATION_OK", PHP_EOL;
 
-$configuration = new \Dmorenof\SdkRuntime\Configuration();
+$configuration = new \SDKGenerator\Runtime\Configuration();
 $configuration->headers['X-Trace'] = 'one';
-if ((new \Dmorenof\SdkRuntime\Configuration())->headers !== []) {
+if ((new \SDKGenerator\Runtime\Configuration())->headers !== []) {
     throw new RuntimeException('Shared configuration leaked state.');
 }
 echo "PUBLISHED_SHARED_EXECUTION_OK", PHP_EOL;
 
-$multipart = new class extends \Dmorenof\SdkRuntime\DTO { public string $file; public bool $active; };
+$multipart = new class extends \SDKGenerator\Runtime\DTO { public string $file; public bool $active; };
 $multipart->file = "\x00\xff\r\n";
 $multipart->active = false;
-$encoded = \Dmorenof\SdkRuntime\MultipartSerializer::encode($multipart, [
+$encoded = \SDKGenerator\Runtime\MultipartSerializer::encode($multipart, [
     'file' => ['contentType' => 'application/octet-stream', 'filename' => 'upload.bin'],
     'active' => ['contentType' => 'text/plain'],
 ]);
@@ -95,10 +95,10 @@ if (!str_contains((string) $encoded, "\r\n\r\n\x00\xff\r\n\r\n")
 echo "PUBLISHED_MULTIPART_SERIALIZATION_OK", PHP_EOL;
 
 $upload = new \GuzzleHttp\Psr7\UploadedFile(\GuzzleHttp\Psr7\Utils::streamFor("\x00\xff\r\n"), 4, UPLOAD_ERR_OK, 'photo.png', 'image/png');
-$payload = new class((object) ['file' => $upload]) extends \Dmorenof\SdkRuntime\DTO {
+$payload = new class((object) ['file' => $upload]) extends \SDKGenerator\Runtime\DTO {
     public string|\Psr\Http\Message\UploadedFileInterface $file;
 };
-$encodedUpload = \Dmorenof\SdkRuntime\MultipartSerializer::encode($payload, ['file' => ['contentType' => null, 'filename' => 'fallback.bin']]);
+$encodedUpload = \SDKGenerator\Runtime\MultipartSerializer::encode($payload, ['file' => ['contentType' => null, 'filename' => 'fallback.bin']]);
 if ($payload->file !== $upload || !str_contains((string) $encodedUpload, 'filename="photo.png"')
     || !str_contains((string) $encodedUpload, 'Content-Type: image/png')
     || !str_contains((string) $encodedUpload, "\r\n\r\n\x00\xff\r\n\r\n")) {

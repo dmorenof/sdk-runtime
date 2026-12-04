@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Security;
+namespace SDKGenerator\Runtime\Security;
 
 /** What an OpenID Connect provider says about itself in its discovery document (the parts an SDK uses). */
 final readonly class OpenIdConfiguration

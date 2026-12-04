@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiException;
-use Dmorenof\SdkRuntime\InvalidResponseException;
-use Dmorenof\SdkRuntime\Tests\Fixtures\TestClient;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\TransportInterface;
+use SDKGenerator\Runtime\ApiException;
+use SDKGenerator\Runtime\InvalidResponseException;
+use SDKGenerator\Runtime\Tests\Fixtures\TestClient;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\TransportInterface;
 use PHPUnit\Framework\TestCase;
 
 /** The answers worked out for an operation are reused; each call must still see its own response. */
@@ -24,7 +24,7 @@ final class OperationReuseTest extends TestCase
                 return array_shift($this->answers) ?? throw new \LogicException('No answer left.');
             }
         };
-        return TestClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://api.example.com/', securityCredentials: new \Dmorenof\SdkRuntime\Security\SecurityCredentials(['Bearer' => 'secret']), transport: $transport));
+        return TestClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://api.example.com/', securityCredentials: new \SDKGenerator\Runtime\Security\SecurityCredentials(['Bearer' => 'secret']), transport: $transport));
     }
 
     public function testRepeatedCallsOfOneOperationKeepTheirOwnOutcome(): void

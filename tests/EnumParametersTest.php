@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\Configuration;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
-use Dmorenof\SdkRuntime\Transport\TransportInterface;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\Configuration;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Transport\HttpResponse;
+use SDKGenerator\Runtime\Transport\TransportInterface;
 use PHPUnit\Framework\TestCase;
 
 enum ParameterStatus: string { case Open = 'open'; case Closed = 'closed'; }

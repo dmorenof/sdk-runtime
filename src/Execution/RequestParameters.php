@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Execution;
+namespace SDKGenerator\Runtime\Execution;
 
-use Dmorenof\SdkRuntime\CookieHeader;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\Map;
-use Dmorenof\SdkRuntime\Operation;
-use Dmorenof\SdkRuntime\QuerySerializer;
-use Dmorenof\SdkRuntime\ParameterStyles;
-use Dmorenof\SdkRuntime\RequestInput;
-use Dmorenof\SdkRuntime\TypedArray;
+use SDKGenerator\Runtime\CookieHeader;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\Map;
+use SDKGenerator\Runtime\Operation;
+use SDKGenerator\Runtime\QuerySerializer;
+use SDKGenerator\Runtime\ParameterStyles;
+use SDKGenerator\Runtime\RequestInput;
+use SDKGenerator\Runtime\TypedArray;
 
 /**
  * Path, query and header values of a call: validated, serialized as the operation declares, and ready for the wire.

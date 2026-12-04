@@ -9,7 +9,7 @@ spl_autoload_register(function($c) use($base){
 use GuzzleHttp\{Client,HandlerStack,Middleware}; use GuzzleHttp\Handler\MockHandler; use GuzzleHttp\Psr7\Response;
 function guzzle(array $responses,&$history){ $history=[]; $stack=HandlerStack::create(new MockHandler($responses)); $stack->push(Middleware::history($history)); return new Client(['handler'=>$stack,'http_errors'=>false]); }
 function oag($http){ $cfg=(new Oag\Configuration())->setHost('https://api.example.test/v1'); return new Oag\Api\DefaultApi($http,$cfg); }
-function ours($http){ $c=new Dmorenof\SdkRuntime\Configuration(); $c->baseUrl='https://api.example.test/v1'; $c->httpClient=$http; return Ours\Client::connect($c)->resource(Ours\Resources\Users::class); }
+function ours($http){ $c=new SDKGenerator\Runtime\Configuration(); $c->baseUrl='https://api.example.test/v1'; $c->httpClient=$http; return Ours\Client::connect($c)->resource(Ours\Resources\Users::class); }
 $json=['Content-Type'=>'application/json'];
 $user='{"id":7,"name":"Ada","role":"admin"}';
 $scenarios=[

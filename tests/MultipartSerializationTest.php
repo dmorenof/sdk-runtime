@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Tests;
+namespace SDKGenerator\Runtime\Tests;
 
-use Dmorenof\SdkRuntime\ApiClient;
-use Dmorenof\SdkRuntime\DTO;
-use Dmorenof\SdkRuntime\MultipartSerializer;
-use Dmorenof\SdkRuntime\Tests\Fixtures\FakeTransport;
-use Dmorenof\SdkRuntime\Transport\HttpResponse;
+use SDKGenerator\Runtime\ApiClient;
+use SDKGenerator\Runtime\DTO;
+use SDKGenerator\Runtime\MultipartSerializer;
+use SDKGenerator\Runtime\Tests\Fixtures\FakeTransport;
+use SDKGenerator\Runtime\Transport\HttpResponse;
 use PHPUnit\Framework\TestCase;
 
 class MultipartPayload extends DTO
@@ -34,7 +34,7 @@ class MultipartProbeClient extends ApiClient
                 'display-name' => ['contentType' => 'text/plain'], 'active' => ['contentType' => 'text/plain'],
                 'file' => ['contentType' => 'application/octet-stream', 'filename' => 'file'],
                 'ids' => ['contentType' => 'text/plain'], 'note' => ['contentType' => 'text/plain'],
-            ]], new \Dmorenof\SdkRuntime\RequestInput(query: ['body' => 'query +'], headers: ['X-Trace' => 'trace'], body: $body));
+            ]], new \SDKGenerator\Runtime\RequestInput(query: ['body' => 'query +'], headers: ['X-Trace' => 'trace'], body: $body));
     }
 }
 
@@ -45,7 +45,7 @@ final class MultipartSerializationTest extends TestCase
         $transport = new FakeTransport(new HttpResponse(204, ''));
         $body = new MultipartPayload((object) ['display-name' => 'ñ +%~', 'file' => "\x00\xff\r\n", 'active' => false,
             'ids' => [1, 2], 'internal' => 'hidden', 'note' => null]);
-        MultipartProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport))->submit($body);
+        MultipartProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport))->submit($body);
         $request = $transport->sent[0];
         self::assertSame('https://example.test/files?body=query%20%2B', $request['url']);
         self::assertSame('trace', $request['headers']['X-Trace']);
@@ -67,7 +67,7 @@ final class MultipartSerializationTest extends TestCase
     public function testAbsentEmptyNullAndEmptyStringRemainDistinct(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = MultipartProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = MultipartProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $client->submit(null);
         $client->submit(new DTO());
         $client->submit(new MultipartPayload((object) ['display-name' => 'Ada', 'file' => '', 'ids' => [], 'note' => '']));
@@ -82,7 +82,7 @@ final class MultipartSerializationTest extends TestCase
     public function testMutationsAndUnsupportedValuesFailBeforeTransport(): void
     {
         $transport = new FakeTransport(new HttpResponse(204, ''));
-        $client = MultipartProbeClient::connect(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
+        $client = MultipartProbeClient::connect(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', transport: $transport));
         $body = new MultipartPayload((object) ['display-name' => 'Ada', 'ids' => [1]]);
         $body->ids[] = 0;
         $client->submit($body);

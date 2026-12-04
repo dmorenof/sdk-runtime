@@ -17,12 +17,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Dmorenof\\SdkRuntime\\": "src/"
+            "SDKGenerator\\Runtime\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Dmorenof\\SdkRuntime\\Tests\\": "tests/"
+            "SDKGenerator\\Runtime\\Tests\\": "tests/"
         }
     },
     "config": {

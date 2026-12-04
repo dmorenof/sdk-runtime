@@ -16,7 +16,7 @@ $handler=function($req,$opts) use($body){ return \GuzzleHttp\Promise\Create::pro
 $http=new Client(['handler'=>HandlerStack::create($handler)]);
 $t0=hrtime(true);
 if($tool==='oag'){ $api=new Oag\Api\DefaultApi($http,(new Oag\Configuration())->setHost('https://api.example.test/v1')); }
-else { $c=new Dmorenof\SdkRuntime\Configuration(); $c->baseUrl='https://api.example.test/v1'; $c->httpClient=$http; $api=Ours\Client::connect($c)->resource($orders ? Ours\Resources\Orders::class : Ours\Resources\Users::class); }
+else { $c=new SDKGenerator\Runtime\Configuration(); $c->baseUrl='https://api.example.test/v1'; $c->httpClient=$http; $api=Ours\Client::connect($c)->resource($orders ? Ours\Resources\Orders::class : Ours\Resources\Users::class); }
 $init=(hrtime(true)-$t0)/1e6;
 $call=$tool==='oag' ? ($orders ? fn()=>$api->getOrder(7)->getLines() : fn()=>$api->getUser(7)->getName()) : ($orders ? fn()=>$api->getById(7)->lines : fn()=>$api->getById(7)->name);
 for($i=0;$i<500;$i++) $call();

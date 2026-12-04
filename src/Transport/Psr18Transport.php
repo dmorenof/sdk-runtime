@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Dmorenof\SdkRuntime\Transport;
+namespace SDKGenerator\Runtime\Transport;
 
-use Dmorenof\SdkRuntime\Security\ClientCertificate;
+use SDKGenerator\Runtime\Security\ClientCertificate;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\UriResolver;
@@ -81,7 +81,7 @@ final class Psr18Transport implements TransportInterface
         if ($this->options->defaultHeaders !== []) {
             /** @var array<string, string> $own */
             $own = array_map(static fn (array $values): string => implode(', ', $values), $request->getHeaders());
-            $request = new Request($request->getMethod(), $request->getUri(), \Dmorenof\SdkRuntime\CookieHeader::merge($this->options->defaultHeaders, $own), $request->getBody());
+            $request = new Request($request->getMethod(), $request->getUri(), \SDKGenerator\Runtime\CookieHeader::merge($this->options->defaultHeaders, $own), $request->getBody());
         }
         $policy = $this->redirects ??= $this->options->redirectPolicy ?? RedirectPolicy::none();
         $origin = $request->getUri();

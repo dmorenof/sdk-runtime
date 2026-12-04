@@ -11,25 +11,25 @@ $http = new class implements \Psr\Http\Client\ClientInterface {
         return new \GuzzleHttp\Psr7\Response(204);
     }
 };
-$client = new class(\Dmorenof\SdkRuntime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends \Dmorenof\SdkRuntime\ApiClient {
-    public function submit(\Dmorenof\SdkRuntime\DTO $path, \Dmorenof\SdkRuntime\DTO $payload): void {
+$client = new class(\SDKGenerator\Runtime\Tests\Support\Cfg::make('https://example.test', httpClient: $http)) extends \SDKGenerator\Runtime\ApiClient {
+    public function submit(\SDKGenerator\Runtime\DTO $path, \SDKGenerator\Runtime\DTO $payload): void {
         $this->executeArguments(['method' => 'GET', 'path' => '/items/{selector}', 'success' => [204],
             'pathSerialization' => ['selector' => 'object'], 'headerSerialization' => ['X-Filter' => 'object-explode'],
             'querySerialization' => ['filter' => 'form-object', 'labels' => 'form-object-explode']], path: $path, parameters: $payload);
     }
 };
-$selector = new class((object) ['code' => 'a,b', 'active' => false]) extends \Dmorenof\SdkRuntime\DTO { public string $code; public bool $active; };
-$path = new class extends \Dmorenof\SdkRuntime\DTO {
+$selector = new class((object) ['code' => 'a,b', 'active' => false]) extends \SDKGenerator\Runtime\DTO { public string $code; public bool $active; };
+$path = new class extends \SDKGenerator\Runtime\DTO {
     public const array OPERATION_FIELDS = ['path' => ['selector' => 'selector'], 'query' => [], 'header' => []];
-    public \Dmorenof\SdkRuntime\DTO $selector;
+    public \SDKGenerator\Runtime\DTO $selector;
 };
 $path->selector = $selector;
-$filter = new class((object) ['code' => 'safe', 'active' => false]) extends \Dmorenof\SdkRuntime\DTO { public string $code; public bool $active; };
-$labels = new class((object) ['tag' => 'x y']) extends \Dmorenof\SdkRuntime\Map { protected const string VALUE_TYPE = 'string'; };
-$payload = new class extends \Dmorenof\SdkRuntime\DTO {
+$filter = new class((object) ['code' => 'safe', 'active' => false]) extends \SDKGenerator\Runtime\DTO { public string $code; public bool $active; };
+$labels = new class((object) ['tag' => 'x y']) extends \SDKGenerator\Runtime\Map { protected const string VALUE_TYPE = 'string'; };
+$payload = new class extends \SDKGenerator\Runtime\DTO {
     public const array OPERATION_FIELDS = ['path' => [], 'query' => ['filter' => 'filter', 'labels' => 'labels', 'body' => 'queryBody'], 'header' => ['X-Filter' => 'filter']];
-    public \Dmorenof\SdkRuntime\DTO $filter;
-    public \Dmorenof\SdkRuntime\Map $labels;
+    public \SDKGenerator\Runtime\DTO $filter;
+    public \SDKGenerator\Runtime\Map $labels;
     public string $queryBody = 'query body';
 };
 $payload->filter = $filter; $payload->labels = $labels;
